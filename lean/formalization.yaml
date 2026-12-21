@@ -1,0 +1,443 @@
+version: v0.4
+project:
+  name: Prevalent Nonuniqueness and Infinite-Dimensional Solution Sets for Unforced 3D Navier–Stokes
+  description: >-
+    Lean 4 formalization of all 15 statements from "Unforced 3D Navier-Stokes Splits Almost Every
+    Finite-Energy Flow Into Infinitely Many Solutions" (second edition, v2). Three supporting
+    statements (the Section 2 curl identity, Section 6 strong initial attainment from a weak limit
+    and sharp norm bound, and Section 6 Lebesgue-a.e. centered background bound) are proved
+    unconditionally from Mathlib and applied inside the main constructions. Twelve statements —
+    covering Section 2 cutoff localization and uniform L^2 defect bounds, Section 3 spectral
+    splitting and Lyapunov norm equivalence, Lemma 3.1 local-to-global linear recovery, Lemma 4.1
+    compactness and strictness of the centered energy, Proposition 5.1 finite-dimensional shooting,
+    Section 6 switched-approximation global suitable Leray–Hopf solutions, Theorem 1.1 (a)–(d)
+    (continuum immediate branching at every qualifying center and almost every center, Haar nullity
+    of failure and of at-most-one suitable velocity, and the extra consequence of density),
+    Section 7 multi-center space-time L^2 Holder separation and finite Hausdorff-dimension lower
+    bounds, and Corollary 7.1 (prevalence of infinite Hausdorff dimension of solution sets on every
+    positive initial interval) — are proved conditionally from explicit theorem parameters: the
+    cited unstable self-similar profile of Cadiot, Ionescu, Jia and Palasek (2026) and strictly
+    profile-independent textbook topology, functional-analysis, and 3D Navier–Stokes inputs. No
+    custom Lean axioms are introduced. The formalization does not construct the external self-similar
+    profile or realize the textbook PDE inputs jointly inside Lean, and makes no claim of probability
+    one under arbitrary initial distributions, Baire genericity, or nonuniqueness for smooth data.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.AP
+  msc2020:
+  - 35Q30
+  - 76D05
+  - 35D30
+  - 35A02
+sources:
+- title: Unforced 3D Navier-Stokes Splits Almost Every Finite-Energy Flow Into Infinitely Many Solutions
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.25461556
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25461556
+  relationship: formalizes
+  note: >-
+    The proof source is the second edition (v2), DOI 10.5281/zenodo.25471314 (first edition v1,
+    DOI 10.5281/zenodo.25461557, mathematics unchanged). Sections 1–7 contain Theorem 1.1, Lemma 3.1,
+    Lemma 4.1, Proposition 5.1, Corollary 7.1, and all supporting section deductions. All 15
+    statements from the v2 proof library are compared directly in RegistryChallenge.lean.
+- title: On the non-uniqueness of solutions of the axi-symmetric swirl-free Navier-Stokes equations, II
+  authors:
+  - Matthieu Cadiot
+  - Alexandru D. Ionescu
+  - Hao Jia
+  - Stan Palasek
+  id: https://arxiv.org/abs/2611.27984v1
+  type: paper
+  location: https://arxiv.org/abs/2611.27984v1
+  relationship: other
+  note: >-
+    Proposition 1.2, Lemma 2.10, and (2.89)–(2.91) supply the unstable self-similar Navier–Stokes
+    profile U, leading degree -1 field U_0 (nonzero somewhere off the origin), eigenmode Phi, and
+    real growth exponent lambda in [0.23, 0.24], packaged as the explicit theorem input
+    CIJPProfileData used across the 12 conditional declarations. As a mathematical deduction from
+    Leray-projected (2.91), choosing global spatial L^2 double-Riesz pressures and applying
+    parabolic scaling yields the physical-time equations using pointwise pressure gradients.
+- title: On the non-uniqueness of solutions of the axi-symmetric swirl-free Navier-Stokes equations, I
+  authors:
+  - Alexandru D. Ionescu
+  - Hao Jia
+  - Stan Palasek
+  id: https://arxiv.org/abs/2606.07501v1
+  type: paper
+  location: https://arxiv.org/abs/2606.07501v1
+  relationship: background
+  note: >-
+    Section 3 provides the similarity-variable linearized instability and localization framework
+    adapted to the solenoidal L^2 energy space in Section 3 of the formalized paper.
+- title: 'Prevalence: a translation-invariant "almost every" on infinite-dimensional spaces'
+  authors:
+  - Brian R. Hunt
+  - Tim Sauer
+  - James A. Yorke
+  id: 10.1090/S0273-0979-1992-00328-2
+  type: paper
+  location: https://doi.org/10.1090/S0273-0979-1992-00328-2
+  relationship: background
+  note: >-
+    Bulletin of the American Mathematical Society 27 (1992), 217–238 (arXiv:math/9210220). Defines
+    Haar-null and prevalent subsets of Banach spaces, formalized directly in IsHaarNull,
+    IsHaarNullWitnessed, IsPrevalent, and IsPrevalentWitnessed.
+- title: Über Abbildung von Mannigfaltigkeiten
+  authors:
+  - L. E. J. Brouwer
+  id: 10.1007/BF01456931
+  type: paper
+  location: https://doi.org/10.1007/BF01456931
+  relationship: other
+  note: >-
+    Mathematische Annalen 71 (1911/1912), 97–115. Supplies the finite-dimensional no-retraction
+    principle (standard consequence of Brouwer's fixed-point theorem) passed explicitly as
+    BrouwerNoRetraction in proposition_5_1, sec6_switched_limit_to_suitable_LH, theorem_1_1a
+    through theorem_1_1d, sec7_holder_and_dimH_lower_bound, and corollary_7_1 (the trivial
+    fast-subspace case F = {0} is proved separately without Brouwer).
+- title: Sur le mouvement d'un liquide visqueux emplissant l'espace
+  authors:
+  - Jean Leray
+  id: 10.1007/BF02547354
+  type: paper
+  location: https://doi.org/10.1007/BF02547354
+  relationship: other
+  note: >-
+    Acta Mathematica 63 (1934), 193–248. Introduces the spatially mollified 3D Navier–Stokes
+    framework; pure_mollified_NS_global follows Leray's mollified continuation, while the
+    generalized well-posedness and continuous-dependence fields with arbitrary measurable bounded
+    drift V and space-time L^2 forcing D (mollified_NS_wellposed, mollified_NS_unique_and_cont_dep)
+    in GeneralMollifiedNSInputs are stated as standard consequences of Leray's framework together
+    with Ladyzhenskaya (1969).
+- title: Partial regularity of suitable weak solutions of the Navier-Stokes equations
+  authors:
+  - Luis Caffarelli
+  - Robert Kohn
+  - Louis Nirenberg
+  id: 10.1002/cpa.3160350604
+  type: paper
+  location: https://doi.org/10.1002/cpa.3160350604
+  relationship: other
+  note: >-
+    Communications on Pure and Applied Mathematics 35 (1982), 771–831. Establishes the suitable
+    weak solution framework used in GeneralMollifiedNSInputs (leray_hopf_compactness and
+    energy_extension_to_zero), alongside standard parabolic local energy and 3D Gagliardo–Nirenberg
+    consequences (with Ladyzhenskaya 1969, Nirenberg 1959, and Lions 1969).
+- title: Perturbation Theory for Linear Operators
+  authors:
+  - Tosio Kato
+  id: 10.1007/978-3-642-66282-9
+  type: book
+  location: https://doi.org/10.1007/978-3-642-66282-9
+  relationship: other
+  note: >-
+    Springer, Grundlehren der mathematischen Wissenschaften 132 (1966; reprint 1995), Chapters
+    III–IV. Supplies the analytic Fredholm and Riesz spectral decomposition framework supporting
+    GeneralHeatAndFredholmInputs.analytic_fredholm_riesz (which posits a countable exceptional set
+    specRadii such that every a > -1/4 with exp(a) not in specRadii gives a spectral split).
+- title: Semigroups of Linear Operators and Applications to Partial Differential Equations
+  authors:
+  - Amnon Pazy
+  id: 10.1007/978-1-4612-5561-1
+  type: book
+  location: https://doi.org/10.1007/978-1-4612-5561-1
+  relationship: other
+  note: >-
+    Springer, Applied Mathematical Sciences 44 (1983), Chapters 3–4. Supplies the Banach-space
+    Volterra perturbation semigroup framework and weak-to-mild semigroup uniqueness supporting
+    GeneralHeatAndFredholmInputs (volterra_compact_semigroup, linearized_mild_uniqueness).
+- title: Compact sets in the space L^p(0, T; B)
+  authors:
+  - Jacques Simon
+  id: 10.1007/BF01762360
+  type: paper
+  location: https://doi.org/10.1007/BF01762360
+  relationship: other
+  note: >-
+    Annali di Matematica Pura ed Applicata 146 (1987), 65–96. Together with Aubin (1963) and Lions
+    (1969), supports the local Aubin–Lions / Rellich–Kondrachov compactness consequence on varying
+    subintervals packaged in GeneralMollifiedNSInputs.local_aubin_lions_compactness.
+- title: The Mathematical Theory of Viscous Incompressible Flow
+  authors:
+  - Olga A. Ladyzhenskaya
+  type: book
+  location: Gordon and Breach, 2nd English ed., New York, 1969
+  relationship: other
+  note: >-
+    Chapters III and VI support the forced 3D heat/Stokes energy and drift-kernel estimates,
+    mollified drift-forcing well-posedness consequences, parabolic local energy identity, and 3D
+    Gagliardo–Nirenberg interpolation packaged in GeneralHeatAndFredholmInputs and
+    GeneralMollifiedNSInputs.
+- title: Partial Differential Equations
+  authors:
+  - Lawrence C. Evans
+  type: book
+  location: American Mathematical Society, Graduate Studies in Mathematics 19, 2nd ed., 2010
+  relationship: other
+  note: >-
+    Chapter 2 supports forced-heat Duhamel recovery, backward-heat uniqueness, harmonic Liouville
+    uniqueness, and Weyl's lemma packaged as standard consequences in GeneralHeatAndFredholmInputs
+    (forced_heat_liouville, weyl_liouville_joint_measurable).
+- title: Singular Integrals and Differentiability Properties of Functions
+  authors:
+  - Elias M. Stein
+  type: book
+  location: Princeton University Press, Princeton Mathematical Series 30, 1970
+  relationship: other
+  note: >-
+    Chapter II supplies Calderon–Zygmund L^2, L^{5/3}, weak L^2, and far-field bounds for the
+    double Riesz pressure operator rieszPressure in GeneralMollifiedNSInputs, as well as the
+    Plancherel Fourier multiplier framework in GeneralHeatAndFredholmInputs.heat_drift_kernel.
+- title: 'Navier-Stokes Equations: Theory and Numerical Analysis'
+  authors:
+  - Roger Temam
+  type: book
+  location: North-Holland, Studies in Mathematics and Its Applications 2, Amsterdam, 1977
+  relationship: other
+  note: >-
+    Chapter I, Section 1.4 supplies the Helmholtz–Weyl density of smooth compactly supported
+    solenoidal vector fields in H = L^2_sigma(R^3), passed as
+    GeneralHeatAndFredholmInputs.solenoidal_tests_separate.
+related_formalizations:
+- id: https://github.com/david44hello/paper_prevalent_3d_navier_stokes_nonuniqueness/commit/e78db961f92341e1a1028371d9da199a3d5c8e7d
+  relationship: builds-on
+  note: >-
+    Builds directly on the v2 proof library (all 15 statements and proofs on Lean 4.35.0). Splits
+    Section6Switched.lean (15,977 lines) into Section6SwitchedSetup.lean and Section6Switched.lean
+    to satisfy the 10,000-line per-file source cap, consolidates the shared definitions in
+    Defs/Unified.lean matching the definition prefix of RegistryChallenge.lean byte-for-byte
+    (re-exported by the four original Defs modules so shared definition names and their generated
+    auxiliary proof-term names align identically; no proof modules are duplicated in
+    RegistryChallenge.lean), reconciles inherited docstrings, and packages the self-contained
+    Mathlib-only RegistryChallenge.lean, RegistrySolution.lean, comparator.json, and
+    formalization.yaml.
+status:
+  scope: >-
+    All 15 declarations in comparator.json are compared directly. Three declarations
+    (sec2_curl_cross_eq_self, sec6_strong_initial_trace, sec6_ae_centered_bound) are proved
+    unconditionally from Mathlib and applied inside the main constructions. Twelve declarations
+    (sec2_localized_field_and_defect, sec3_spectral_split_and_lyapunov, lemma_3_1, lemma_4_1,
+    proposition_5_1, sec6_switched_limit_to_suitable_LH, theorem_1_1a, theorem_1_1b, theorem_1_1c,
+    theorem_1_1d, sec7_holder_and_dimH_lower_bound, corollary_7_1) are proved from explicit theorem
+    parameters (CIJPProfileData, BrouwerNoRetraction, GeneralHeatAndFredholmInputs,
+    GeneralMollifiedNSInputs) with zero custom axioms. No single Lean witness realizes the external
+    CIJP profile and textbook PDE/Fredholm inputs jointly; NonVacuity.lean tests seven individual
+    structural ingredients only. The proof library and RegistrySolution.lean contain zero proof
+    openings. RegistryChallenge.lean imports only Mathlib, contains 15 intentional proof openings
+    (one per compared theorem), and spans 968 lines and 98,687 bytes (exceeding the preferred
+    300-line / 32 KiB readability advisories while staying within the 1,000-line / 100 KiB source
+    caps; rendered file size is checked separately).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Google Gemini
+    - OpenAI Codex
+    framework: n/a
+    tool_setup: >-
+      Google Gemini sessions authored the proof library, executed the Section6Switched module split,
+      and prepared the registry challenge, metadata, and guide. A separate OpenAI Codex session
+      independently executed the cold build, axiom audit, all-module native and export replays,
+      external-kernel comparisons (con-ron and standalone nanoda 0.4.32), changed-definition
+      control, and Verso render check. Another separate OpenAI Codex session independently read all
+      15 statements, external input records, and prose against the v2 paper. Neither checking
+      session authored any proof or packaging file.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: local workstation
+    prompting_notes: n/a
+  spend_usd: subscription-based
+  notes: >-
+    Independent technical verification and independent mathematical reading were conducted in
+    separate sessions from proof authoring and registry packaging.
+fidelity:
+  divergences: >-
+    The 12 conditional statements take the CIJP self-similar profile (CIJPProfileData) and standard
+    textbook topology/PDE/Fredholm theorems (BrouwerNoRetraction, GeneralHeatAndFredholmInputs,
+    GeneralMollifiedNSInputs) as explicit theorem parameters rather than proving them from scratch
+    in Lean. The structure SmoothRadialCutoff encodes smoothness on R^3 together with both plateau
+    values (0 on norm(x) <= 1/2 and 1 on norm(x) >= 1) without asserting rotational invariance
+    (which no theorem in the paper requires; any smooth radial cutoff with those two plateau values
+    satisfies its fields). In
+    CIJPProfileData, U0_nonzero requires U_0 to be nonzero at some point off the origin, and the
+    scalar pressures PStar and PPhi are pointwise fields without separate smoothness or MemLp
+    binders (the proof of sec6_switched_limit_to_suitable_LH reconstructs the pressure potential for
+    solenoidal testing directly). In SpectralSplitAt, P and Q play separate roles (compact-test
+    pairings vs. Riesz spectral projection commuting with T) without imposing P != Q on H, and both
+    vanish when F = {0}. GeneralHeatAndFredholmInputs.analytic_fredholm_riesz posits a countable
+    exceptional set specRadii (with exp(a) not in specRadii) without asserting equality to the
+    spectral radii. HasUniqueSolution states that
+    at most one global suitable Leray–Hopf velocity exists for positive times; uniqueness among all
+    Leray–Hopf velocities implies HasUniqueSolution, so its subset inherits Haar nullity. The paper
+    prints one undivided Theorem 1.1; the letters a–d are formalization labels (with theorem_1_1d
+    recording density as an extra consequence). No claim is made about probability one under
+    arbitrary initial distributions, Baire genericity, or nonuniqueness for smooth initial data.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: >-
+    A separate OpenAI Codex session compared all 15 statements, definitions, and external input
+    records against the v2 manuscript and checked wording and scope alignment. A distinct OpenAI
+    Codex session independently executed the cold build, axiom audit, native and export kernel
+    replays, con-ron and nanoda comparisons, negative control, and render check. No human
+    verification is claimed.
+alignment:
+  namespace: NavierStokesPrevalence
+  statements:
+  - source: Section 2 (curl identity, v2 lines 144–173)
+    lean: NavierStokesPrevalence.sec2_curl_cross_eq_self
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional vector calculus identity curl(U_0 x x) = U_0 off the origin for any smooth
+      off-zero, divergence-free, homogeneous degree -1 field U_0 on R^3 \ {0}; applied jointly to
+      the cited core c.U0 in Section2Cutoff.lean line 470.
+  - source: Section 2 (localized field and uniform defect bound, v2 lines 144–206)
+    lean: NavierStokesPrevalence.sec2_localized_field_and_defect
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Conditional on CIJPProfileData. Constructs a smooth cutoff with both plateau values (0 on
+      norm(x) <= 1/2, 1 on norm(x) >= 1), scale rho > 0, and localized field psi in H with
+      SmoothOffOriginCoreSupportedIn psi c.U0 eta, norm(psi) < eta, V_b(t) -> psi in L^2 as
+      t -> 0+, and uniform L^2 bound on the Section 2 defect tensor for abs(b) <= 1 and 0 < t <= 1.
+  - source: Section 3.1 (spectral split and expanding Lyapunov norm, v2 lines 207–300)
+    lean: NavierStokesPrevalence.sec3_spectral_split_and_lyapunov
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Conditional on CIJPProfileData and GeneralHeatAndFredholmInputs. Produces a in (lambda, 1/4)
+      and SpectralSplitAt c a (allowing F = {0}, with H^1 regularity on F and separate roles for
+      compact-test P and Riesz Q), equivalence of the integral Lyapunov norm to L^2 norm on F,
+      2(f, A f)_* = norm(f)^2, nonincrease under exp(-tau A) for tau >= 0, and the exact dyadic
+      annular sum.
+  - source: Lemma 3.1 (v2 lines 304–326)
+    lean: NavierStokesPrevalence.lemma_3_1
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Conditional on CIJPProfileData and GeneralHeatAndFredholmInputs. From a local weak solution of
+      Eq. (4) obeying the local L^2(B_R) growth bound, continuous compact-solenoidal test pairings,
+      and prescribed weak initial trace at sigma, recovers global zH, ZH on [sigma, S] such that for
+      every positive time s in [sigma, S] (0 < s), Z(s) in F, P Z(s) = Z(s), and s d/ds P Z(s) =
+      (L - a I) P Z(s) (including one-sided endpoint derivatives), with weak spatial gradient in L^2
+      and global energy and dissipation bounds <= C_F S^d lyapNorm(P Z(S))^2 with C_F independent of
+      the local growth constant C_grow.
+  - source: Lemma 4.1 (v2 lines 375–439, 817–865)
+    lean: NavierStokesPrevalence.lemma_4_1
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Conditional on CIJPProfileData, GeneralHeatAndFredholmInputs, and GeneralMollifiedNSInputs.
+      Proves (a) whenever both bootstrap bounds (supCenteredEnergy <= M^2 and
+      lyapNorm(rescaledProjCoord) <= 1) hold at every center on [epsilon, t], strictness
+      supCenteredEnergy < M^2 holds at t for sufficiently large M and small t uniformly over
+      (b, epsilon, h, f) with lyapNorm(f_k) <= 2; and (b) under both bootstrap bounds along
+      t_j -> 0, subsequence convergence P Y_j(t_j) -> v and t_j d_j -> (L - a I) v for m >= 1
+      separated centers.
+  - source: Proposition 5.1 (v2 lines 611–620, 817–868)
+    lean: NavierStokesPrevalence.proposition_5_1
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Conditional on CIJPProfileData, GeneralHeatAndFredholmInputs, GeneralMollifiedNSInputs, and
+      BrouwerNoRetraction. Fixes uniform M > 0 and T in (0, 1) before (b, epsilon, h) and selects
+      f in F^m with lyapNorm(f_k) <= 2 preserving both bootstrap bounds on [epsilon, T] for both
+      F = {0} and F != {0}.
+  - source: Section 6 (strong initial attainment, v2 lines 764–771)
+    lean: NavierStokesPrevalence.sec6_strong_initial_trace
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional Hilbert-space deduction: for d > 0 and T0 > 0, weak convergence u(q) - V(q) -> g
+      in H, sharp upper norm bound norm(u(q) - V(q))^2 <= norm(g)^2 + C (M^2 q^d + q), and V(q) ->
+      psi imply strong convergence u(q) -> g + psi in H as q -> 0+; applied jointly in
+      Section6Switched.lean lines 8636–8647 and 8805–8821.
+  - source: Section 6 (almost-everywhere centered bound, v2 lines 792–801)
+    lean: NavierStokesPrevalence.sec6_ae_centered_bound
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional proof via Mathlib Lebesgue differentiation that every g in H = L^2_sigma(R^3)
+      satisfies CenteredBound g x at Lebesgue-almost every x in R^3 (v2 lines 798–799); applied
+      jointly in HaarNullPrevalence.lean lines 287–351 and 809–852.
+  - source: Section 6 & 7 (switched limit to suitable Leray–Hopf solutions, v2 lines 697–784, 864–868)
+    lean: NavierStokesPrevalence.sec6_switched_limit_to_suitable_LH
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Conditional on CIJPProfileData, GeneralHeatAndFredholmInputs, GeneralMollifiedNSInputs, and
+      BrouwerNoRetraction. For m separated qualifying centers (where g obeys Eq. (2)) and matched
+      localized fields psi_i, constructs global suitable Leray–Hopf solutions u_b from g + sum psi_i
+      for all b in [-1, 1]^m obeying the uniform centered remainder bound on B_{R sqrt(t)}(x_i) for
+      all R >= 1 and 0 < t <= T0.
+  - source: Theorem 1.1 (pointwise qualifying-center branching, v2 lines 90–114, 780–790)
+    lean: NavierStokesPrevalence.theorem_1_1a
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Conditional on CIJPProfileData, GeneralHeatAndFredholmInputs, GeneralMollifiedNSInputs, and
+      BrouwerNoRetraction. For each eta > 0, produces one small localized psi in H with core U_0
+      giving continuum immediate branching for g + tau_x psi at every g in H and qualifying x,
+      retaining the scope qualifications at v2 lines 109–114.
+  - source: Theorem 1.1 (almost-everywhere center branching, v2 lines 90–114, 792–801)
+    lean: NavierStokesPrevalence.theorem_1_1b
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Conditional on the same four inputs. Establishes continuum immediate branching for g + tau_x
+      psi at Lebesgue-almost every x in R^3 (v2 lines 798–799) for every g in H using the same
+      fixed psi.
+  - source: Theorem 1.1 (Haar nullity of non-branching and uniqueness, v2 lines 46–48, 90–114, 792–801)
+    lean: NavierStokesPrevalence.theorem_1_1c
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Conditional on the same four inputs. Shows {v | not HasContinuumSolutions v} is Haar null
+      witnessed by translationCubeMeasure psi, and {v | HasUniqueSolution v} (at most one global
+      suitable Leray–Hopf velocity for positive times) is Haar null in H; uniqueness among all
+      Leray–Hopf velocities implies HasUniqueSolution, so its subset inherits Haar nullity.
+  - source: Theorem 1.1 extra consequence (density of immediate branching, v2 lines 90–114)
+    lean: NavierStokesPrevalence.theorem_1_1d
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Conditional on the same four inputs. Records the extra consequence that initial velocities
+      admitting continuum immediate branching are dense in H.
+  - source: Section 7 (multi-center Holder separation and dimH >= m alpha, v2 lines 816–892)
+    lean: NavierStokesPrevalence.sec7_holder_and_dimH_lower_bound
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Conditional on the same four inputs. For m >= 1 separated qualifying centers and every T > 0,
+      produces a [-1, 1]^m family in SolutionSetOn T (g + sum psi_i) with space-time L^2 Holder
+      separation and dimH(SolutionSetOn T (g + sum psi_i)) >= m (a - lambda) / (a + 3/4).
+  - source: Corollary 7.1 (prevalent infinite Hausdorff dimension, v2 lines 46–48, 806–814, 894–910)
+    lean: NavierStokesPrevalence.corollary_7_1
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Conditional on the same four inputs. For each eta > 0, produces one Psi in H supported
+      strictly inside B_eta(0) with norm(Psi) < eta whose translationCubeMeasure Psi witnesses
+      prevalence of dimH(SolutionSetOn T v) = top for every T > 0 (covering the S_T(v) definition
+      at v2 lines 806–808 and the corollary at 810–814).
+acknowledgements: >-
+  Uses Mathlib v4.35.0 for EuclideanSpace, Bochner integrals, Lp spaces, Lebesgue differentiation
+  (IsUnifLocDoublingMeasure.ae_tendsto_average), Hausdorff dimension (root dimH), smooth bump
+  functions and ContDiff/fderiv calculus, continuous linear operators, compact operators, operator
+  exponentials, and Borel probability measures.

@@ -7,7 +7,7 @@ if [[ ${1:-} == --test ]]; then
     exec python3 -B scripts/audit.py --test
 fi
 
-for file in lean-toolchain lakefile.toml lake-manifest.json NavierStokesPrevalence.lean CLAIM_MAP.tsv; do
+for file in lean-toolchain lakefile.toml lake-manifest.json NavierStokesPrevalence.lean RegistryChallenge.lean RegistrySolution.lean comparator.json CLAIM_MAP.tsv; do
     if [[ ! -s "$file" ]]; then
         echo "Missing or empty release input: $file" >&2
         exit 1
@@ -29,6 +29,6 @@ if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then
     fi
     lake exe cache get
 fi
-lake --no-cache build
+lake --no-cache build NavierStokesPrevalence RegistrySolution RegistryChallenge
 python3 -B scripts/audit.py
 echo 'PASS Build, source scan and mapped declaration audit.'

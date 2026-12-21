@@ -46,7 +46,7 @@ lemma integral_norm_sq_eq_norm_sq (u : L2Field) :
   refine integral_congr_ae (Eventually.of_forall fun y => ?_)
   exact (real_inner_self_eq_norm_sq (u y)).symm
 
-/-- Set integral of `‖v‖²` over any set `A` is bounded by `(1 + δ⁻¹) ‖v - u‖² + (1 + δ) ∫_A ‖u‖²`. -/
+/-- Weighted `L²` triangle bound over any set `A` for `δ > 0`: `∫_A ‖v‖² ≤ (1 + δ⁻¹) ‖v - u‖² + (1 + δ) ∫_A ‖u‖²`. -/
 lemma setIntegral_norm_sq_le_weighted (u v : EnergySpace) (A : Set Space3)
     {δ : ℝ} (hδ : 0 < δ) :
     ∫ y in A, ‖(v.1 : Space3 → Space3) y‖ ^ 2 ≤

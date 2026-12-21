@@ -1096,7 +1096,7 @@ private lemma exists_initial_inversion
   have hR_tail_pos : 0 < R_tail := by
     dsimp [R_tail]
     linarith [Finset.sum_nonneg (s := Finset.univ) (f := R_tail_r) (fun r _ => (hR_tail_r_pos r).le)]
-  -- Minimum pairwise separation among distinct centers.
+  -- Positive pairwise separation lower bound among distinct centers (diagonal capped at 1).
   have hsep_pair : ∀ i k : Fin m, i ≠ k → 0 < ‖cfg.centers i - cfg.centers k‖ := by
     intro i k hne
     refine norm_pos_iff.mpr (sub_ne_zero.mpr fun heq => ?_)

@@ -38,9 +38,10 @@ theorem sec2_curl_cross_eq_self
   exact sec2_curl_cross_eq_self_proof U0 hSmooth hDiv hHom
 
 /-- Section 2 cutoff localization and uniform `L²` defect bound:
-for every `η > 0`, there exist a smooth radial cutoff `θ`, scale `ρ > 0`, and localized field
-`ψ ∈ H` with representative `localizedField c.U0 (θ.dilate ρ)` smooth off `0`, compactly
-supported inside the open ball `B_η(0)`, matching the nonzero homogeneous degree `-1` core `c.U0`
+for every `η > 0`, there exist a smooth cutoff `θ` (`SmoothRadialCutoff`, smooth with values `0`
+on `‖x‖ ≤ 1/2` and `1` on `‖x‖ ≥ 1`), scale `ρ > 0`, and localized field `ψ ∈ H` with
+representative `localizedField c.U0 (θ.dilate ρ)` smooth off `0`, compactly supported inside the
+open ball `B_η(0)`, matching the homogeneous degree `-1` core `c.U0` (nonzero somewhere off `0`)
 near `0`, and having `‖ψ‖₂ < η`; moreover `V_b(t) → ψ` in `L²(ℝ³)` as `t ↓ 0` and the concrete
 Section 2 defect tensor `defectTensor c (θ.dilate ρ) b t` is componentwise `L²` and uniformly
 bounded on `(0, 1]` for all `|b| ≤ 1`. -/
@@ -72,9 +73,9 @@ theorem sec2_localized_field_and_defect
 /-- Section 3.1 spectral split application: from `CIJPProfileData` and the general analytic
 Fredholm / Riesz spectral theory (`GeneralHeatAndFredholmInputs`), there exist a spectral-gap
 exponent `a ∈ (λ, 1/4)` and a full `SpectralSplitAt c a` on the actual linearized semigroup
-around `c.U` (including `H¹` regularity of `F`, compact-test projection `P` distinct from `Q`,
-exact integral Lyapunov norm equivalence, `2(f, A f)_* = ‖f‖₂²`, contraction under `e^{-τ A}`,
-and exact dyadic annular sum). -/
+around `c.U` (including `H¹` regularity of `F`, compact-test projection `P` and Riesz projection
+`Q` with separate roles, exact integral Lyapunov norm equivalence, `2(f, A f)_* = ‖f‖₂²`,
+nonincrease under `e^{-τ A}` for `τ ≥ 0`, and exact dyadic annular sum). -/
 theorem sec3_spectral_split_and_lyapunov
     (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs) :
     ∃ (a : ℝ) (_ha1 : c.lam < a) (_ha2 : a < (1 : ℝ) / 4) (sp : SpectralSplitAt c a),
@@ -93,11 +94,11 @@ theorem sec3_spectral_split_and_lyapunov
 /-- Lemma 3.1 (Recovery from local bounds on the actual linearized equation (4)):
 for `0 ≤ σ < S ≤ 1` and any local weak solution `z` of Eq. (4) obeying the local `L²(B_R)`
 growth bound (Eq. (6)) and weak initial trace `initF`, there is a recovered global evolution
-`zH, ZH` covering EVERY positive time `s ∈ [σ, S]` (including the positive initial endpoint `σ > 0`
-and terminal endpoint `S`) with `Z(s) ∈ F`, `P Z(s) = Z(s)` (compact-test `P` distinct from Riesz `Q`),
-`s ∂_s Z(s) = (L - a I) Z(s)` (including one-sided endpoint derivatives on `[σ, S]`),
-genuine space-time `L²` weak spatial gradient `gradZ`, and global energy/dissipation bound (Eq. (7))
-`≤ C_F S^d |P Z(S)|_*²` with `C_F` independent of the growth bound `C_grow`. -/
+`zH, ZH` on `[σ, S]` with `Z(s) ∈ F`, `P Z(s) = Z(s)` (compact-test projection `P`), and
+`s ∂_s P Z(s) = (L - a I) P Z(s)` at every positive time `s ∈ [σ, S]` (`0 < s`, including
+one-sided endpoint derivatives), genuine space-time `L²` weak spatial gradient `gradZ`, and
+global energy/dissipation bounds (Eq. (7)) `≤ C_F S^d |P Z(S)|_*²` with `C_F` independent of the
+growth bound `C_grow`. -/
 theorem lemma_3_1
     (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs)
     (a : ℝ) (ha1 : c.lam < a) (ha2 : a < (1 : ℝ) / 4) (sp : SpectralSplitAt c a) :
@@ -138,11 +139,12 @@ theorem lemma_3_1
 
 /-- Lemma 4.1 (Compactness and strictness of the concrete centered energy (Eq. (10)) on actual
 solutions of Eq. (8), for `m ≥ 1` separated centers):
-(a) for sufficiently large `M` and sufficiently small `t`, the centered energy bound is strict at `t`,
-uniformly in `(b, ε, h, f)` with `|f_k|_* ≤ 2` at every center `k`;
-(b) along any bootstrap-bounded sequence with fixed `M` and `t_j ↓ 0`, a common subsequence gives
-an existing time derivative `d_j` on `[ε_j, 1]` (including the right derivative at `t_j = ε_j`)
-such that `P Y_j(t_j) → v` and `t_j d_j → (L - a I) v` for some `v ∈ F`. -/
+(a) for sufficiently large `M` and sufficiently small `t`, whenever both bootstrap bounds
+(`supCenteredEnergy ≤ M²` and `lyapNorm (rescaledProjCoord) ≤ 1`) hold at every center across
+`[ε, t]`, the centered energy bound is strict at `t`, uniformly in `(b, ε, h, f)` with `|f_k|_* ≤ 2`;
+(b) along any sequence obeying both bootstrap bounds on `[ε_j, t_j]` with fixed `M` and `t_j ↓ 0`,
+a common subsequence gives an existing time derivative `d_j` on `[ε_j, 1]` (including the right
+derivative at `t_j = ε_j`) such that `P Y_j(t_j) → v` and `t_j d_j → (L - a I) v` for some `v ∈ F`. -/
 theorem lemma_4_1
     (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs)
     (ns : GeneralMollifiedNSInputs)
@@ -231,9 +233,9 @@ theorem proposition_5_1
 
 /-! ## Section 6: Switched Limit, Strong Attainment, Lebesgue Differentiation, and Theorem 1.1 -/
 
-/-- Section 6 strong initial attainment: weak convergence `u(q) - V(q) ⇀ g` in `H` plus the
-sharp upper norm bound `‖u(q) - V(q)‖² ≤ ‖g‖² + C (M² q^d + q)` and `V(q) → ψ` in `H` imply
-strong convergence `u(q) → g + ψ` in `H` as `q ↓ 0`. -/
+/-- Section 6 strong initial attainment: for `d > 0` and `T0 > 0`, weak convergence
+`u(q) - V(q) ⇀ g` in `H` plus the sharp upper norm bound `‖u(q) - V(q)‖² ≤ ‖g‖² + C (M² q^d + q)`
+on `(0, T0]` and `V(q) → ψ` in `H` imply strong convergence `u(q) → g + ψ` in `H` as `q ↓ 0`. -/
 theorem sec6_strong_initial_trace
     (u V : ℝ → EnergySpace) (g ψ : EnergySpace) (C M d T0 : ℝ)
     (hd : 0 < d) (hT0 : 0 < T0)
@@ -257,7 +259,8 @@ from `Proposition 5.1`, defect cancellation, vanishing of the error in Eq. (15) 
 Leray--Hopf compactness, strong attainment via `sec6_strong_initial_trace`, and weak lower
 semicontinuity, for any `m` separated centers where `g` obeys (2), there exist uniform `M, T_0`
 such that every `b ∈ [-1, 1]^m` yields a global suitable Leray--Hopf solution from `g + ∑ ψ_i`
-satisfying the centered remainder bound `‖u_b(t) - V_b(t)‖_{L²(B_{R√t}(x_i))} ≤ M R^d t^{a + 1/4}`. -/
+satisfying the centered remainder bound `‖u_b(t) - V_b(t)‖_{L²(B_{R√t}(x_i))} ≤ M R^d t^{a + 1/4}`
+for all `R ≥ 1` and `0 < t ≤ T_0`. -/
 theorem sec6_switched_limit_to_suitable_LH
     (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs)
     (ns : GeneralMollifiedNSInputs) (brouwer : BrouwerNoRetraction)
@@ -319,9 +322,10 @@ theorem theorem_1_1b
 
 /-- Theorem 1.1(c): For the same localized field `ψ ∈ H`, the set of initial velocities without
 continuum immediate branching is Haar null in `H`, explicitly witnessed by the compactly
-supported translation measure `translationCubeMeasure ψ`; in particular, the set of data with a
-unique global suitable Leray--Hopf velocity (hence uniqueness of Leray--Hopf solutions) is
-Haar null in `H`. -/
+supported translation measure `translationCubeMeasure ψ`; in particular, the set
+`{ v | HasUniqueSolution v }` of data admitting at most one global suitable Leray--Hopf velocity
+for positive times is Haar null in `H` (uniqueness among all Leray--Hopf velocities implies
+`HasUniqueSolution`, so its subset inherits Haar nullity). -/
 theorem theorem_1_1c
     (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs)
     (ns : GeneralMollifiedNSInputs) (brouwer : BrouwerNoRetraction) :

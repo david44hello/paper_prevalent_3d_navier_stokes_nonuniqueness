@@ -26,8 +26,8 @@ lemma integrable_inner_smooth_compact (u : L2Field) {η : Space3 → Space3}
   rw [hy]
 
 /-- The compact-test projection `P` is the identity on `F`: `P (embed f) = f` for all `f ∈ F`.
-Note: `P` is defined purely by pairings with smooth compactly supported solenoidal tests and is
-strictly distinct from the Riesz spectral projection `Q`. -/
+Note: `P` is defined purely by pairings with smooth compactly supported solenoidal tests and plays
+a separate role from the Riesz spectral projection `Q` (both vanish when `F = {0}`). -/
 theorem compactTestProj_apply_embed
     {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     {embed : F →ₗᵢ[ℝ] EnergySpace}
