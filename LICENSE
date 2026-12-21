@@ -1,0 +1,14 @@
+Dual-Scope License Notice
+
+1. Manuscript (`paper/`, `prevalent_3d_navier_stokes_nonuniqueness_v1.pdf`, `prevalent_3d_navier_stokes_nonuniqueness.tex`):
+   Copyright (C) Dave Goel 2026. All rights reserved.
+
+2. Lean 4 formalization companion, comparator configuration, and repository documentation (`lean/`, `comparator/`, and root documentation):
+   Copyright (C) Dave Goel 2026.
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use these files except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   See `LICENSE-APACHE` for the full text of the Apache License, Version 2.0.

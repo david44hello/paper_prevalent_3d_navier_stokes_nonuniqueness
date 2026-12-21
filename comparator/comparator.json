@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "NavierStokesPrevalence",
+  "theorem_names": [
+    "NavierStokesPrevalence.sec2_curl_cross_eq_self",
+    "NavierStokesPrevalence.sec2_localized_field_and_defect",
+    "NavierStokesPrevalence.sec3_spectral_split_and_lyapunov",
+    "NavierStokesPrevalence.lemma_3_1",
+    "NavierStokesPrevalence.lemma_4_1",
+    "NavierStokesPrevalence.proposition_5_1",
+    "NavierStokesPrevalence.sec6_strong_initial_trace",
+    "NavierStokesPrevalence.sec6_ae_centered_bound",
+    "NavierStokesPrevalence.sec6_switched_limit_to_suitable_LH",
+    "NavierStokesPrevalence.theorem_1_1a",
+    "NavierStokesPrevalence.theorem_1_1b",
+    "NavierStokesPrevalence.theorem_1_1c",
+    "NavierStokesPrevalence.theorem_1_1d",
+    "NavierStokesPrevalence.sec7_holder_and_dimH_lower_bound",
+    "NavierStokesPrevalence.corollary_7_1"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
