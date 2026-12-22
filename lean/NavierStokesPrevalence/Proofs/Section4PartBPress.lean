@@ -1,7 +1,8 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import NavierStokesPrevalence.Defs.TextbookInputs
+public import NavierStokesPrevalence.Defs.AnalyticFacts
+public import NavierStokesPrevalence.Analysis.Profile
 public import NavierStokesPrevalence.Proofs.Section4PartBDeriv
 public import NavierStokesPrevalence.Proofs.Section4PartBFormula
 public import NavierStokesPrevalence.Proofs.Section4PartBEqui
@@ -228,7 +229,7 @@ set_option maxHeartbeats 2000000 in
 /-- Uniform `L¹`-in-time pressure bound on `B_R(0)` for any rescaled solution `(zH, z_meas, g_res, F_res, p_res)`
 satisfying `supCenteredEnergy ≤ M²`. -/
 lemma rescaled_pressure_ball_bound
-    (c : CIJPProfileData) (ns : GeneralMollifiedNSInputs)
+    (c : CIJPProfileData) (ns : MollifiedNSFacts)
     {a : ℝ} (ha1 : c.lam < a) (ha2 : a < (1 : ℝ) / 4)
     (θ : SmoothRadialCutoff) (ker : MollifierKernel)
     {m : ℕ} (cfg : SeparatedCenters m) (i : Fin m)
@@ -1230,7 +1231,7 @@ set_option maxHeartbeats 800000 in
 /-- Uniform equicontinuity of `s ↦ ∫ y, inner ℝ (z_meas s y) (η y)` on `[ε / t, 1]` for every
 `η : Space3 → Space3` with `IsSmoothCompactVec η`, uniformly over all bootstrap-bounded solutions. -/
 lemma rescaled_equicontinuity
-    (c : CIJPProfileData) (ns : GeneralMollifiedNSInputs)
+    (c : CIJPProfileData) (ns : MollifiedNSFacts)
     {a : ℝ} (ha1 : c.lam < a) (ha2 : a < (1 : ℝ) / 4)
     (θ : SmoothRadialCutoff) (ker : MollifierKernel)
     {m : ℕ} (cfg : SeparatedCenters m) (i : Fin m)

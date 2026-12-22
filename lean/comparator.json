@@ -1,6 +1,7 @@
 {
-  "challenge_module": "Challenge",
-  "solution_module": "NavierStokesPrevalence",
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
   "theorem_names": [
     "NavierStokesPrevalence.sec2_curl_cross_eq_self",
     "NavierStokesPrevalence.sec2_localized_field_and_defect",
@@ -18,7 +19,6 @@
     "NavierStokesPrevalence.sec7_holder_and_dimH_lower_bound",
     "NavierStokesPrevalence.corollary_7_1"
   ],
-  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Classical.choice",

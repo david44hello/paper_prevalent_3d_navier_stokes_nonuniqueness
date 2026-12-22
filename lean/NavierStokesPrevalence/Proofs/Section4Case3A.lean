@@ -1,7 +1,8 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import NavierStokesPrevalence.Defs.TextbookInputs
+public import NavierStokesPrevalence.Defs.AnalyticFacts
+public import NavierStokesPrevalence.Analysis.Profile
 public import NavierStokesPrevalence.Proofs.Section2Cutoff
 public import NavierStokesPrevalence.Proofs.Section3Lyapunov
 public import NavierStokesPrevalence.Proofs.Section3Lemma31Full
@@ -74,7 +75,7 @@ set_option maxHeartbeats 1200000 in
 /-- Subcase 3a (`σ_j → σ` and `S_j → σ`, i.e., `S = σ`): every time-integral term on `(σ_j, s_end)`
 vanishes as `j → ∞`, leaving `M² ≤ (3 / 2) * (2 / c1)² < M²`. -/
 lemma case3a_sigma_eq_S_contradiction
-    (c : CIJPProfileData) (ns : GeneralMollifiedNSInputs)
+    (c : CIJPProfileData) (ns : MollifiedNSFacts)
     (θ : SmoothRadialCutoff) (ker : MollifierKernel)
     {m : ℕ} (cfg : SeparatedCenters m) {a : ℝ} (ha1 : c.lam < a) (ha2 : a < (1 : ℝ) / 4)
     (sp : SpectralSplitAt c a) (g : EnergySpace) (i0 : Fin m)

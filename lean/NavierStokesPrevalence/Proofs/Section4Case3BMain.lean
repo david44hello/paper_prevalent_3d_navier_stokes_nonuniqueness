@@ -1,7 +1,8 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import NavierStokesPrevalence.Defs.TextbookInputs
+public import NavierStokesPrevalence.Defs.AnalyticFacts
+public import NavierStokesPrevalence.Analysis.Profile
 public import NavierStokesPrevalence.Proofs.Section2Cutoff
 public import NavierStokesPrevalence.Proofs.Section3Lyapunov
 public import NavierStokesPrevalence.Proofs.Section3Lemma31Full
@@ -64,7 +65,7 @@ constructs the limiting `C([σ, S]; H) ∩ L²([σ, S]; H¹)` solution `(zH, gra
 obeying the full distributional PDE (with Riesz pressure `p_lim`), `lemma_3_1_proof`'s uniform
 `C_F` bounds (independent of `M`), and `gradZ_lim =ᵐ gradZ_31` on `(σ, S) × B_3`. -/
 lemma case3b_limit_pde_and_lemma31
-    (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs) (ns : GeneralMollifiedNSInputs)
+    (c : CIJPProfileData) (hf : HeatAndFredholmFacts) (ns : MollifiedNSFacts)
     (θ : SmoothRadialCutoff) (ker : MollifierKernel)
     {m : ℕ} (cfg : SeparatedCenters m) {a : ℝ} (ha1 : c.lam < a) (ha2 : a < (1 : ℝ) / 4)
     (sp : SpectralSplitAt c a) (g : EnergySpace) (i0 : Fin m)

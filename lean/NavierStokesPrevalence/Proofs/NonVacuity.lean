@@ -4,7 +4,7 @@ module
 public import NavierStokesPrevalence.Defs.EnergySpace
 public import NavierStokesPrevalence.Defs.NavierStokes
 public import NavierStokesPrevalence.Defs.CitedCIJP
-public import NavierStokesPrevalence.Defs.TextbookInputs
+public import NavierStokesPrevalence.Defs.AnalyticFacts
 public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 
@@ -18,7 +18,7 @@ open MeasureTheory Filter Topology
 /-! ## Non-Degenerate Consistency & Non-Vacuity Witnesses -/
 
 /-- Witness 1: `IsSmoothCompactScalar` (`ContDiff ℝ ∞` + `HasCompactSupport`) is non-empty
-and contains a strictly positive bump function `φ` with `φ 0 = 1`. -/
+and contains a nonnegative bump function `φ` with `φ 0 = 1`. -/
 theorem nonvac_smooth_compact_scalar :
     ∃ φ : Space3 → ℝ, IsSmoothCompactScalar φ ∧ φ 0 = 1 ∧ ∀ x, 0 ≤ φ x := by
   let b : ContDiffBump (0 : Space3) :=

@@ -1,23 +1,22 @@
-# Lean 4 Formalization
+# Lean 4 formalization: Unforced 3D Navier–Stokes Splits Almost Every Finite-Energy Flow Into Infinitely Many Solutions
 
-The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_prevalent_3d_navier_stokes_nonuniqueness).
+This folder proves the main results of the paper for actual global suitable Leray–Hopf solutions on $\mathbb{R}^3$.
 
-This directory contains the Lean 4 (`v4.35.0`) formalization of the main results of *Unforced 3D Navier-Stokes Splits Almost Every Finite-Energy Flow Into Infinitely Many Solutions* (Theorem 1.1, Lemma 3.1, Lemma 4.1, Proposition 5.1, Corollary 7.1, and supporting section deductions), proved from explicit hypotheses: the cited self-similar profile of Cadiot–Ionescu–Jia–Palasek (Proposition 1.2, Lemma 2.10, (2.89)–(2.91)), standard theorems, several steps argued in the paper and not formalized here, and one measurability fact that the paper takes for granted. They are listed in [AUDIT_NOTES.md](AUDIT_NOTES.md), Section 2.
+- **Theorem 1.1** (a continuum of solutions after adding one small field at almost any point, Haar-null exceptions, density): proved from the cited profile.
+- **Corollary 7.1** (infinite Hausdorff dimension of the solution set for prevalent initial velocities): proved from the cited profile.
+- **Lemma 3.1, Lemma 4.1, Proposition 5.1** and the steps of Sections 2, 3, 6 and 7: proved from the cited profile, except three statements that do not need it.
 
-For the full scope and the claim map, see [WHAT_TO_READ.md](WHAT_TO_READ.md).
+The only outside result that is assumed is `CIJPProfileData`, the self-similar profile of Cadiot, Ionescu, Jia and Palasek (2026), stated as in their paper. All proofs use only Lean's three standard axioms. The one file with open proofs is `RegistryChallenge.lean`. It states the fifteen compared theorems for an independent check with `lake comparator`. Start with [WHAT_TO_READ.md](WHAT_TO_READ.md). The scope of each statement is in `CLAIM_MAP.tsv` and [AUDIT_NOTES.md](AUDIT_NOTES.md).
 
-## How to verify
+## How to check it
 
-Install Lean 4 (`v4.35.0`) via `elan`, then run from `lean/`:
+Install Lean 4 with `elan` and run, in this folder:
 
 ```bash
 ./scripts/check.sh
+lake comparator --config comparator.json
 ```
 
-Expected final output:
+The script scans the sources, builds the library, the challenge and the solution, and compares the axiom reports of the declarations in `CLAIM_MAP.tsv` with `AUDIT.md`. The comparator checks that the library proves exactly the statements of the challenge.
 
-```text
-PASS Build, source scan and mapped declaration audit.
-```
-
-Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see `LICENSE`.
+Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see `../LICENSE`.

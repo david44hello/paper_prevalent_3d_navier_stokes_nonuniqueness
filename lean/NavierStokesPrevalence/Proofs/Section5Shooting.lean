@@ -1,7 +1,8 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import NavierStokesPrevalence.Defs.TextbookInputs
+public import NavierStokesPrevalence.Defs.AnalyticFacts
+public import NavierStokesPrevalence.Analysis.Profile
 public import NavierStokesPrevalence.Proofs.Section3Lyapunov
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
@@ -306,8 +307,10 @@ lemma exists_gt_one_after_pos_deriv
   exact ⟨s, ⟨hs_gt, hs_lt⟩, by linarith⟩
 
 /-- General finite-dimensional shooting theorem (`Proposition 5.1` and Section 7 `K^m` shooting):
-handles BOTH `F = {0}` (`m = 0` or `Subsingleton sp.F`) AND `F ≠ {0}` (`1 ≤ m` and `Nontrivial sp.F`)
-via continuous first-contact time `τ : K^m → [ε, T)` and Brouwer's no-retraction theorem. -/
+branches on whether the product `Fin m → LyapVec sp` (with equivalent coordinates in `sp.F`) is
+trivial (`m = 0` or `Subsingleton sp.F`, handled directly by the energy argument without Brouwer)
+or nontrivial (`1 ≤ m` and `Nontrivial sp.F`, handled via continuous first-contact time
+`τ : K^m → [ε, T)` and `BrouwerNoRetraction`). -/
 theorem finite_dim_shooting_engine
     {c : CIJPProfileData} {a : ℝ} (sp : SpectralSplitAt c a)
     (brouwer : BrouwerNoRetraction)

@@ -2,7 +2,8 @@
 module
 
 public import NavierStokesPrevalence.Defs.CitedCIJP
-public import NavierStokesPrevalence.Defs.TextbookInputs
+public import NavierStokesPrevalence.Analysis.Profile
+public import NavierStokesPrevalence.Defs.AnalyticFacts
 public import NavierStokesPrevalence.Proofs.DyadicShells
 public import NavierStokesPrevalence.Proofs.NonVacuity
 public import NavierStokesPrevalence.Proofs.Section2Curl

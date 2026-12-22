@@ -1,7 +1,8 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import NavierStokesPrevalence.Defs.TextbookInputs
+public import NavierStokesPrevalence.Defs.AnalyticFacts
+public import NavierStokesPrevalence.Analysis.Profile
 public import NavierStokesPrevalence.Proofs.Section2Cutoff
 public import NavierStokesPrevalence.Proofs.Section3Lyapunov
 public import NavierStokesPrevalence.Proofs.Section3Lemma31Full
@@ -194,7 +195,7 @@ lemma case1_r_tendsto_atTop_contradiction
 /-- Case 2 contradiction (`r_j → r_lim ∈ (0, ∞)`): by `uniform_strong_conv_and_dissip_zero`,
 `M² = lim E_{r_j}(t_j) ≤ max (max Cg 0) ‖g‖² < M²`. -/
 lemma case2_r_tendsto_pos_contradiction
-    (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs)
+    (c : CIJPProfileData) (hf : HeatAndFredholmFacts)
     (θ : SmoothRadialCutoff) (ker : MollifierKernel)
     {m : ℕ} (cfg : SeparatedCenters m) {a : ℝ} (ha1 : c.lam < a) (ha2 : a < (1 : ℝ) / 4)
     (sp : SpectralSplitAt c a) (g : EnergySpace) (i0 : Fin m)
@@ -514,8 +515,8 @@ every regularized solution obeying the bootstrap bounds on `[ε, t]` with `t ≤
 STRICT centered energy inequality `supCenteredEnergy w gradW (cfg.centers k) a ε t < M²` at every
 center `k : Fin m`. -/
 theorem lemma_4_1_partA
-    (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs)
-    (ns : GeneralMollifiedNSInputs)
+    (c : CIJPProfileData) (hf : HeatAndFredholmFacts)
+    (ns : MollifiedNSFacts)
     (a : ℝ) (ha1 : c.lam < a) (ha2 : a < (1 : ℝ) / 4) (sp : SpectralSplitAt c a)
     (θ : SmoothRadialCutoff) (ker : MollifierKernel)
     {m : ℕ} (cfg : SeparatedCenters m) (g : EnergySpace)

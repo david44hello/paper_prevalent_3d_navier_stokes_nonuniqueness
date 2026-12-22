@@ -1,7 +1,8 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import NavierStokesPrevalence.Defs.TextbookInputs
+public import NavierStokesPrevalence.Defs.AnalyticFacts
+public import NavierStokesPrevalence.Analysis.Profile
 public import NavierStokesPrevalence.Proofs.DyadicShells
 public import NavierStokesPrevalence.Proofs.Section2Curl
 public import NavierStokesPrevalence.Proofs.Section3Lyapunov
@@ -1096,7 +1097,7 @@ private lemma exists_initial_inversion
   have hR_tail_pos : 0 < R_tail := by
     dsimp [R_tail]
     linarith [Finset.sum_nonneg (s := Finset.univ) (f := R_tail_r) (fun r _ => (hR_tail_r_pos r).le)]
-  -- Minimum pairwise separation among distinct centers.
+  -- Positive pairwise separation lower bound among distinct centers (diagonal capped at 1).
   have hsep_pair : ∀ i k : Fin m, i ≠ k → 0 < ‖cfg.centers i - cfg.centers k‖ := by
     intro i k hne
     refine norm_pos_iff.mpr (sub_ne_zero.mpr fun heq => ?_)
@@ -4828,8 +4829,8 @@ private lemma supCenteredEnergy_joint_continuousOn
 (`Section5Shooting.lean`), covering both `F = {0}` and `F ≠ {0}` and arbitrary `m ≥ 0`
 separated centers. -/
 theorem proposition_5_1_from_lemma_4_1
-    (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs)
-    (ns : GeneralMollifiedNSInputs) (brouwer : BrouwerNoRetraction)
+    (c : CIJPProfileData) (hf : HeatAndFredholmFacts)
+    (ns : MollifiedNSFacts) (brouwer : BrouwerNoRetraction)
     (a : ℝ) (ha1 : c.lam < a) (ha2 : a < (1 : ℝ) / 4) (sp : SpectralSplitAt c a)
     (θ : SmoothRadialCutoff) (ker : MollifierKernel)
     {m : ℕ} (cfg : SeparatedCenters m) (g : EnergySpace)

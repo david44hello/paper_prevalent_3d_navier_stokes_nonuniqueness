@@ -1,11 +1,11 @@
 # Unforced 3D Navier-Stokes Splits Almost Every Finite-Energy Flow Into Infinitely Many Solutions
 
 **Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
-**Release:** `v4` (December 22, 2026, 07:30 UTC). Footnote 2 and the matching Lean 4 scope texts corrected: they now name the steps argued in the paper that the Lean 4 files take as inputs. Scope of earlier work made precise in the abstract and Figure 1; one limitation and one credit added. Theorems, proofs, and Lean 4 code are unchanged from v3. First version: December 20, 2026, 19:45 UTC.
-**Preprint:** [Zenodo (`v4`): 10.5281/zenodo.25516692](https://doi.org/10.5281/zenodo.25516692) · [Latest version (Zenodo): 10.5281/zenodo.25461556](https://doi.org/10.5281/zenodo.25461556) · [Hexagon 2612.05263](https://hexagonmath.org/2612.05263)
-**GitHub release tag:** [`v4`](https://github.com/david44hello/paper_prevalent_3d_navier_stokes_nonuniqueness/tree/v4) · **Cryptographic timestamp proofs:** [`timestamps/` on `main`](https://github.com/david44hello/paper_prevalent_3d_navier_stokes_nonuniqueness/tree/main/timestamps)
+**Release:** `v5` (December 22, 2026, 11:00 UTC). Lean 4 proofs completed: the cited self-similar profile is now their only outside input. All text of the paper except the version lines and Footnote 2 is unchanged from v4. First version: December 20, 2026, 19:45 UTC.
+**Preprint:** [Zenodo (`v5`): 10.5281/zenodo.25522505](https://doi.org/10.5281/zenodo.25522505) · [Latest version (Zenodo): 10.5281/zenodo.25461556](https://doi.org/10.5281/zenodo.25461556) · [Hexagon 2612.05263](https://hexagonmath.org/2612.05263)
+**GitHub release tag:** [`v5`](https://github.com/david44hello/paper_prevalent_3d_navier_stokes_nonuniqueness/tree/v5) · **Cryptographic timestamp proofs:** [`timestamps/` on `main`](https://github.com/david44hello/paper_prevalent_3d_navier_stokes_nonuniqueness/tree/main/timestamps)
 
-[Read the `v4` paper](paper/prevalent_3d_navier_stokes_nonuniqueness_v4.pdf) · [`v4` LaTeX source](paper/prevalent_3d_navier_stokes_nonuniqueness_v4.tex)
+[Read the `v5` paper](paper/prevalent_3d_navier_stokes_nonuniqueness_v5.pdf) · [`v5` LaTeX source](paper/prevalent_3d_navier_stokes_nonuniqueness_v5.tex)
 
 ## Abstract
 
@@ -13,25 +13,24 @@ We prove that uniqueness of Leray–Hopf solutions of the unforced incompressibl
 
 ## Lean 4 Verification
 
-Lean 4 source: [`lean/`](https://github.com/david44hello/paper_prevalent_3d_navier_stokes_nonuniqueness/tree/v4/lean) (checked with `lake comparator` using `nanoda` 0.4.32). 3 of 15 checked statements are proved unconditionally (the Section 2 curl identity, the Section 6 strong initial attainment from the weak limit and norm bound, and the Section 6 almost-everywhere centered bound), and 12 (the Section 2 localization and defect bound, the Section 3 spectral split and expanding norm, Lemma 3.1, Lemma 4.1, Proposition 5.1, the Section 6 passage to suitable Leray–Hopf solutions, four statements for Theorem 1.1 and its consequences covering every qualifying center, almost every center, Haar nullity, and density, the Section 7 separation and Hausdorff-dimension lower bound, and Corollary 7.1) are proved from explicit hypotheses, namely the self-similar profile of Cadiot, Ionescu, Jia, and Palasek (2026), standard theorems (Brouwer's no-retraction theorem, the Riesz-transform formula and Calderón–Zygmund bounds for the pressure, Gagliardo–Nirenberg interpolation, and density of solenoidal test fields), several steps argued in this paper rather than formalized in Lean (two short deductions from the cited profile, the compact drift kernel, Volterra semigroup, Fredholm–Riesz decomposition behind the spectral split, and weak-to-mild uniqueness for the linearized flow, the local-to-global recovery in the proof of Lemma 3.1, the well-posedness and local energy identity of the mollified equations, local compactness and the final Leray–Hopf limit passage, and the extension of the energy inequalities to time zero), and the joint measurability of the solutions in time and space, which the paper takes for granted, all passed as theorem inputs (not formalized in Lean, and not custom Lean axioms).
+Lean 4 source: [`lean/`](https://github.com/david44hello/paper_prevalent_3d_navier_stokes_nonuniqueness/tree/v5/lean) (checked with `lake comparator` using `nanoda` 0.4.32). 3 of 15 checked statements are proved unconditionally (the Section 2 curl identity, the Section 6 strong initial attainment from the weak limit and norm bound, and the Section 6 almost-everywhere centered bound), and 12 (the Section 2 localization and defect bound, the Section 3 spectral split and expanding norm, Lemma 3.1, Lemma 4.1, Proposition 5.1, the Section 6 passage to suitable Leray–Hopf solutions, four statements for Theorem 1.1 and its consequences covering every qualifying center, almost every center, Haar nullity, and density, the Section 7 separation and Hausdorff-dimension lower bound, and Corollary 7.1) are proved from one cited result (the self-similar profile of Cadiot, Ionescu, Jia, and Palasek (2026), Proposition 1.2, Lemma 2.10, formulas (2.89)–(2.91), and Section 2.5) passed as a theorem input (not formalized in Lean, and not a custom Lean axiom).
 
 ## How to Check the Lean Files
 
-The instructions are in [`lean/README.md`](lean/README.md) and [`comparator/README.md`](comparator/README.md), and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv) lists the Lean name of each checked statement. The section, theorem, and equation numbers in these files are the same in `v2`, `v3`, and `v4`.
+The instructions are in [`lean/README.md`](lean/README.md), and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv) lists the Lean name of each checked statement. The section, theorem, and equation numbers in these files are the same in all versions since `v2`.
 
 ## Contents
 
-- `paper/prevalent_3d_navier_stokes_nonuniqueness_v4.pdf`: the paper (`v4`, 18 pages; MD5 `b3cef6bfa77a83730b810ab145aedb96`)
-- `paper/prevalent_3d_navier_stokes_nonuniqueness_v4.tex`: complete LaTeX source in one file (`v4`; MD5 `8b0e817f48cc6577219248e3a682be54`)
-- `lean/`: the Lean 4 (`v4.35.0`) files; code unchanged from `v2`, scope notes in the guides corrected in `v4`
-- `comparator/`: the `lake comparator` challenge (`Challenge.lean`), configuration (`comparator.json`), and guide
+- `paper/prevalent_3d_navier_stokes_nonuniqueness_v5.pdf`: the paper (`v5`, 18 pages; MD5 `e9c964691600bb7726d949b8d19138e0`)
+- `paper/prevalent_3d_navier_stokes_nonuniqueness_v5.tex`: complete LaTeX source in one file (`v5`; MD5 `f8753d96e9ce986c59b580b3993aba40`)
+- `lean/`: the Lean 4 (`v4.35.0`) files, with the challenge (`RegistryChallenge.lean`) and configuration (`comparator.json`) for `lake comparator`
 - `CITATION.cff`: citation metadata
-- `SHA256SUMS`: SHA-256 checksums for the `v4` release files (excluding `timestamps/`)
+- `SHA256SUMS`: SHA-256 checksums for the `v5` release files (excluding `timestamps/`)
 
 ## License
 
 - Manuscript (`paper/`): Copyright (C) Dave Goel 2026–present. All rights reserved.
-- Lean 4 formalization companion, comparator configuration, and repository documentation (`lean/`, `comparator/`, and root documentation): Copyright (C) Dave Goel 2026–present. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE).
+- Lean 4 formalization companion and repository documentation (`lean/` and root documentation): Copyright (C) Dave Goel 2026–present. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE).
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs

@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import NavierStokesPrevalence.Defs.TextbookInputs
+public import NavierStokesPrevalence.Defs.AnalyticFacts
 public import NavierStokesPrevalence.Proofs.Section2Cutoff
 public import NavierStokesPrevalence.Proofs.Section3Lyapunov
 public import NavierStokesPrevalence.Proofs.Section3Lemma31Full
@@ -109,7 +109,7 @@ private lemma rpow_le_one_add_rpow {u p q : ℝ} (hu : 0 ≤ u) (hp : 0 ≤ p) (
 on the inner nonlinear Riesz pressure `ns.rieszPressure (B_in s)` and `L^∞` bound on the
 outer nonlinear Riesz pressure `ns.rieszPressure (B_out s)`. Constants depend ONLY on `(ns, a, M, R)`. -/
 lemma rescaled_L10_3_and_B_pressure_bounds
-    (ns : GeneralMollifiedNSInputs) (ker : MollifierKernel)
+    (ns : MollifiedNSFacts) (ker : MollifierKernel)
     {a : ℝ} (ha1 : (23 / 100 : ℝ) < a) (ha2 : a < (1 : ℝ) / 4)
     {R M : ℝ} (hR : 2 ≤ R) (hM : 0 < M) :
     ∃ C_nl C_far : ℝ, 0 < C_nl ∧ 0 < C_far ∧
@@ -377,7 +377,7 @@ set_option maxHeartbeats 800000 in
 /-- Nonlinear local-energy error decay: for ANY smooth compactly supported spatial cutoff `χ : Space3 → ℝ`,
 the two nonlinear terms in the rescaled local energy identity vanish uniformly as `O(r^{2a})`. -/
 lemma rescaled_nonlinear_local_energy_decay
-    (ns : GeneralMollifiedNSInputs) (ker : MollifierKernel)
+    (ns : MollifiedNSFacts) (ker : MollifierKernel)
     {a : ℝ} (ha1 : (23 / 100 : ℝ) < a) (ha2 : a < (1 : ℝ) / 4)
     {M : ℝ} (hM : 0 < M)
     (χ : Space3 → ℝ) (hχ_sm : ContDiff ℝ ∞ χ) (hχ_supp : HasCompactSupport χ) :
@@ -875,7 +875,7 @@ set_option maxHeartbeats 1000000 in
 /-- Uniform equicontinuity bound for ANY smooth compact test `η : Space3 → Space3` (not necessarily
 solenoidal) along rescaled solutions on `[σ, S] ⊆ [0, 1]`. -/
 lemma rescaled_test_equicontinuity_bound
-    (ns : GeneralMollifiedNSInputs) (ker : MollifierKernel)
+    (ns : MollifiedNSFacts) (ker : MollifierKernel)
     {a : ℝ} (ha1 : (23 / 100 : ℝ) < a) (ha2 : a < (1 : ℝ) / 4)
     {M C_G : ℝ} (hM : 0 < M) (hC_G : 0 < C_G)
     (η : Space3 → Space3) (hη : IsSmoothCompactVec η) :

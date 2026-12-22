@@ -1,7 +1,8 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import NavierStokesPrevalence.Defs.TextbookInputs
+public import NavierStokesPrevalence.Defs.AnalyticFacts
+public import NavierStokesPrevalence.Analysis.Profile
 public import NavierStokesPrevalence.Proofs.Section2Cutoff
 public import NavierStokesPrevalence.Proofs.Section3Lyapunov
 public import NavierStokesPrevalence.Proofs.Section3Lemma31Full
@@ -34,7 +35,7 @@ set_option maxHeartbeats 2000000 in
 converging to `u_star ∈ [σ, S]`, the local energy RHS for `z_rep_j` tested against the spatial
 cutoff `φ(s, y) = bump_t s * χ y` converges to `(1/2) ∫ χ |zH u_star|² + ∫_σ^{u_star} ∫ χ |gradZ_31|² ≤ (3/2) C_F`. -/
 lemma case3b_local_energy_rhs_tendsto
-    (c : CIJPProfileData) (ns : GeneralMollifiedNSInputs)
+    (c : CIJPProfileData) (ns : MollifiedNSFacts)
     (θ : SmoothRadialCutoff) (ker : MollifierKernel)
     {m : ℕ} (cfg : SeparatedCenters m) {a : ℝ} (ha1 : c.lam < a) (ha2 : a < (1 : ℝ) / 4)
     (sp : SpectralSplitAt c a) (g : EnergySpace) (i0 : Fin m)
@@ -1904,7 +1905,7 @@ set_option maxHeartbeats 1200000 in
 with `0 ≤ σ < S ≤ 1`, `E_{r_j}(t_j) → M²`, and `(9 / 2) * C_F < M²`, then Aubin-Lions
 compactness + Lemma 3.1 + local energy limit yield `M² ≤ (9 / 2) * C_F < M²`, contradiction! -/
 lemma case3b_sigma_lt_S_contradiction
-    (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs) (ns : GeneralMollifiedNSInputs)
+    (c : CIJPProfileData) (hf : HeatAndFredholmFacts) (ns : MollifiedNSFacts)
     (θ : SmoothRadialCutoff) (ker : MollifierKernel)
     {m : ℕ} (cfg : SeparatedCenters m) {a : ℝ} (ha1 : c.lam < a) (ha2 : a < (1 : ℝ) / 4)
     (sp : SpectralSplitAt c a) (g : EnergySpace) (i0 : Fin m)

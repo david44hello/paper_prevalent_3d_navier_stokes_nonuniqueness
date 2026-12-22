@@ -1,7 +1,8 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import NavierStokesPrevalence.Defs.TextbookInputs
+public import NavierStokesPrevalence.Defs.AnalyticFacts
+public import NavierStokesPrevalence.Analysis.Profile
 public import NavierStokesPrevalence.Proofs.DyadicShells
 public import NavierStokesPrevalence.Proofs.EnergySpaceProps
 public import NavierStokesPrevalence.Proofs.MultiCenterDim
@@ -1302,8 +1303,8 @@ set_option maxHeartbeats 800000 in
 satisfying weak gradient compatibility, `L²` space-time flux/pressure bounds, distributional PDE,
 and Riesz pressure identity `p_res s =ᵐ ns.rieszPressure (F_res s)`. -/
 lemma rescaled_sol_properties
-    (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs)
-    (ns : GeneralMollifiedNSInputs)
+    (c : CIJPProfileData) (hf : HeatAndFredholmFacts)
+    (ns : MollifiedNSFacts)
     {a : ℝ} (ha1 : c.lam < a) (ha2 : a < (1 : ℝ) / 4)
     (θ : SmoothRadialCutoff) (ker : MollifierKernel)
     {m : ℕ} (cfg : SeparatedCenters m) (i : Fin m)

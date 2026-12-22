@@ -1,7 +1,8 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import NavierStokesPrevalence.Defs.TextbookInputs
+public import NavierStokesPrevalence.Defs.AnalyticFacts
+public import NavierStokesPrevalence.Analysis.Profile
 public import NavierStokesPrevalence.Proofs.Section2Cutoff
 public import NavierStokesPrevalence.Proofs.Section3Lyapunov
 public import NavierStokesPrevalence.Proofs.Section3Lemma31Full
@@ -46,7 +47,7 @@ set_option maxHeartbeats 1200000 in
 /-- Strong local `L²((0, 1) × B_R)` convergence of `1_{(σ_j, s_j)} G_sc_j → 1_{(σ, s_*)} (linearDriftTensor c z)`,
 plus global `L²((0, 1) × ℝ³)` membership and weak `L²` convergence of `ns.rieszPressure (1_{(σ_j, s_j)} G_sc_j)`. -/
 lemma strong_L2_local_G_conv_and_riesz_weak
-    (c : CIJPProfileData) (ns : GeneralMollifiedNSInputs)
+    (c : CIJPProfileData) (ns : MollifiedNSFacts)
     (θ : SmoothRadialCutoff) {m : ℕ} (cfg : SeparatedCenters m)
     {a : ℝ} (ha1 : c.lam < a) (ha2 : a < (1 : ℝ) / 4) (i0 : Fin m)
     {M C_G C_D : ℝ} (hM : 0 < M) (hC_G : 0 < C_G) (hC_D : 0 < C_D)

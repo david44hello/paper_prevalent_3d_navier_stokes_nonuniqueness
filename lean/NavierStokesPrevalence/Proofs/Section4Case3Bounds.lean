@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import NavierStokesPrevalence.Defs.TextbookInputs
+public import NavierStokesPrevalence.Defs.AnalyticFacts
 public import NavierStokesPrevalence.Proofs.Section2Cutoff
 public import NavierStokesPrevalence.Proofs.Section3Lyapunov
 public import NavierStokesPrevalence.Proofs.Section3Lemma31Full
@@ -23,7 +23,7 @@ open Classical in
 /-- Rescaled nonlinear pressure far-field bound via `ns.rieszPressure_far` and dyadic shells
 `2^k ≤ ‖x‖ < 2^{k+1}` (`k ≥ 2`), using `2d - 3 = 4a - 2 < -1 < 0`. -/
 lemma rieszPressure_B_far_bound
-    (ns : GeneralMollifiedNSInputs) (ker : MollifierKernel)
+    (ns : MollifiedNSFacts) (ker : MollifierKernel)
     {a : ℝ} (ha1 : (23 / 100 : ℝ) < a) (ha2 : a < (1 : ℝ) / 4) :
     ∃ C_far : ℝ, 0 < C_far ∧
       ∀ {R M r h_sc : ℝ} {z : Space3 → Space3},

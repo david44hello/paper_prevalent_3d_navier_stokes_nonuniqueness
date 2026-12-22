@@ -4,7 +4,7 @@ module
 public import NavierStokesPrevalence.Defs.EnergySpace
 public import NavierStokesPrevalence.Defs.NavierStokes
 public import NavierStokesPrevalence.Defs.CitedCIJP
-public import NavierStokesPrevalence.Defs.TextbookInputs
+public import NavierStokesPrevalence.Defs.AnalyticFacts
 public import NavierStokesPrevalence.Proofs.EnergySpaceProps
 public import NavierStokesPrevalence.Proofs.LebesgueDiff
 public import NavierStokesPrevalence.Proofs.HaarNullPrevalence

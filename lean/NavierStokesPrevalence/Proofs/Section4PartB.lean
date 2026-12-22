@@ -1,7 +1,8 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import NavierStokesPrevalence.Defs.TextbookInputs
+public import NavierStokesPrevalence.Defs.AnalyticFacts
+public import NavierStokesPrevalence.Analysis.Profile
 public import NavierStokesPrevalence.Proofs.Section3Lyapunov
 public import NavierStokesPrevalence.Proofs.Section3Lemma31
 public import NavierStokesPrevalence.Proofs.Section3Lemma31Full
@@ -276,8 +277,8 @@ along any bootstrap-bounded sequence with fixed `M > 0` and `t_j ↓ 0`, a commo
 an existing time derivative `d_j` on `[ε_j, 1]` (including the right derivative at `t_j = ε_j`)
 such that `P Y_j(t_j) → v` and `t_j d_j → (L - a I) v` for some `v ∈ F`. -/
 theorem lemma_4_1_partB_proof
-    (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs)
-    (ns : GeneralMollifiedNSInputs)
+    (c : CIJPProfileData) (hf : HeatAndFredholmFacts)
+    (ns : MollifiedNSFacts)
     (a : ℝ) (ha1 : c.lam < a) (ha2 : a < (1 : ℝ) / 4) (sp : SpectralSplitAt c a)
     (θ : SmoothRadialCutoff) (ker : MollifierKernel)
     {m : ℕ} (cfg : SeparatedCenters m) (g : EnergySpace)

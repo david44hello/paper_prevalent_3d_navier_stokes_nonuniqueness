@@ -4,6 +4,7 @@
 
 import argparse
 import csv
+import json
 import os
 from pathlib import Path
 import re
@@ -29,8 +30,23 @@ def fail_walk(error):
     raise error
 
 
+def check_openings(source, targets):
+    """Verify RegistryChallenge.lean has exactly one intentional sorry per compared theorem."""
+    matches = list(re.finditer(r"^theorem ([\w.]+)\b", source, re.MULTILINE))
+    ends = [match.start() for match in matches[1:]] + [len(source)]
+    names = []
+    for match, end in zip(matches, ends):
+        body = source[match.start():end]
+        if re.search(r"\bsorry\b", body):
+            if len(re.findall(r":=\s*by\s+sorry\b", body)) != 1:
+                raise ValueError(f"Unexpected proof opening in {match.group(1)}")
+            names.append("NavierStokesPrevalence." + match.group(1))
+    if names != targets or len(re.findall(r"\bsorry\b", source)) != len(targets):
+        raise ValueError("Challenge openings differ from the ordered comparison targets")
+
+
 def scan_sources():
-    """Scan local Lean files, including comments, strings and hidden files."""
+    """Scan local Lean files, allowing intentional sorry openings ONLY in RegistryChallenge.lean."""
     violations = []
     for folder, dirs, files in os.walk(ROOT, onerror=fail_walk):
         dirs[:] = sorted(d for d in dirs if d not in {".git", ".lake"})
@@ -40,7 +56,16 @@ def scan_sources():
             path = Path(folder) / filename
             rel = path.relative_to(ROOT).as_posix()
             source = path.read_text(encoding="utf-8")
+            challenge = rel == "RegistryChallenge.lean"
+            if challenge:
+                config = json.loads((ROOT / "comparator.json").read_text(encoding="utf-8"))
+                names = config["theorem_names"]
+                if names != list(read_claims()[0]) or config.get("definition_names"):
+                    raise ValueError("Unexpected comparison names or open definitions")
+                check_openings(source, names)
             for match in FORBIDDEN.finditer(source):
+                if challenge and match.group() == "sorry":
+                    continue
                 line = source.count("\n", 0, match.start()) + 1
                 violations.append(f"{rel}:{line}: {match.group()}")
     if violations:
@@ -147,7 +172,16 @@ def self_test():
         except ValueError:
             continue
         raise ValueError("Accepted an invalid report")
-    print("PASS Axiom report controls.")
+    good_challenge = "theorem demo : True := by sorry\n"
+    check_openings(good_challenge, names)
+    for bad in ("theorem demo : True := by sorry\ntheorem extra : True := by sorry\n",
+                "def oops : True := by sorry\ntheorem demo : True := by sorry\n"):
+        try:
+            check_openings(bad, names)
+        except ValueError:
+            continue
+        raise ValueError("Accepted an invalid challenge opening")
+    print("PASS Axiom report and challenge-opening controls.")
 
 
 def main():

@@ -1,7 +1,8 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import NavierStokesPrevalence.Defs.TextbookInputs
+public import NavierStokesPrevalence.Defs.AnalyticFacts
+public import NavierStokesPrevalence.Analysis.Profile
 public import NavierStokesPrevalence.Proofs.Section2Cutoff
 public import NavierStokesPrevalence.Proofs.Section3Lyapunov
 public import NavierStokesPrevalence.Proofs.Section3Lemma31Full
@@ -354,7 +355,7 @@ set_option maxHeartbeats 1200000 in
 /-- Complete single-step rescaled PDE + centered bounds + global `G_sc` interval `L²` bound +
 local energy identity for one regularized solution at scale `r ∈ (0, 1]` with `σ < S ≤ 1`. -/
 lemma rescaled_single_step_pde_and_bounds
-    (c : CIJPProfileData) (ns : GeneralMollifiedNSInputs)
+    (c : CIJPProfileData) (ns : MollifiedNSFacts)
     (θ : SmoothRadialCutoff) (ker : MollifierKernel)
     {m : ℕ} (cfg : SeparatedCenters m) {a : ℝ} (ha1 : c.lam < a) (ha2 : a < (1 : ℝ) / 4)
     (i0 : Fin m) :

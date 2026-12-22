@@ -1,7 +1,8 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import NavierStokesPrevalence.Defs.TextbookInputs
+public import NavierStokesPrevalence.Defs.AnalyticFacts
+public import NavierStokesPrevalence.Analysis.Profile
 public import NavierStokesPrevalence.Proofs.Section3Lyapunov
 public import NavierStokesPrevalence.Proofs.Section3Lemma31
 public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
@@ -397,10 +398,10 @@ private lemma dyadic_drift_spatial_bound
         rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
         congr 1; ring
 
-/-- Complete proof of `lemma_3_1` from `GeneralHeatAndFredholmInputs` + `Section3Lyapunov`
+/-- Complete proof of `lemma_3_1` from `HeatAndFredholmFacts` + `Section3Lyapunov`
 + `Section3Lemma31`. -/
 theorem lemma_3_1_proof
-    (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs)
+    (c : CIJPProfileData) (hf : HeatAndFredholmFacts)
     (a : ℝ) (ha1 : c.lam < a) (ha2 : a < (1 : ℝ) / 4) (sp : SpectralSplitAt c a) :
     ∃ C_F : ℝ, 0 < C_F ∧
       ∀ (σ S C_grow : ℝ), 0 ≤ σ → σ < S → S ≤ 1 → 0 ≤ C_grow →

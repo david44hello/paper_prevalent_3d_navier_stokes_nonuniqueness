@@ -1,7 +1,8 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import NavierStokesPrevalence.Defs.TextbookInputs
+public import NavierStokesPrevalence.Defs.AnalyticFacts
+public import NavierStokesPrevalence.Analysis.Profile
 public import NavierStokesPrevalence.Proofs.Section2Cutoff
 public import NavierStokesPrevalence.Proofs.Section3Lyapunov
 public import NavierStokesPrevalence.Proofs.Section4Helpers
@@ -2934,7 +2935,7 @@ private lemma regularized_solenoidal_test_increment_le
 /-- Case 2 strong convergence & vanishing dissipation along any bootstrap-bounded sequence with
 fixed `M > 0` and `t_j → 0`. -/
 theorem uniform_strong_conv_and_dissip_zero
-    (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs)
+    (c : CIJPProfileData) (hf : HeatAndFredholmFacts)
     {a : ℝ} (ha1 : c.lam < a) (ha2 : a < (1 : ℝ) / 4) (sp : SpectralSplitAt c a)
     (θ : SmoothRadialCutoff) (ker : MollifierKernel)
     {m : ℕ} (cfg : SeparatedCenters m) (g : EnergySpace)

@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import NavierStokesPrevalence.Defs.TextbookInputs
+public import NavierStokesPrevalence.Defs.AnalyticFacts
 public import NavierStokesPrevalence.Proofs.Section2Cutoff
 public import NavierStokesPrevalence.Proofs.Section3Lyapunov
 public import NavierStokesPrevalence.Proofs.Section3Lemma31Full
@@ -22,7 +22,7 @@ open MeasureTheory Filter Topology
 /-! ## Section 4 Case 3 Rescaled PDE, Joint Riesz Pressure, and Single-Step Bounds -/
 
 /-- Linearity of `ns.rieszPressure` for subtraction on `L²(ℝ³)`. -/
-lemma rieszPressure_sub_ae (ns : GeneralMollifiedNSInputs)
+lemma rieszPressure_sub_ae (ns : MollifiedNSFacts)
     (F₁ F₂ : Space3 → Fin 3 → Fin 3 → ℝ)
     (h1 : ∀ i k : Fin 3, MemLp (fun x : Space3 => F₁ x i k) 2 volume)
     (h2 : ∀ i k : Fin 3, MemLp (fun x : Space3 => F₂ x i k) 2 volume) :
@@ -40,7 +40,7 @@ lemma rieszPressure_sub_ae (ns : GeneralMollifiedNSInputs)
   rw [hx1, hx2]; ring
 
 /-- `ns.rieszPressure 0 = 0` a.e. -/
-lemma rieszPressure_zero_ae (ns : GeneralMollifiedNSInputs) :
+lemma rieszPressure_zero_ae (ns : MollifiedNSFacts) :
     ns.rieszPressure (fun _ _ _ => (0 : ℝ)) =ᵐ[volume] (fun _ => (0 : ℝ)) := by
   have h0 : ∀ i k : Fin 3, MemLp (fun _ : Space3 => (0 : ℝ)) 2 volume := fun _ _ => MemLp.zero
   have hsm := ns.rieszPressure_smul 0 (fun _ _ _ => (0 : ℝ)) (fun i k => Or.inl (h0 i k))
@@ -82,7 +82,7 @@ set_option maxHeartbeats 600000 in
 representative `p : ℝ → Space3 → ℝ` of `ns.rieszPressure (F s)` agreeing a.e. in `x`
 for a.e. `s ∈ (a, b)` and obeying the space-time Calderón--Zygmund `L²` bound. -/
 lemma exists_joint_rieszPressure_L2
-    (ns : GeneralMollifiedNSInputs) {a b : ℝ} (hab : a < b)
+    (ns : MollifiedNSFacts) {a b : ℝ} (hab : a < b)
     (F : ℝ → Space3 → Fin 3 → Fin 3 → ℝ)
     (hF : ∀ i k : Fin 3, MemLp (fun tx : ℝ × Space3 => F tx.1 tx.2 i k) 2
       ((volume.restrict (Set.Ioo a b)).prod (volume : Measure Space3))) :

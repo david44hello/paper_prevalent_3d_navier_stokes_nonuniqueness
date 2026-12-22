@@ -1,7 +1,8 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import NavierStokesPrevalence.Defs.TextbookInputs
+public import NavierStokesPrevalence.Defs.AnalyticFacts
+public import NavierStokesPrevalence.Analysis.Profile
 public import NavierStokesPrevalence.Proofs.Section3Lyapunov
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
@@ -26,8 +27,8 @@ lemma integrable_inner_smooth_compact (u : L2Field) {η : Space3 → Space3}
   rw [hy]
 
 /-- The compact-test projection `P` is the identity on `F`: `P (embed f) = f` for all `f ∈ F`.
-Note: `P` is defined purely by pairings with smooth compactly supported solenoidal tests and is
-strictly distinct from the Riesz spectral projection `Q`. -/
+Note: `P` is defined purely by pairings with smooth compactly supported solenoidal tests and plays
+a separate role from the Riesz spectral projection `Q` (both vanish when `F = {0}`). -/
 theorem compactTestProj_apply_embed
     {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     {embed : F →ₗᵢ[ℝ] EnergySpace}

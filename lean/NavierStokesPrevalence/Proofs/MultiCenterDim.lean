@@ -2,9 +2,10 @@
 module
 
 public import NavierStokesPrevalence.Defs.EnergySpace
+public import NavierStokesPrevalence.Analysis.Profile
 public import NavierStokesPrevalence.Defs.NavierStokes
 public import NavierStokesPrevalence.Defs.CitedCIJP
-public import NavierStokesPrevalence.Defs.TextbookInputs
+public import NavierStokesPrevalence.Defs.AnalyticFacts
 public import NavierStokesPrevalence.Proofs.EnergySpaceProps
 public import NavierStokesPrevalence.Proofs.LebesgueDiff
 public import NavierStokesPrevalence.Proofs.HaarNullPrevalence
@@ -75,7 +76,8 @@ lemma spaceTimeL2_dist_sq_ge_of_Icc {T a b c0 : ℝ}
       ENNReal.toReal_ofReal (sub_nonneg.mpr hab)]
   linarith
 
-/-- Positive minimum pairwise separation `d_sep > 0` among the centers of `SeparatedCenters m`. -/
+/-- Positive pairwise separation lower bound `d_sep > 0` among distinct centers of
+`SeparatedCenters m` (choosing `1` when `m ≤ 1` and the set of distinct center pairs is empty). -/
 lemma exists_min_center_sep {m : ℕ} (cfg : SeparatedCenters m) :
     ∃ d_sep : ℝ, 0 < d_sep ∧ ∀ i j : Fin m, i ≠ j → d_sep ≤ dist (cfg.centers i) (cfg.centers j) := by
   classical
@@ -769,8 +771,8 @@ lemma norm_dilateH {lam : ℝ} (hlam : 0 < lam) (ψ : EnergySpace) :
     ‖dilateH lam hlam ψ‖ = Real.sqrt lam * ‖ψ‖ :=
   norm_dilateL2 hlam ψ.1
 
-/-- Dilation covariance of `localizedField c.U0 (θ.dilate ρ)`:
-`localizedField c.U0 (θ.dilate (λ * ρ)) y = λ⁻¹ • localizedField c.U0 (θ.dilate ρ) (λ⁻¹ • y)`. -/
+/-- Dilation covariance of `localizedField c.U0 (θ.dilate ρ)` for positive scales `ρ, λ > 0`
+and nonzero `y ≠ 0` (scaling identity holds pointwise off the origin). -/
 lemma localizedField_dilate_eq (c : CIJPProfileData) (θ : SmoothRadialCutoff)
     {ρ lam : ℝ} (hρ : 0 < ρ) (hlam : 0 < lam) (y : Space3) (hy : y ≠ 0) :
     localizedField c.U0 (θ.dilate (lam * ρ)) y =

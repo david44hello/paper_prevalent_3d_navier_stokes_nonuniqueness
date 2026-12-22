@@ -4,5 +4,5 @@ module
 public import NavierStokesPrevalence.Defs.EnergySpace
 public import NavierStokesPrevalence.Defs.NavierStokes
 public import NavierStokesPrevalence.Defs.CitedCIJP
-public import NavierStokesPrevalence.Defs.TextbookInputs
+public import NavierStokesPrevalence.Defs.AnalyticFacts
 public import NavierStokesPrevalence.Paper.Statements

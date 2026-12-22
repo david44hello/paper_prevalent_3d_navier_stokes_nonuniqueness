@@ -4,7 +4,8 @@ module
 public import NavierStokesPrevalence.Defs.EnergySpace
 public import NavierStokesPrevalence.Defs.NavierStokes
 public import NavierStokesPrevalence.Defs.CitedCIJP
-public import NavierStokesPrevalence.Defs.TextbookInputs
+public import NavierStokesPrevalence.Defs.AnalyticFacts
+public import NavierStokesPrevalence.Analysis.AllFacts
 import NavierStokesPrevalence.Proofs.Section2Curl
 import NavierStokesPrevalence.Proofs.Section2Cutoff
 import NavierStokesPrevalence.Proofs.Section3Spectral
@@ -25,10 +26,13 @@ namespace NavierStokesPrevalence
 open scoped BigOperators ContDiff ENNReal
 open MeasureTheory Filter Topology
 
+/-! The labels (a) to (d) of Theorem 1.1 belong to the Lean files. The paper prints the theorem undivided and states density in the
+text after it. -/
+
 /-! ## Section 2: Localized Singular Field and Uniform Defect Bound -/
 
 /-- Section 2 vector calculus identity: for any smooth off-zero, divergence-free,
-homogeneous degree `-1` field `U_0` on `ℝ³ \ {0}`, `∇ × (U_0 × x) = 2 U_0 + (x · ∇) U_0 = U_0`. -/
+homogeneous degree `-1` field `U_0` on `ℝ³ \ {0}`, `∇ × (U_0 × x) = U_0`. -/
 theorem sec2_curl_cross_eq_self
     (U0 : Space3 → Space3)
     (hSmooth : ContDiffOn ℝ ∞ U0 ({(0 : Space3)}ᶜ))
@@ -38,12 +42,13 @@ theorem sec2_curl_cross_eq_self
   exact sec2_curl_cross_eq_self_proof U0 hSmooth hDiv hHom
 
 /-- Section 2 cutoff localization and uniform `L²` defect bound:
-for every `η > 0`, there exist a smooth radial cutoff `θ`, scale `ρ > 0`, and localized field
-`ψ ∈ H` with representative `localizedField c.U0 (θ.dilate ρ)` smooth off `0`, compactly
-supported inside the open ball `B_η(0)`, matching the nonzero homogeneous degree `-1` core `c.U0`
+for every `η > 0`, there exist a smooth cutoff `θ` (`SmoothRadialCutoff`, smooth with values `0`
+on `‖x‖ ≤ 1/2` and `1` on `‖x‖ ≥ 1`), scale `ρ > 0`, and localized field `ψ ∈ H` with
+representative `localizedField c.U0 (θ.dilate ρ)` smooth off `0`, compactly supported inside the
+open ball `B_η(0)`, matching the homogeneous degree `-1` core `c.U0` (nonzero somewhere off `0`)
 near `0`, and having `‖ψ‖₂ < η`; moreover `V_b(t) → ψ` in `L²(ℝ³)` as `t ↓ 0` and the concrete
-Section 2 defect tensor `defectTensor c (θ.dilate ρ) b t` is componentwise `L²` and uniformly
-bounded on `(0, 1]` for all `|b| ≤ 1`. -/
+Section 2 defect tensor `defectTensor c (θ.dilate ρ) b t` is componentwise `L²`, with one bound for its
+squared `L²` norm for all `0 < t ≤ 1` and `|b| ≤ 1`. -/
 theorem sec2_localized_field_and_defect
     (c : CIJPProfileData) :
     ∀ η : ℝ, 0 < η →
@@ -69,14 +74,13 @@ theorem sec2_localized_field_and_defect
 
 /-! ## Section 3: Spectral Split Application, Expanding Norm, and Lemma 3.1 -/
 
-/-- Section 3.1 spectral split application: from `CIJPProfileData` and the general analytic
-Fredholm / Riesz spectral theory (`GeneralHeatAndFredholmInputs`), there exist a spectral-gap
+/-- Section 3.1 spectral split application: from the profile `c`, there exist a spectral-gap
 exponent `a ∈ (λ, 1/4)` and a full `SpectralSplitAt c a` on the actual linearized semigroup
-around `c.U` (including `H¹` regularity of `F`, compact-test projection `P` distinct from `Q`,
-exact integral Lyapunov norm equivalence, `2(f, A f)_* = ‖f‖₂²`, contraction under `e^{-τ A}`,
-and exact dyadic annular sum). -/
+around `c.U` (including `H¹` regularity of `F`, compact-test projection `P` and Riesz projection
+`Q` with separate roles). Also: equivalence of the integral Lyapunov norm, `2(f, A f)_* = ‖f‖₂²`,
+nonincrease under `e^{-τ A}` for `τ ≥ 0`, and the dyadic annular sum. -/
 theorem sec3_spectral_split_and_lyapunov
-    (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs) :
+    (c : CIJPProfileData) :
     ∃ (a : ℝ) (_ha1 : c.lam < a) (_ha2 : a < (1 : ℝ) / 4) (sp : SpectralSplitAt c a),
       let d := (1 : ℝ) / 2 + 2 * a
       (0 < d ∧ d < 1 ∧ 0 < 1 - 4 * a ∧ (1 : ℝ) / 2 < (3 : ℝ) / 2 - d) ∧
@@ -88,18 +92,18 @@ theorem sec3_spectral_split_and_lyapunov
       (∀ s : ℝ, 0 < s →
         ∑' k : ℕ, ((2 : ℝ) ^ k * Real.sqrt s) ^ (2 * d - 2) =
           s ^ (d - 1) / (1 - (2 : ℝ) ^ (4 * a - 1))) := by
-  exact sec3_spectral_split_and_lyapunov_proof c hf
+  exact sec3_spectral_split_and_lyapunov_proof c heatFacts
 
 /-- Lemma 3.1 (Recovery from local bounds on the actual linearized equation (4)):
 for `0 ≤ σ < S ≤ 1` and any local weak solution `z` of Eq. (4) obeying the local `L²(B_R)`
 growth bound (Eq. (6)) and weak initial trace `initF`, there is a recovered global evolution
-`zH, ZH` covering EVERY positive time `s ∈ [σ, S]` (including the positive initial endpoint `σ > 0`
-and terminal endpoint `S`) with `Z(s) ∈ F`, `P Z(s) = Z(s)` (compact-test `P` distinct from Riesz `Q`),
-`s ∂_s Z(s) = (L - a I) Z(s)` (including one-sided endpoint derivatives on `[σ, S]`),
-genuine space-time `L²` weak spatial gradient `gradZ`, and global energy/dissipation bound (Eq. (7))
-`≤ C_F S^d |P Z(S)|_*²` with `C_F` independent of the growth bound `C_grow`. -/
+`zH, ZH` on `[σ, S]` with `Z(s) ∈ F`, `P Z(s) = Z(s)` (compact-test projection `P`), and
+`s ∂_s P Z(s) = (L - a I) P Z(s)` at every positive time `s ∈ [σ, S]` (`0 < s`, including
+one-sided endpoint derivatives), genuine space-time `L²` weak spatial gradient `gradZ`, and
+global energy/dissipation bounds (Eq. (7)) `≤ C_F S^d |P Z(S)|_*²` with `C_F` independent of the
+growth bound `C_grow`. -/
 theorem lemma_3_1
-    (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs)
+    (c : CIJPProfileData)
     (a : ℝ) (ha1 : c.lam < a) (ha2 : a < (1 : ℝ) / 4) (sp : SpectralSplitAt c a) :
     ∃ C_F : ℝ, 0 < C_F ∧
       ∀ (σ S C_grow : ℝ), 0 ≤ σ → σ < S → S ≤ 1 → 0 ≤ C_grow →
@@ -132,20 +136,20 @@ theorem lemma_3_1
                 C_F * S ^ ((1 : ℝ) / 2 + 2 * a) * (sp.lyapNorm (sp.P (ZH S).1)) ^ 2) ∧
             (∫ s in Set.Ioo σ S, ∫ y : Space3, gradNormSq gradZ s y ≤
               C_F * S ^ ((1 : ℝ) / 2 + 2 * a) * (sp.lyapNorm (sp.P (ZH S).1)) ^ 2) := by
-  exact lemma_3_1_proof c hf a ha1 ha2 sp
+  exact lemma_3_1_proof c heatFacts a ha1 ha2 sp
 
 /-! ## Section 4: Compactness at the Initial Time (Lemma 4.1) -/
 
 /-- Lemma 4.1 (Compactness and strictness of the concrete centered energy (Eq. (10)) on actual
-solutions of Eq. (8), for `m ≥ 1` separated centers):
-(a) for sufficiently large `M` and sufficiently small `t`, the centered energy bound is strict at `t`,
-uniformly in `(b, ε, h, f)` with `|f_k|_* ≤ 2` at every center `k`;
-(b) along any bootstrap-bounded sequence with fixed `M` and `t_j ↓ 0`, a common subsequence gives
-an existing time derivative `d_j` on `[ε_j, 1]` (including the right derivative at `t_j = ε_j`)
-such that `P Y_j(t_j) → v` and `t_j d_j → (L - a I) v` for some `v ∈ F`. -/
+solutions of Eq. (8), for any number `m` of separated centers at which `g` obeys (2)):
+(a) for sufficiently large `M` and sufficiently small `t`, whenever both bootstrap bounds
+(`supCenteredEnergy ≤ M²` and `lyapNorm (rescaledProjCoord) ≤ 1`) hold at every center across
+`[ε, t]`, the centered energy bound is strict at `t`, uniformly in `(b, ε, h, f)` with `|f_k|_* ≤ 2`;
+(b) along any sequence obeying both bootstrap bounds on `[ε_j, t_j]` with fixed `M` and `t_j → 0`,
+and for one chosen center `x_i`, one subsequence for both limits gives an existing time derivative `d_j` on `[ε_j, 1]` (including the right
+derivative at `t_j = ε_j`) such that `P Y_j(t_j) → v` and `t_j d_j → (L - a I) v` for some `v ∈ F`. -/
 theorem lemma_4_1
-    (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs)
-    (ns : GeneralMollifiedNSInputs)
+    (c : CIJPProfileData)
     (a : ℝ) (ha1 : c.lam < a) (ha2 : a < (1 : ℝ) / 4) (sp : SpectralSplitAt c a)
     (θ : SmoothRadialCutoff) (ker : MollifierKernel)
     {m : ℕ} (cfg : SeparatedCenters m) (g : EnergySpace)
@@ -195,19 +199,18 @@ theorem lemma_4_1
             Filter.Tendsto
               (fun j => t (φ j) • d_seq j)
               Filter.atTop (nhds (sp.A v))) := by
-  exact ⟨lemma_4_1_partA c hf ns a ha1 ha2 sp θ ker cfg g hg,
-    lemma_4_1_partB_proof c hf ns a ha1 ha2 sp θ ker cfg g hg⟩
+  exact ⟨lemma_4_1_partA c heatFacts mollifiedFacts a ha1 ha2 sp θ ker cfg g hg,
+    lemma_4_1_partB_proof c heatFacts mollifiedFacts a ha1 ha2 sp θ ker cfg g hg⟩
 
 /-! ## Section 5: Choosing the Initial Correction (Proposition 5.1) -/
 
 /-- Proposition 5.1 (Finite-dimensional shooting on the actual regularized equation (8)):
 for `g` obeying (2) at each center `x_i`, there exist uniform `M > 0` and `T ∈ (0, 1)` chosen
 BEFORE `b`, `ε`, and `h` such that for every `b ∈ [-1, 1]^m`, `0 < ε < T`, and `0 < h ≤ √ε`,
-one can choose `f ∈ F^m` with `|f_k|_* ≤ 2` so that the regularized solution `w` satisfies both
+one can choose `f ∈ F^m` with `|f_k|_* ≤ 2` so that there is a solution `w` of (8) that satisfies both
 bootstrap bounds on `[ε, T]`. Handles both `F = {0}` and `F ≠ {0}`. -/
 theorem proposition_5_1
-    (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs)
-    (ns : GeneralMollifiedNSInputs) (brouwer : BrouwerNoRetraction)
+    (c : CIJPProfileData)
     (a : ℝ) (ha1 : c.lam < a) (ha2 : a < (1 : ℝ) / 4) (sp : SpectralSplitAt c a)
     (θ : SmoothRadialCutoff) (ker : MollifierKernel)
     {m : ℕ} (cfg : SeparatedCenters m) (g : EnergySpace)
@@ -226,14 +229,14 @@ theorem proposition_5_1
           (∀ k : Fin m, ∀ t ∈ Set.Icc ε T,
             supCenteredEnergy w gradW (cfg.centers k) a ε t ≤ M ^ 2 ∧
             sp.lyapNorm (rescaledProjCoord sp w (cfg.centers k) t) ≤ 1) := by
-  have h41 := lemma_4_1 c hf ns a ha1 ha2 sp θ ker cfg g hg
-  exact proposition_5_1_from_lemma_4_1 c hf ns brouwer a ha1 ha2 sp θ ker cfg g hg h41.1 h41.2
+  have h41 := lemma_4_1 c a ha1 ha2 sp θ ker cfg g hg
+  exact proposition_5_1_from_lemma_4_1 c heatFacts mollifiedFacts brouwerNoRetraction_proved a ha1 ha2 sp θ ker cfg g hg h41.1 h41.2
 
 /-! ## Section 6: Switched Limit, Strong Attainment, Lebesgue Differentiation, and Theorem 1.1 -/
 
-/-- Section 6 strong initial attainment: weak convergence `u(q) - V(q) ⇀ g` in `H` plus the
-sharp upper norm bound `‖u(q) - V(q)‖² ≤ ‖g‖² + C (M² q^d + q)` and `V(q) → ψ` in `H` imply
-strong convergence `u(q) → g + ψ` in `H` as `q ↓ 0`. -/
+/-- Section 6 strong initial attainment: for `d > 0` and `T0 > 0`, weak convergence
+`u(q) - V(q) ⇀ g` in `H` plus the sharp upper norm bound `‖u(q) - V(q)‖² ≤ ‖g‖² + C (M² q^d + q)`
+on `(0, T0]` and `V(q) → ψ` in `H` imply strong convergence `u(q) → g + ψ` in `H` as `q ↓ 0`. -/
 theorem sec6_strong_initial_trace
     (u V : ℝ → EnergySpace) (g ψ : EnergySpace) (C M d T0 : ℝ)
     (hd : 0 < d) (hT0 : 0 < T0)
@@ -256,11 +259,12 @@ theorem sec6_ae_centered_bound (g : EnergySpace) :
 from `Proposition 5.1`, defect cancellation, vanishing of the error in Eq. (15) away from `0`,
 Leray--Hopf compactness, strong attainment via `sec6_strong_initial_trace`, and weak lower
 semicontinuity, for any `m` separated centers where `g` obeys (2), there exist uniform `M, T_0`
-such that every `b ∈ [-1, 1]^m` yields a global suitable Leray--Hopf solution from `g + ∑ ψ_i`
-satisfying the centered remainder bound `‖u_b(t) - V_b(t)‖_{L²(B_{R√t}(x_i))} ≤ M R^d t^{a + 1/4}`. -/
+such that every `b ∈ [-1, 1]^m` yields a global suitable Leray--Hopf solution from `g + ∑ ψ_i`,
+where `ψ_i` is the localized field with cutoff radius `ρ_i`, moved to `x_i`,
+satisfying the centered remainder bound `‖u_b(t) - V_b(t)‖_{L²(B_{R√t}(x_i))} ≤ M R^d t^{a + 1/4}`
+for all `R ≥ 1` and `0 < t ≤ T_0`. -/
 theorem sec6_switched_limit_to_suitable_LH
-    (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs)
-    (ns : GeneralMollifiedNSInputs) (brouwer : BrouwerNoRetraction)
+    (c : CIJPProfileData)
     (a : ℝ) (ha1 : c.lam < a) (ha2 : a < (1 : ℝ) / 4) (sp : SpectralSplitAt c a)
     (θ : SmoothRadialCutoff) {m : ℕ} (cfg : SeparatedCenters m)
     (psiAt : Fin m → EnergySpace)
@@ -275,8 +279,8 @@ theorem sec6_switched_limit_to_suitable_LH
             ∫ y in Metric.ball (cfg.centers i) (R * Real.sqrt t),
               ‖(u t).1 y - multiApproxProfile c θ cfg b t y‖ ^ 2 ≤
                 (M * R ^ ((1 : ℝ) / 2 + 2 * a) * t ^ (a + (1 : ℝ) / 4)) ^ 2) := by
-  exact sec6_switched_limit_from_prop_5_1 c hf ns brouwer a ha1 ha2 sp θ cfg psiAt hpsi g hg
-    (fun ker => proposition_5_1 c hf ns brouwer a ha1 ha2 sp θ ker cfg g hg)
+  exact sec6_switched_limit_from_prop_5_1 c heatFacts mollifiedFacts brouwerNoRetraction_proved a ha1 ha2 sp θ cfg psiAt hpsi g hg
+    (fun ker => proposition_5_1 c a ha1 ha2 sp θ ker cfg g hg)
 
 /-- Theorem 1.1(a): For each `η > 0`, there is one `ψ ∈ H`, smooth away from the origin with
 topological support in the open ball `B_η(0)`, matching the nonzero degree `-1` core `c.U0`
@@ -284,8 +288,7 @@ near `0`, and `‖ψ‖₂ < η`, such that for every `g ∈ H` and every `x ∈
 `g + τ_x ψ` admits a continuum of global suitable Leray--Hopf solutions pairwise distinct on
 every initial interval `(0, T)`. -/
 theorem theorem_1_1a
-    (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs)
-    (ns : GeneralMollifiedNSInputs) (brouwer : BrouwerNoRetraction) :
+    (c : CIJPProfileData) :
     ∀ η : ℝ, 0 < η →
       ∃ ψ : EnergySpace,
         SmoothOffOriginCoreSupportedIn ψ c.U0 η ∧
@@ -297,17 +300,16 @@ theorem theorem_1_1a
       rcases sec2_localized_field_and_defect c η hη with ⟨θ, ρ, ψ, hρ, hsupp, hae, hnorm, _, _⟩
       exact ⟨θ, ρ, ψ, hρ, hsupp, hae, hnorm⟩)
     (by
-      rcases sec3_spectral_split_and_lyapunov c hf with ⟨a, ha1, ha2, sp, _⟩
+      rcases sec3_spectral_split_and_lyapunov c with ⟨a, ha1, ha2, sp, _⟩
       exact ⟨a, ha1, ha2, ⟨sp⟩⟩)
     (fun a ha1 ha2 sp θ _ cfg psiAt hpsi g hg =>
-      sec6_switched_limit_to_suitable_LH c hf ns brouwer a ha1 ha2 sp θ cfg psiAt hpsi g hg)
+      sec6_switched_limit_to_suitable_LH c a ha1 ha2 sp θ cfg psiAt hpsi g hg)
 
 /-- Theorem 1.1(b): For the same localized field `ψ ∈ H` (fixed before `g`), every `g ∈ H`
 admits a continuum of global suitable Leray--Hopf solutions for `g + τ_x ψ`, pairwise distinct
 on every `(0, T)`, at Lebesgue-almost every center `x ∈ ℝ³`. -/
 theorem theorem_1_1b
-    (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs)
-    (ns : GeneralMollifiedNSInputs) (brouwer : BrouwerNoRetraction) :
+    (c : CIJPProfileData) :
     ∀ η : ℝ, 0 < η →
       ∃ ψ : EnergySpace,
         SmoothOffOriginCoreSupportedIn ψ c.U0 η ∧
@@ -315,16 +317,17 @@ theorem theorem_1_1b
         (∀ (g : EnergySpace) (x : Space3),
           CenteredBound g x → HasContinuumSolutions (g + tauH x ψ)) ∧
         (∀ g : EnergySpace, ∀ᵐ x : Space3, HasContinuumSolutions (g + tauH x ψ)) := by
-  exact LaneA.theorem_1_1b_of_1a c (theorem_1_1a c hf ns brouwer)
+  exact LaneA.theorem_1_1b_of_1a c (theorem_1_1a c)
 
 /-- Theorem 1.1(c): For the same localized field `ψ ∈ H`, the set of initial velocities without
 continuum immediate branching is Haar null in `H`, explicitly witnessed by the compactly
-supported translation measure `translationCubeMeasure ψ`; in particular, the set of data with a
-unique global suitable Leray--Hopf velocity (hence uniqueness of Leray--Hopf solutions) is
-Haar null in `H`. -/
+supported translation measure `translationCubeMeasure ψ`; in particular, the set
+`{ v | HasUniqueSolution v }` of data admitting at most one global suitable Leray--Hopf velocity
+for positive times is Haar null in `H`. If there is at most one Leray--Hopf solution from `v`, there is at
+most one suitable one. So the data with a unique Leray--Hopf solution are Haar null as well. This remark is
+not a statement in Lean. -/
 theorem theorem_1_1c
-    (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs)
-    (ns : GeneralMollifiedNSInputs) (brouwer : BrouwerNoRetraction) :
+    (c : CIJPProfileData) :
     ∀ η : ℝ, 0 < η →
       ∃ ψ : EnergySpace,
         SmoothOffOriginCoreSupportedIn ψ c.U0 η ∧
@@ -335,15 +338,14 @@ theorem theorem_1_1c
         IsHaarNullWitnessed { v : EnergySpace | ¬ HasContinuumSolutions v }
           (translationCubeMeasure ψ) ∧
         IsHaarNull { v : EnergySpace | HasUniqueSolution v } := by
-  exact LaneA.theorem_1_1c_of_1a c (theorem_1_1a c hf ns brouwer)
+  exact LaneA.theorem_1_1c_of_1a c (theorem_1_1a c)
 
 /-- Theorem 1.1(d): Initial velocities admitting immediate branching (a continuum of global
 suitable Leray--Hopf solutions pairwise distinct on every `(0, T)`) are dense in `H`. -/
 theorem theorem_1_1d
-    (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs)
-    (ns : GeneralMollifiedNSInputs) (brouwer : BrouwerNoRetraction) :
+    (c : CIJPProfileData) :
     Dense { v : EnergySpace | HasContinuumSolutions v } := by
-  exact LaneA.theorem_1_1d_of_1b c (theorem_1_1b c hf ns brouwer)
+  exact LaneA.theorem_1_1d_of_1b c (theorem_1_1b c)
 
 /-! ## Section 7: Independent Local Parameters and Infinite Hausdorff Dimension (Corollary 7.1) -/
 
@@ -351,11 +353,11 @@ theorem theorem_1_1d
 Hausdorff dimension lower bound: for `m ≥ 1` separated centers where `g` obeys (2), there is a
 `[-1, 1]^m`-indexed family inside `SolutionSetOn T (g + ∑ ψ_i)` obeying the quantitative
 separation estimate `‖u_b - u_{b'}‖_{L²((0,T)×ℝ³)} ≥ c'_T Δ_b^{(a + 3/4) / (a - λ)}` for all
-`0 < Δ_b ≤ 2`, yielding `dimH (S_T(g + ∑ ψ_i)) ≥ m α` with common `m`-independent exponent
+`0 < Δ_b ≤ 2`, where `Δ_b` is the maximum norm of `b - b'`, yielding
+`dimH (S_T(g + ∑ ψ_i)) ≥ m α` with common `m`-independent exponent
 `α = (a - λ) / (a + 3/4) > 0`. -/
 theorem sec7_holder_and_dimH_lower_bound
-    (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs)
-    (ns : GeneralMollifiedNSInputs) (brouwer : BrouwerNoRetraction)
+    (c : CIJPProfileData)
     (a : ℝ) (ha1 : c.lam < a) (ha2 : a < (1 : ℝ) / 4) (sp : SpectralSplitAt c a)
     (θ : SmoothRadialCutoff) {m : ℕ} (hm : 1 ≤ m) (cfg : SeparatedCenters m)
     (psiAt : Fin m → EnergySpace)
@@ -372,7 +374,7 @@ theorem sec7_holder_and_dimH_lower_bound
             ‖u_fam b - u_fam b'‖)) ∧
       (m : ℝ≥0∞) * ENNReal.ofReal ((a - c.lam) / (a + (3 : ℝ) / 4)) ≤
         dimH (SolutionSetOn T (g + ∑ i : Fin m, psiAt i)) := by
-  rcases sec6_switched_limit_to_suitable_LH c hf ns brouwer a ha1 ha2 sp θ cfg psiAt hpsi g hg with
+  rcases sec6_switched_limit_to_suitable_LH c a ha1 ha2 sp θ cfg psiAt hpsi g hg with
     ⟨M, T0, hM, hT0, hT01, hsols⟩
   exact LaneA.sec7_holder_and_dimH_lower_bound_of_bridges c ha1 ha2 θ hm cfg psiAt g hM hT0 hT01 hsols
 
@@ -382,8 +384,7 @@ and `‖Ψ‖₂ < η` whose compactly supported translation probability measure
 witnesses that for prevalent `v ∈ H`, the solution set `S_T(v)` has infinite Hausdorff dimension
 in the space-time `L²((0, T) × ℝ³)` metric for every `0 < T < ∞`. -/
 theorem corollary_7_1
-    (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs)
-    (ns : GeneralMollifiedNSInputs) (brouwer : BrouwerNoRetraction) :
+    (c : CIJPProfileData) :
     ∀ η : ℝ, 0 < η →
       ∃ Ψ : EnergySpace,
         HasSupportStrictlyInBall Ψ η ∧
@@ -395,9 +396,9 @@ theorem corollary_7_1
       rcases sec2_localized_field_and_defect c η hη with ⟨θ, ρ, ψ, hρ, hsupp, hae, hnorm, _, _⟩
       exact ⟨θ, ρ, ψ, hρ, hsupp, hae, hnorm⟩)
     (by
-      rcases sec3_spectral_split_and_lyapunov c hf with ⟨a, ha1, ha2, sp, _⟩
+      rcases sec3_spectral_split_and_lyapunov c with ⟨a, ha1, ha2, sp, _⟩
       exact ⟨a, ha1, ha2, ⟨sp⟩⟩)
     (fun a ha1 ha2 sp θ _ hm cfg psiAt hpsi g hg T hT =>
-      (sec7_holder_and_dimH_lower_bound c hf ns brouwer a ha1 ha2 sp θ hm cfg psiAt hpsi g hg T hT).2)
+      (sec7_holder_and_dimH_lower_bound c a ha1 ha2 sp θ hm cfg psiAt hpsi g hg T hT).2)
 
 end NavierStokesPrevalence

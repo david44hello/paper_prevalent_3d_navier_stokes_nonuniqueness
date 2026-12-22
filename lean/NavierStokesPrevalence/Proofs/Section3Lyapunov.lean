@@ -1,7 +1,8 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import NavierStokesPrevalence.Defs.TextbookInputs
+public import NavierStokesPrevalence.Defs.AnalyticFacts
+public import NavierStokesPrevalence.Analysis.Profile
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.Normed.Algebra.Exponential
 public import Mathlib.Analysis.Real.Cardinality
@@ -18,8 +19,9 @@ open MeasureTheory Filter Topology
 
 /-! ## Section 3: Exponent Selection, Expanding Lyapunov Norm, and Dyadic Annular Sum -/
 
-/-- Existence of a spectral-gap exponent `a ∈ (λ, 1/4)` avoiding any countable set `specRadii`,
-using `λ ≤ 0.24 < 1/4` and uncountability of `(λ, 1/4)`. -/
+/-- Existence of a spectral-gap exponent `a ∈ (λ, 1/4)` with `Real.exp a ∉ specRadii` (avoiding the
+preimage of any countable set `specRadii` under `Real.exp`), using `λ ≤ 0.24 < 1/4` and
+uncountability of `(λ, 1/4)`. -/
 theorem exists_spectral_gap_exponent
     (c : CIJPProfileData) (specRadii : Set ℝ) (hcnt : specRadii.Countable) :
     ∃ a : ℝ, c.lam < a ∧ a < (1 : ℝ) / 4 ∧ Real.exp a ∉ specRadii := by

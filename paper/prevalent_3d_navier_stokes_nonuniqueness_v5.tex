@@ -1,0 +1,904 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,array,booktabs,enumitem,microtype,xurl}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={Unforced 3D Navier-Stokes Splits Almost Every Finite-Energy Flow Into Infinitely Many Solutions},
+  pdfauthor={Dave Goel}
+}
+
+\definecolor{greennew}{HTML}{15803D}
+\definecolor{greennewfill}{HTML}{86EFAC}
+\definecolor{greenprior}{HTML}{059669}
+\definecolor{greenpriorfill}{HTML}{D1FAE5}
+\definecolor{grayopen}{HTML}{E2E8F0}
+\definecolor{grayedge}{HTML}{64748B}
+\definecolor{blueaccent}{HTML}{1D4ED8}
+\definecolor{bluefill}{HTML}{BFDBFE}
+\definecolor{amberfill}{HTML}{FDE68A}
+\definecolor{ink}{HTML}{111827}
+\definecolor{inkmuted}{HTML}{4B5563}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\supp}{supp}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{openquestion}[theorem]{Open Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\dimen\footins=9.2in
+\interfootnotelinepenalty=10000
+\skip\footins=5pt plus 2pt minus 2pt
+
+\title[Prevalent Nonuniqueness for Unforced 3D Navier--Stokes]{Unforced 3D Navier--Stokes Splits Almost Every Finite-Energy Flow Into Infinitely Many Solutions}
+\author{Dave Goel}
+\subjclass[2020]{Primary 35Q30; Secondary 76D05, 35D30, 35A02}
+\keywords{Navier--Stokes equations, Leray--Hopf solutions, nonuniqueness, prevalence, Haar null sets, Hausdorff dimension, self-similar solutions}
+
+\urlstyle{same}
+\begin{document}
+
+\vspace*{-0.35in}
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25461557}{December 20, 2026, 19:45 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/SONAR.MPHAI}{mathpreprints.org/SONAR.MPHAI}
+\end{center}
+\vspace{0.15\baselineskip}
+
+\begin{abstract}
+We prove that uniqueness of Leray--Hopf solutions of the unforced incompressible Navier--Stokes equations on three-dimensional Euclidean space fails for almost every initial velocity of finite energy. We mean ``almost every'' in the sense of prevalence, an analogue of the Lebesgue notion in infinite dimensions. For Leray--Hopf solutions without force, earlier work gave nonuniqueness only for special initial velocities. We fix one compactly supported field, with energy and support as small as we like, and add it to any divergence-free velocity of finite energy. For almost every choice of its center, we have a continuum of global suitable Leray--Hopf solutions, and any two of them differ on every initial time interval. For a prevalent set of initial velocities, the set of solutions has infinite Hausdorff dimension in the space-time $L^2$ metric on every finite initial time interval. We start from the unstable self-similar profile of Cadiot, Ionescu, Jia, and Palasek. The added field is singular at its center, so our theorem is about rough initial velocities.\footnotemark[2]
+\end{abstract}
+{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[1]{Public chronology (all public timestamps in UTC; \href{https://mathpreprints.org/SONAR.MPHAI}{master record and proofs} on MathPreprints; \href{https://github.com/david44hello/paper_prevalent_3d_navier_stokes_nonuniqueness/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0pt,parsep=0pt]\raggedright
+\item \textbf{December 20, 2026, 19:45 UTC --- First version (\texttt{v1}, GitHub / Zenodo):} \url{https://github.com/david44hello/paper_prevalent_3d_navier_stokes_nonuniqueness/tree/v1} (19:43 UTC) and \href{https://doi.org/10.5281/zenodo.25461557}{doi:10.5281/zenodo.25461557} (latest version at \href{https://doi.org/10.5281/zenodo.25461556}{doi:10.5281/zenodo.25461556}) $\cdot$ \href{https://mathpreprints.org/SONAR.MPHAI/mv1/}{MathPreprints proof}
+\item \textbf{December 21, 2026, 04:43 UTC --- Revision (\texttt{v2}, GitHub / Zenodo / Hexagon):} Lean~4 files added, mathematics unchanged (for their scope see Footnote~2 of \texttt{v4}); \url{https://github.com/david44hello/paper_prevalent_3d_navier_stokes_nonuniqueness/tree/v2} $\cdot$ \href{https://doi.org/10.5281/zenodo.25471314}{doi:10.5281/zenodo.25471314} $\cdot$ \url{https://hexagonmath.org/2612.05263}
+\item \textbf{December 22, 2026, 05:25 UTC --- Revision (\texttt{v3}, GitHub / Zenodo / MathPreprints):} Exposition, figures, summary table, and Discussion added; technical parts moved to appendices (theorems and Lean~4 files unchanged from \texttt{v2}); \url{https://github.com/david44hello/paper_prevalent_3d_navier_stokes_nonuniqueness/tree/v3} and \href{https://doi.org/10.5281/zenodo.25513308}{doi:10.5281/zenodo.25513308}
+\item \textbf{December 22, 2026, 07:30 UTC --- Revision (\texttt{v4}, GitHub / Zenodo / MathPreprints):} Footnote~2 corrected: it names the steps argued in this paper that the Lean~4 files of \texttt{v2} to \texttt{v4} take as inputs; scope of earlier work made precise in the abstract and Figure~1; one limitation and one credit added (theorems, proofs, and Lean~4 code unchanged from \texttt{v3}); \url{https://github.com/david44hello/paper_prevalent_3d_navier_stokes_nonuniqueness/tree/v4} and \href{https://doi.org/10.5281/zenodo.25516692}{doi:10.5281/zenodo.25516692}
+\item \textbf{December 22, 2026, 11:00 UTC --- Present revision (\texttt{v5}, GitHub / Zenodo / MathPreprints):} Lean~4 proofs completed: the cited profile is now their only outside input (Footnote~2); all other text unchanged from \texttt{v4}; \url{https://github.com/david44hello/paper_prevalent_3d_navier_stokes_nonuniqueness/tree/v5} and \href{https://doi.org/10.5281/zenodo.25522505}{doi:10.5281/zenodo.25522505}
+\end{itemize}}}
+{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_prevalent_3d_navier_stokes_nonuniqueness/tree/v5/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 3 of 15 checked statements are proved unconditionally (the Section~2 curl identity, the Section~6 strong initial attainment from the weak limit and norm bound, and the Section~6 almost-everywhere centered bound), and 12 (the Section~2 localization and defect bound, the Section~3 spectral split and expanding norm, Lemma~3.1, Lemma~4.1, Proposition~5.1, the Section~6 passage to suitable Leray--Hopf solutions, four statements for Theorem~1.1 and its consequences covering every qualifying center, almost every center, Haar nullity, and density, the Section~7 separation and Hausdorff-dimension lower bound, and Corollary~7.1) are proved from one cited result (the self-similar profile of Cadiot, Ionescu, Jia, and Palasek (2026), Proposition~1.2, Lemma~2.10, formulas (2.89)--(2.91), and Section~2.5) passed as a theorem input (not formalized in Lean, and not a custom Lean axiom).}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+In 1934 Leray \cite{Leray} proved that the three-dimensional Navier--Stokes equations have a global weak solution from every initial velocity of finite energy. Whether that solution is unique stayed open for ninety years. In 2000, Fefferman wrote in the statement of the Clay Millennium Problem \cite{Fefferman}: ``Uniqueness of weak solutions of the Navier--Stokes equation is not known.'' Buckmaster and Vicol \cite{BV} later proved on the torus that weak solutions of finite energy are not unique if one does not ask for the energy inequality. We ask for it, and we study Leray--Hopf solutions of the equations with no external force,
+\begin{equation}\label{eq:NS}
+ \partial_t u-\Delta u+\diver(u\otimes u)+\nabla p_u=0,\qquad
+ \diver u=0,\qquad u(0)=u_{\mathrm{in}},
+\end{equation}
+on $\R^3$, where $(v\otimes w)_{ik}=v_i w_k$ and the divergence contracts the second index. We work in the real Hilbert space $H=L^2_\sigma(\R^3)$ of square-integrable divergence-free velocity fields.
+
+Jia and \v{S}ver\'ak \cite{JS14,JS15} proposed that an unstable self-similar solution should break uniqueness, and Guillod and \v{S}ver\'ak \cite{GS} found numerical evidence for this. Albritton, Bru\'e, and Colombo \cite{ABC} made the idea rigorous with a singular external force. With no force, Hou, Wang, and Yang \cite{HWY} gave infinitely many solutions from one initial velocity, and Hou, Qin, Song, and Zhang \cite{HQSZ}, Buckmaster, Coiculescu, and Li \cite{BCL}, and Cadiot, Ionescu, Jia, and Palasek \cite{CIJP} have given further examples. Each of the unforced papers builds one special initial velocity. Is nonuniqueness of Leray--Hopf solutions an accident of such data, or is it what we should expect from a typical velocity in $H$? We prove that it is what we should expect (Figure~\ref{fig:plane} and Table~\ref{tab:summary}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=11.8cm,y=1cm,font=\small]
+% shared horizontal axis: center x along a line in R^3; three singular points of g
+\def\pa{0.21}\def\pb{0.52}\def\pc{0.83}
+\node[font=\small\itshape] at (0.5,8.12) {Each point is one initial velocity $sg+\tau_x\psi$};
+% ---- panel (a)
+\begin{scope}[yshift=4.75cm]
+\fill[grayopen] (0,0) rectangle (1,2.5);
+\fill[greenpriorfill] (0,1.2) rectangle (1,1.3);
+\draw[greenprior,line width=0.6pt] (0,1.2) -- (1,1.2) (0,1.3) -- (1,1.3);
+\draw[ink] (0,0) rectangle (1,2.5);
+\node[anchor=south west,inner sep=2pt] at (0,2.53) {\textbf{(a)} Previously known: special fields and their translates};
+\node[text=grayedge] at (0.5,2.02) {\large ?};
+\node[text=grayedge] at (0.5,0.52) {\large ?};
+\node[anchor=south west,inner sep=2pt,font=\footnotesize] at (0.012,1.34) {nonunique on the line $s=0$};
+\foreach \yy/\lab in {0/{$-1$},1.25/{$0$},2.5/{$1$}} {\draw (0,\yy) -- (-0.008,\yy) node[left] {\lab};}
+\node[rotate=90,align=center] at (-0.102,1.25) {strength $s$ of\\the background};
+\end{scope}
+% ---- strip: speed of the background along the line
+\begin{scope}[yshift=3.3cm]
+\draw[inkmuted] (0,0) -- (1,0);
+\foreach \pp in {\pa,\pb,\pc} {\draw[inkmuted] (\pp,0) -- (\pp,-0.10);}
+\begin{scope}
+\clip (0,0) rectangle (1,1.0);
+\draw[blueaccent,line width=0.9pt] plot[domain=0:0.2085,samples=90] (\x,{0.10+0.050/sqrt(abs(\x-\pa))+0.025*sin(1400*\x)});
+\draw[blueaccent,line width=0.9pt] plot[domain=0.2115:0.5185,samples=140] (\x,{0.07+0.050/sqrt(abs(\x-\pa))+0.050/sqrt(abs(\x-\pb))+0.025*sin(1400*\x)});
+\draw[blueaccent,line width=0.9pt] plot[domain=0.5215:0.8285,samples=140] (\x,{0.07+0.050/sqrt(abs(\x-\pb))+0.050/sqrt(abs(\x-\pc))+0.025*sin(1400*\x)});
+\draw[blueaccent,line width=0.9pt] plot[domain=0.8315:1,samples=90] (\x,{0.10+0.050/sqrt(abs(\x-\pc))+0.025*sin(1400*\x)});
+\end{scope}
+\node[left,align=right] at (-0.012,0.45) {background\\speed $|g|$};
+\end{scope}
+% ---- panel (b)
+\begin{scope}[yshift=0cm]
+\fill[greennewfill] (0,0) rectangle (1,2.5);
+\foreach \pp in {\pa,\pb,\pc} {
+  \draw[white,line width=2.6pt] (\pp,0) -- (\pp,1.2) (\pp,1.3) -- (\pp,2.5);
+  \draw[grayedge,line width=0.9pt,dash pattern=on 3pt off 2pt] (\pp,0) -- (\pp,1.2) (\pp,1.3) -- (\pp,2.5);
+}
+\fill[greenpriorfill] (0,1.2) rectangle (1,1.3);
+\draw[greenprior,line width=0.6pt] (0,1.2) -- (1,1.2) (0,1.3) -- (1,1.3);
+\draw[greennew,line width=1.3pt] (0,0) rectangle (1,2.5);
+\node[anchor=south west,inner sep=2pt] at (0,2.53) {\textbf{(b)} This paper: every background, almost every center};
+\node[fill=white,draw=greennew,line width=0.9pt,inner sep=2pt,font=\footnotesize] at (0.365,1.92) {continuum of solutions};
+\node[fill=white,draw=greennew,line width=0.9pt,inner sep=2pt,font=\footnotesize] at (0.675,0.58) {continuum of solutions};
+\node[anchor=south west,inner sep=2pt,font=\footnotesize] at (0.012,1.34) {earlier work};
+\foreach \yy/\lab in {0/{$-1$},1.25/{$0$},2.5/{$1$}} {\draw (0,\yy) -- (-0.008,\yy) node[left] {\lab};}
+\node[rotate=90,align=center] at (-0.102,1.25) {strength $s$ of\\the background};
+\foreach \pp/\lab in {\pa/{$p_1$},\pb/{$p_2$},\pc/{$p_3$}} {\draw (\pp,0) -- (\pp,-0.09) node[below] {\lab};}
+\node[below] at (0.5,-0.52) {center $x$ of the added field (dashed: excluded centers)};
+\end{scope}
+\end{tikzpicture}%
+\caption{A two-parameter family of initial velocities $sg+\tau_x\psi$ (schematic). Here $g$ is one divergence-free field of finite energy, $s\in[-1,1]$, and $\tau_x\psi=\psi(\cdot-x)$ is our small localized field, moved to a center $x$ on a line in $\R^3$. We need the energy of $g$ in $B_r(x)$ to be $O(r^3)$ for small $r$, which is condition \eqref{eq:background}. In this example it fails on the line only at $p_1$, $p_2$, and $p_3$, where the speed $|g|$ blows up (middle strip). \textbf{(a)}~Each of the earlier unforced papers \cite{BCL,CIJP,HQSZ,HWY} gives nonuniqueness for one special field with no background, so for that field we have only the line $s=0$. \textbf{(b)}~By Theorem~\ref{thm:main}, we have a continuum of solutions at every point off the dashed lines. On the dashed lines, where $s\ne0$, our theorem does not apply. For any $g\in H$, the excluded centers form a set of measure zero in $\R^3$.}
+\label{fig:plane}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Nonuniqueness of Leray--Hopf solutions on $\R^3$.}
+\label{tab:summary}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{5.2cm} >{\raggedright\arraybackslash}p{1.35cm} >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{3.9cm} @{}}
+\toprule
+Work & Force & Initial velocities & Solutions from each one \\
+\midrule
+Albritton--Bru\'e--Colombo \cite{ABC} & Singular & Zero & Two \\
+Hou--Wang--Yang \cite{HWY} & None & One, of compact support & Infinitely many \\
+Hou--Qin--Song--Zhang \cite{HQSZ} & None & One, axisymmetric, with Gaussian tails & A continuum \\
+Buckmaster--Coiculescu--Li \cite{BCL} & None & One, axisymmetric, no swirl, of compact support & A continuum \\
+Cadiot--Ionescu--Jia--Palasek \cite{CIJP} & None & One, axisymmetric, no swirl, of compact support & Two; a family by the proof of \cite[Theorem 1.2]{IJP} \\
+\textbf{This paper} & \textbf{None} & \textbf{A prevalent set in $H$: every $g+\tau_x\psi$ with $g\in H$ and almost every $x$} & \textbf{A continuum; infinite Hausdorff dimension for prevalent data} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The main theorem}
+We call $u$ a global suitable Leray--Hopf solution if it is a weakly continuous $H$-valued distributional solution on positive times that attains $u_{\mathrm{in}}$ strongly at time zero and has locally in time bounded energy and square-integrable gradient down to time zero. We also ask that
+\[
+ \|u(t)\|_2^2+2\int_s^t\|\nabla u(q)\|_2^2\,dq\le\|u(s)\|_2^2
+\]
+for $s=0$ and almost every $s>0$, for all $t\ge s$. In addition, we require the local energy inequality
+\[
+ (\partial_t-\Delta)\tfrac12 |u|^2+|\nabla u|^2+
+ \diver\big((\tfrac12|u|^2+p_u)u\big)\le0
+\]
+in distributions, with the usual initial term for tests that reach time zero. We also require that the pressure $p_u$ belong to $L^{5/3}$ on finite time strips.
+
+Since there is no Lebesgue measure on $H$, we use ``almost every'' in the sense of Christensen \cite{Christensen} and of Hunt, Sauer, and Yorke \cite{HSY}. A subset of $H$ is \emph{Haar null} if it is contained in a Borel set $E$ for which some compactly supported Borel probability measure $\mu$ satisfies $\mu(E+h)=0$ for all $h\in H$. We call the complement of a Haar null set \emph{prevalent}; in finite dimensions, a set is Haar null if and only if its Lebesgue measure is zero. We write $B_r(x)$ for a Euclidean ball, $B_r=B_r(0)$, and $\tau_x\psi=\psi(\cdot-x)$.
+
+\begin{theorem}\label{thm:main}
+For each $\eta>0$ there is a field $\psi\in H$, smooth off the origin, with
+$\supp\psi\subset B_\eta$ and $\|\psi\|_2<\eta$, that has the following
+property. Let $g\in H$ and let $x$ satisfy
+\begin{equation}\label{eq:background}
+  \sup_{0<r\le1} r^{-3}\int_{B_r(x)} |g|^2<\infty.
+\end{equation}
+Then $g+\tau_x\psi$ admits a continuum of global suitable Leray--Hopf
+solutions, pairwise distinct on every interval $(0,T)$, $T>0$.
+In particular this holds at almost every $x$ for each $g$, and
+the set of data without this multiplicity is Haar null in $H$.
+\end{theorem}
+
+When \eqref{eq:background} holds, we call it the \emph{centered bound} for $g$ at $x$, and we call $x$ a \emph{good center} for $g$. Since $\|\psi\|_2<\eta$ and $\eta$ is arbitrary, the data with this multiplicity are also dense in $H$. We use the same field $\psi$ for every background $g$, so that only the null set of exceptional centers depends on $g$. If we insert one such field at each of many centers, we can vary many independent parameters, and we prove in Corollary~\ref{cor:dimension} that for prevalent data the set of solutions on $(0,T)$ has infinite Hausdorff dimension in $L^2((0,T)\times\R^3)$ for every $T>0$.
+
+Theorem~\ref{thm:main} is about rough data: $\psi$ has a singularity of degree $-1$ at its center, and by \eqref{eq:background} the background $g$ cannot cancel the leading part of $\psi$. We do not claim nonuniqueness for smooth initial velocities, for a residual set in the sense of Baire, or with probability one under a given law of initial velocities. The solutions in \cite{BCL,CIJP,HQSZ,HWY} are smooth at small positive times, and we do not claim this for ours.
+
+\subsection{The idea of the proof}
+As our starting point, we use the axially symmetric, swirl-free profile $U$ and the real unstable mode $\Phi$ of \cite{CIJP}, whose existence is proved there with computer assistance, together with ideas from the instability and localization theorem of Ionescu, Jia, and Palasek \cite{IJP}. The field $\psi$ is the initial trace of the self-similar flow $t^{-1/2}U(x/\sqrt t)$ cut off outside a small ball around its singular point. Near the center we look for a solution $u$ of the form
+\[
+ u(t,x)\approx t^{-1/2}\,U\big(x/\sqrt t\big)+b\,t^{\lambda-1/2}\,\Phi\big(x/\sqrt t\big),
+ \qquad \lambda\in[0.23,0.24],
+\]
+where $\lambda$ is the growth rate of $\Phi$, and we keep the amplitude $b\in[-1,1]$ as a free parameter. Since the second term tends to zero in $L^2$ as $t\downarrow0$, the sum has the same initial trace for every $b$. On the parabolic ball $|x|\le R\sqrt t$ two distinct values $b,b'$ produce a difference of order $|b-b'|\,t^{\lambda+1/4}$ in $L^2$. If we can bound every remaining term on $|x|\le R\sqrt t$ by $t^{a+1/4}$ for some $a>\lambda$, then different values of $b$ yield distinct solutions (Figure~\ref{fig:mechanism}(a)). We write $u=V+w$, where $V$ consists of the two terms above minus a fixed smooth tail and $w$ is the error that we have to control.
+
+This gives us branching at one good center. By Lebesgue differentiation of $|g|^2$, almost every $x\in\R^3$ is a good center for $g$. When we choose $x$ at random in a cube, the translates $\tau_x\psi$ define one probability measure on $H$ that does not depend on $g$, and for each $g$ almost every $x$ is good. This is how we pass from one center to prevalence.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+% ---- panel (a): one center
+\begin{scope}[yshift=4.75cm]
+\fill[amberfill!45] (-6.4,0) rectangle (6.4,2.7);
+\fill[bluefill!75] plot[domain=-2.6:2.6,samples=80] (\x,{2.7*(\x/2.6)^2}) -- cycle;
+\draw[blueaccent,line width=1pt] plot[domain=-2.6:2.6,samples=80] (\x,{2.7*(\x/2.6)^2});
+\foreach \bb in {-1.35,-0.7,0,0.7,1.35} {
+  \draw[greennew,line width=1.15pt] plot[domain=0:2.62,samples=50] ({\bb*(\x/2.62)^(0.72)},\x);
+}
+\draw[ink,-{Latex[length=2mm]}] (-6.4,0) -- (6.75,0) node[right] {$x$};
+\draw[ink,-{Latex[length=2mm]}] (-6.4,0) -- (-6.4,3.05) node[left] {$t$};
+\fill[ink] (0,0) circle (1.7pt);
+\node[anchor=south west,inner sep=2pt] at (-6.2,2.78) {\textbf{(a)} One center};
+\node[align=center] at (-4.35,1.45) {arbitrary rough flow\\(uniqueness not needed)};
+\node[align=center] at (4.35,1.45) {arbitrary rough flow\\(uniqueness not needed)};
+\node[anchor=south,font=\footnotesize,inner sep=2pt] at (0,2.7) {one solution for each $b$ (schematic)};
+\node[right,text=blueaccent] at (2.72,2.42) {$|x|=R\sqrt t$};
+\begin{scope}[yshift=-0.42cm]
+\draw[inkmuted,line width=0.8pt] plot[domain=-6.4:-0.17,samples=170] (\x,{-0.62+0.09*sin(410*\x)+0.07*sin(977*\x)+0.13/abs(\x)});
+\draw[inkmuted,line width=0.8pt] plot[domain=0.17:6.4,samples=170] (\x,{-0.62+0.09*sin(410*\x)+0.07*sin(977*\x)+0.13/abs(\x)});
+\node[anchor=west,font=\footnotesize] at (0.55,-0.02) {initial velocity $g+\psi$};
+\end{scope}
+\end{scope}
+% ---- panel (b): several centers
+\begin{scope}[yshift=0cm]
+\fill[amberfill!45] (-6.4,0) rectangle (6.4,2.5);
+\foreach \cc/\ii in {-4.2/1,0/2,4.2/3} {
+  \begin{scope}[xshift=\cc cm]
+  \fill[bluefill!75] plot[domain=-1.45:1.45,samples=60] (\x,{2.5*(\x/1.45)^2}) -- cycle;
+  \draw[blueaccent,line width=1pt] plot[domain=-1.45:1.45,samples=60] (\x,{2.5*(\x/1.45)^2});
+  \foreach \bb in {-0.72,-0.36,0,0.36,0.72} {
+    \draw[greennew,line width=1.05pt] plot[domain=0:2.42,samples=40] ({\bb*(\x/2.42)^(0.72)},\x);
+  }
+  \fill[ink] (0,0) circle (1.7pt);
+  \node[below] at (0,-0.05) {$x_{\ii}$ (parameter $b_{\ii}$)};
+  \end{scope}
+}
+\draw[ink,-{Latex[length=2mm]}] (-6.4,0) -- (6.75,0) node[right] {$x$};
+\draw[ink,-{Latex[length=2mm]}] (-6.4,0) -- (-6.4,2.85) node[left] {$t$};
+\node[anchor=south west,inner sep=2pt] at (-6.2,2.58) {\textbf{(b)} Several centers with independent parameters $b_1,b_2,b_3$};
+\end{scope}
+\end{tikzpicture}%
+\caption{Space-time near time zero, not to scale. \textbf{(a)}~We add $\psi$ at one center. For any two values of $b$, the difference of the modes in the region $|x|\le R\sqrt t$ (blue) is larger than the error at all sufficiently small times, so each $b$ gives its own solution (green). Outside this region we allow an arbitrary background $g\in H$, and we use only its energy and \eqref{eq:background}. \textbf{(b)}~At $m$ centers we have $m$ independent amplitudes, and our lower bound for the dimension of the set of solutions is linear in $m$ (Section~\ref{sec:many}).}
+\label{fig:mechanism}
+\end{figure}
+
+The new difficulty is the background $g$, which may be rough arbitrarily close to the center. We know nothing about $g$ beyond its finite energy and \eqref{eq:background}, and its own evolution may be nonunique. We handle it in four steps.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em,topsep=2pt,itemsep=1pt]
+\item First, we start regularized solutions at a small time $\varepsilon>0$ and let $\varepsilon\downarrow0$, and we correct the starting value only inside the finite-dimensional space $F$ of modes that grow faster than $e^{a\tau}$ in the similarity time $\tau=\log t$, for a fixed $a$ with $\lambda<a<\frac14$. Since the error that we allow on a fixed ball in similarity variables is only $O(e^{a\tau})$, we have to control the modes in $F$. The mode $\Phi$ grows at the slower rate $\lambda<a$, so $\Phi\notin F$ and we remain free to choose $b$.
+\item Next, we move the good center to the origin and measure the error $w$ through its energy in the balls $B_r$ with $r\ge\sqrt t$, relative to $r^{2d}$ for $d=\frac12+2a$. Such an $a$ exists since $\lambda\le0.24$. We need $a>\lambda$ to separate the branches, while $a<\frac14$ gives $d<1$ and makes the drift terms summable at infinity. We ask that this ratio stay below a constant $M^2$, which at $r=\sqrt t$ allows an $L^2$ error of $M\,t^{a+1/4}$ as above. Suppose that for a sequence of solutions the ratio first reaches $M^2$ at times that tend to zero. If the contact radii tend to zero as well, we rescale at those radii, and the background $g$ drops out in the limit, since \eqref{eq:background} gives $\|g\|_{L^2(B_r)}=O(r^{3/2})$ with $\frac32>d$ (Section~\ref{sec:compact}). Larger radii are simpler.
+\item The rescaled limit solves a linear equation, and at first we control it only on balls. Since the drift decays, we recover a global $L^2$ solution and show that its similarity profile lies in $F$ (Section~\ref{sec:linear}). Its coordinates in $F$, which we keep in the unit ball, then bound its energy by a constant that does not depend on $M$. By a localized energy identity no energy is lost in the limit, so for large $M$ the energy bound does not fail first.
+\item Finally, we control the coordinates in $F$. They expand, so at small times they can leave the unit ball only strictly outward, and we choose the initial correction by Brouwer's theorem (Section~\ref{sec:shoot}). Since we read those coordinates against compactly supported test fields, local convergence suffices for this step.
+\end{enumerate}
+In Section~\ref{sec:finish} we let $\varepsilon\downarrow0$ and prove Theorem~\ref{thm:main}. In general our solutions have no symmetry.
+
+\section{One fixed, localized initial field}\label{sec:profile}
+
+By translation it suffices to take $x=0$, and we use the following input from \cite[Proposition 1.2, Lemma 2.10, (2.89)--(2.91)]{CIJP}: there are smooth solenoidal profiles $U$ and $\Phi\ne0$, a solenoidal field $U_0$ that is smooth off zero and homogeneous of degree $-1$, and a real $\lambda\in[0.23,0.24]$ such that
+\begin{align*}
+ u_*(t,x)&=t^{-1/2}U(x/\sqrt t),&
+ X_b(t,x)&=b\,t^{\lambda-1/2}\Phi(x/\sqrt t)
+\end{align*}
+solve respectively the unforced equations and their linearization at $u_*$ for $t>0$, with the decay bounds
+\[
+ |\partial^\alpha(U-U_0)(y)|\le C_\alpha |y|^{-3-|\alpha|},
+ \qquad |\partial^\alpha\Phi(y)|\le C_\alpha |y|^{-4-|\alpha|}
+ \qquad (|y|\ge1).
+\]
+The nonzero leading field $U_0$ is given in \cite[(2.89)]{CIJP}. Since its flux through a small sphere of radius $r$ is $O(r)$, it is divergence free across zero. The velocity equations follow from \cite[(2.91)]{CIJP} by direct substitution. Throughout the paper, we take the existence of $U$, $\Phi$, and $U_0$ together with the estimates above as proved in \cite{CIJP}.
+
+Now let $\theta$ be smooth and radial, equal to zero on $B_{\rho/2}$ and equal to one outside $B_\rho$. As in \cite[(3.25)]{IJP}, we localize $U_0$ through its vector potential $U_0\times x$ and set
+\[
+ W=\nabla\times\big(\theta(x)(U_0(x)\times x)\big),\qquad
+ \psi=U_0-W .
+\]
+Since $U_0$ is solenoidal and homogeneous of degree $-1$, we have
+\[
+ \nabla\times(U_0\times x)=2U_0+(x\cdot\nabla)U_0=U_0
+ \qquad\text{away from zero.}
+\]
+Hence $W$ is a smooth solenoidal field that vanishes on $B_{\rho/2}$ and equals $U_0$ outside $B_\rho$, and $\psi$ is supported in $\overline{B_\rho}$. When we take dilates of a single cutoff $\theta$, we have $\|\psi\|_2=O(\sqrt\rho)$, and we fix $\rho$ small enough that $\psi$ satisfies both size bounds. For $|b|\le1$ we set
+\[
+ V=u_*+X_b-W ,
+\]
+where we subtract $W$ because $u_*$ has infinite energy: the field $U_0$ decays only like $|x|^{-1}$. Then $V$ is smooth for $t>0$ and satisfies $V(t)\to\psi$ in $H$ as $t\downarrow0$, since
+\[
+ \|u_*(t)-U_0\|_2=t^{1/4}\|U-U_0\|_2,\qquad
+ \|X_b(t)\|_2\le t^{1/4+\lambda}\|\Phi\|_2 .
+\]
+On $0<t\le1$ we also have
+\begin{equation}\label{eq:Vbounds}
+ |V(t,x)|\le C(\sqrt t+|x|)^{-1},\quad
+ \sup_t\|V(t)\|_2+\|\nabla V\|_{L^2_{t,x}}<\infty ,
+\end{equation}
+where for the gradient bound we use $\nabla W\in L^2$ together with
+\[
+ \|\nabla u_*\|_2=t^{-1/4}\|\nabla U\|_2,\qquad
+ \|\nabla X_b\|_2\le t^{\lambda-1/4}\|\nabla\Phi\|_2 .
+\]
+
+If we let $p_V$ be the double Riesz transform of $u_*\otimes u_*+u_*\otimes X_b+X_b\otimes u_*$, then $V$ solves the Navier--Stokes equations up to a defect,
+\[
+ \partial_t V-\Delta V+\diver(V\otimes V)+\nabla p_V=\diver D,
+\]
+where
+\[
+ D=\nabla W+X_b\otimes X_b-(u_*+X_b)\otimes W
+              -W\otimes(u_*+X_b)+W\otimes W .
+\]
+We have $\sup_{0<t\le1}\|D(t)\|_2<\infty$ uniformly in $b$, since every term with $W$ is supported away from zero and bounded at infinity by $C|x|^{-2}$, while the square of the mode satisfies
+\[
+ \|X_b\otimes X_b\|_2\le t^{2\lambda-1/4}\|\Phi\|_4^2,\qquad 2\lambda>\tfrac14 .
+\]
+Hence the error left by the fixed tail $W$ stays small after we rescale below.
+
+\section{Linear limits and their expanding coordinates}\label{sec:linear}
+
+In similarity variables, the linearized evolution has a finite-dimensional space $F$ of modes that grow faster than a chosen exponential rate $e^{a\tau}$. In the spirit of \cite[Section~3]{IJP}, we work directly with solenoidal $L^2$ fields. For the local limits of Section~\ref{sec:compact}, we also need to show that a profile lies in $F$ when we know only its initial trace and bounds on balls.
+
+\subsection{The time-one map}
+We need three things from this subsection: the space $F$ of fast modes, the slower growth \eqref{eq:linear-slow} away from $F$, and a projection $P$ onto $F$ that we can apply to fields that are known only locally. We leave the proofs of compactness and regularity to Appendix~\ref{app:semigroup}. We write $\mathbb P$ for the Leray projection and set $\mathcal B f=U\otimes f+f\otimes U$. The linearized operator is
+\[
+ \mathcal L f=\Delta f+\tfrac12 y\cdot\nabla f+\tfrac12 f
+                         -\mathbb P\diver\mathcal B f .
+\]
+We write $T_0$ for its free semigroup and define its evolution $T$ through the integral equation
+\begin{align*}
+ T_0(\tau)f(y)&=e^{\tau/2}
+       (e^{(e^\tau-1)\Delta}f)(e^{\tau/2}y),\\
+ T(\tau)f&=T_0(\tau)f-\int_0^\tau \mathcal K(\tau-r)T(r)f\,dr,
+ & \mathcal K(h)&=T_0(h)\mathbb P\diver\mathcal B .
+\end{align*}
+Since $\|T_0(\tau)\|\le e^{-\tau/4}$ and the heat kernel bound gives $\|\mathcal K(h)\|\le C e^{-h/4}(e^h-1)^{-1/2}$, the integral equation is a contraction on $C([0,\delta],H)$ for small $\delta$, and by uniqueness and iteration we obtain a strongly continuous semigroup $T$. If we set $f(\tau,y)=\sqrt s\,z(s,\sqrt s\,y)$ with $\tau=\log s$ and pass to physical time, then, since $\mathbb P$ commutes with dilations, the integral equation becomes the mild form of
+\begin{equation}\label{eq:linear-limit}
+ \partial_s z-\Delta z+
+ \diver(u_*\otimes z+z\otimes u_*)+\nabla p=0,\qquad \diver z=0
+\end{equation}
+on any interval of positive physical times.
+
+For spectral statements we complexify $H$. By Lemma~\ref{lem:semigroup} in Appendix~\ref{app:semigroup}, the time-one map $T(1)$ is a compact perturbation of $T_0(1)$. Since $\|T_0(1)\|\le e^{-1/4}$, the part of the spectrum of $T(1)$ outside $|z|\le e^{-1/4}$ consists of isolated eigenvalues of finite algebraic multiplicity, and only finitely many satisfy $|z|\ge1$. Thus we can fix
+\[
+       \lambda<a<\tfrac14,\qquad e^a\notin
+       \{|\zeta|:\zeta\in\operatorname{spec} T(1)\},\qquad
+       d=\tfrac12+2a ,
+\]
+and we let $F$ be the real spectral subspace for $|\zeta|>e^a$ with Riesz projection $Q$. Since $Q$ commutes with every $T(\tau)$, both $F$ and $(I-Q)H$ remain invariant under $T(\tau)$, and on $(I-Q)H$ the spectral radius formula gives constants $C,\delta_0>0$ such that
+\begin{equation}\label{eq:linear-slow}
+ \|T(n)(I-Q)\|_{H\to H}\le C e^{(a-\delta_0)n}\qquad(n\in\N).
+\end{equation}
+On $F$, the semigroup has the form $e^{\tau L}$ for a real matrix $L$ with $\operatorname{Re}\operatorname{spec}L>a$ by finite-dimensional spectral mapping. From Lemma~\ref{lem:semigroup} we also have $F\subset H^1$, and $L$ acts on $F$ as the differential operator: $Lf=\mathcal L f$ against smooth compactly supported solenoidal tests for every $f\in F$.
+
+Since $Q$ requires a field defined on all of $\R^3$, we pick a second projection $P$ that reads the coordinates in $F$ from local data. By density, pairings with smooth compactly supported solenoidal fields span the dual of $F$, and when we choose pairings dual to a basis of $F$, we obtain an operator $P$ that acts even on fields that are only locally square-integrable and satisfies $P|_F=I$. For a norm in which the flow on $F$ points outward, we set $A=L-aI$ and define
+\[
+ |f|_*^2=\int_0^\infty \|e^{-rA}f\|_2^2\,dr,\qquad\text{so that}\qquad
+ 2(f,Af)_*=\|f\|_2^2
+\]
+by differentiation. In particular $A$ is strictly expanding in this norm. Against the compact tests that define $P$, we also have
+\[
+  P(\mathcal L-aI)f=(L-aI)f \qquad(f\in F),
+\]
+including when we test only an initial value in $F$. If $F=\{0\}$, we take $P=0$, and there is no expanding coordinate to control.
+
+\subsection{Recovery from local bounds}
+For a solution $z$ of \eqref{eq:linear-limit} whose initial trace is zero or comes from $F$, Lemma~\ref{lem:linear} shows that a growth bound on balls forces the similarity profile $Z(s)=s^{1/2-a}z(s,\sqrt s\,\cdot)$ into $F$. The coordinates $PZ$ alone then control the energy of $z$, independently of the growth constant. In Section~\ref{sec:compact} we use this to show that the energy bound is not reached.
+
+\begin{lemma}\label{lem:linear}
+Let $0\le\sigma<S\le1$. Suppose $z$ is a divergence-free solution of
+\eqref{eq:linear-limit} against compactly supported solenoidal tests,
+continuous in these pairings up to the endpoints, with
+\begin{equation}\label{eq:linear-growth}
+ \|z(s)\|_{L^2(B_R)}\le C R^d\qquad(R\ge\sqrt s,\ R>0).
+\end{equation}
+Assume its initial trace on these tests is zero if $\sigma=0$, and
+$\sigma^{a-1/2} f(\cdot/\sqrt\sigma)$ for some $f\in F$ if $\sigma>0$.
+Then for all positive times in the interval
+\[
+ Z(s)=s^{1/2-a}z(s,\sqrt{s}\,\cdot)\in F,\qquad
+ PZ(s)=Z(s),\qquad s\partial_s Z(s)=(L-aI)Z(s).
+\]
+In particular, with a constant independent of the growth bound in
+\eqref{eq:linear-growth},
+\begin{equation}\label{eq:linear-energy}
+ \sup_{\sigma\le s\le S}\|z(s)\|_2^2+
+ \int_\sigma^S\|\nabla z(s)\|_2^2\,ds
+ \le C_F S^d |PZ(S)|_*^2 .
+\end{equation}
+At zero the value is understood as the zero trace.
+\end{lemma}
+
+\begin{proof}
+Set $G=u_*\otimes z+z\otimes u_*$. Since $|u_*(s,y)|\le C/(\sqrt s+|y|)$, if we sum over $B_{\sqrt s}$ and its doubled annuli we obtain
+\[
+ \|G(s)\|_2^2\le C\sum_{k\ge0}(2^k\sqrt{s})^{2d-2}
+        \le C s^{d-1}.
+\]
+The sum converges since $d<1$, and the bound is integrable in time at zero since $d>0$. We denote the given trace by $z_\sigma$ and define
+\[
+ v(s)=e^{(s-\sigma)\Delta}z_\sigma
+ -\int_\sigma^s e^{(s-r)\Delta}\mathbb P\diver G(r)\,dr .
+\]
+If we test smooth approximations with $v$, the energy inequality for the forced heat equation shows that $v\in C([\sigma,S];H)\cap L^2([\sigma,S];H^1)$. When $\sigma=0$, we also have
+\[
+ \|v(s)\|_2^2\le C\int_0^s\|G(r)\|_2^2\,dr\le C s^d .
+\]
+
+Now we verify that $z=v$. When we test $z-v$ against curls of compact fields, we see that $\nabla\times(z-v)$ solves the heat equation with zero initial trace. By \eqref{eq:linear-growth} the growth is polynomial, uniformly in time, so $\nabla\times(z-v)$ is bounded in tempered distributions, uniformly in time, and by approximation is weakly continuous on Schwartz tests. Once we pair $\nabla\times(z-v)$ with the backward heat evolution of any Schwartz test, we get zero at each time. Thus $z-v$ is both curl-free and divergence-free, hence harmonic on $\R^3$ at each time, and since its $L^2(B_R)$ norm is $O(1+R^d)$ as $R\to\infty$ with $d<\frac32$, we have $z=v$ by the mean value inequality. This excludes the spatially constant velocities $c(s)$ that a pressure of the form $-c'(s)\cdot x$ could add.
+
+Next, $X(s)=s^a Z(s)$ satisfies $X(s)=T(\log(s/r))X(r)$ for $\sigma\le r\le s$ with $r>0$. If $\sigma>0$, we have $X(s)\in F$ by invariance; if $\sigma=0$, the estimate on $v$ yields
+\[
+ \|X(s)\|_2=s^{-1/4}\|z(s)\|_2\le C s^a .
+\]
+When we set $r=s e^{-n}$ in the evolution and apply \eqref{eq:linear-slow}, we obtain
+\[
+ \|(I-Q)X(s)\|_2\le C s^a e^{-\delta_0 n}
+\]
+for every positive integer $n$, so that $X(s)\in F$ in that case too. From the matrix evolution on $F$ we have the differential equation and $|Z(s)|_*\le |Z(S)|_*$, and since $F$ is a finite-dimensional subspace of $H^1$, we rescale and deduce \eqref{eq:linear-energy} from
+\[
+ \|z(s)\|_2^2\le C_F s^d |Z(S)|_*^2,\qquad
+ \|\nabla z(s)\|_2^2\le C_F s^{d-1}|Z(S)|_*^2 . \qedhere
+\]
+\end{proof}
+
+\section{Regularization and compactness at the initial time}\label{sec:compact}
+
+We regularize in two ways: since $V$ is unbounded as $t\downarrow0$, we start at a time $\varepsilon>0$, and we mollify the advecting velocity at scale $h>0$. For fixed parameters the solutions exist, are unique, and satisfy the energy identities. In this section we control the energy of $w$, in Section~\ref{sec:shoot} we control its coordinates in $F$, and in Section~\ref{sec:finish} we set $h=\varepsilon$ and let $\varepsilon\downarrow0$.
+
+Let $J_h$ be spatial convolution with $h^{-3}j(\cdot/h)$, where $j\ge0$ is smooth, supported in $B_1$, and has integral one. Given $0<\varepsilon<1$, $0<h\le\sqrt\varepsilon$, and $f\in F$ with $|f|_*\le 2$, we study on $[\varepsilon,1]$ the equations
+\begin{equation}\label{eq:approx}
+\begin{aligned}
+ \partial_t w-\Delta w+\diver(w\otimes J_h w+G)+\nabla p&=0,
+ &\diver w&=0,\\
+ G&=w\otimes V+V\otimes w+D,\\
+ w(\varepsilon,x)&=J_\varepsilon g(x)
+        +\varepsilon^{a-1/2} f(x/\sqrt\varepsilon).
+\end{aligned}
+\end{equation}
+We write $\mathcal R(B)=\sum_{i,k}R_i R_k B_{ik}$ with $R_i$ the Riesz transforms, so that $p=\mathcal R(w\otimes J_h w+G)$.
+
+For fixed $\varepsilon,h$, \eqref{eq:approx} has a unique solution $w\in C_t H\cap L^2_t H^1$ that depends continuously on $f$ in that norm. On short time intervals, the projected heat integral is a contraction on bounded balls of $C_tH$: the drift $V$ is bounded on the strip $[\varepsilon,1]\times\R^3$, the heat divergence costs $C(t-s)^{-1/2}$, and the bound $\|J_h w\|_\infty\le C_h\|w\|_2$ makes the flux $w\otimes J_h w$ locally Lipschitz into $L^2$. The heat energy estimate then yields both the $L^2_tH^1$ regularity and continuous dependence on $f$.
+
+Since the advecting field $J_hw$ is solenoidal, when we test \eqref{eq:approx} by $w$ we obtain
+\begin{equation}\label{eq:wenergy}
+ \tfrac12\|w(t)\|_2^2+\int_\varepsilon^t\|\nabla w\|_2^2
+ =\tfrac12\|w(\varepsilon)\|_2^2+\int_\varepsilon^t\!\int G:\nabla w .
+\end{equation}
+All fluxes and $p$ belong to $L^2_{t,x}$ on the strip, so time smoothing in the $H^1,H^{-1}$ duality justifies \eqref{eq:wenergy} and its spatially localized versions. By Gronwall's inequality the solution continues to time $1$ for each fixed $\varepsilon,h$. By \eqref{eq:approx}, the pairing of $w$ with any smooth compactly supported solenoidal test that varies smoothly in time is $C^1$ up to the endpoints.
+
+With all balls centered at zero, we set
+\begin{align}
+ Y(t,y)&=t^{1/2-a}w(t,\sqrt t\, y),\nonumber\\
+ E_r(t)&=r^{-2d}\left(\sup_{\varepsilon\le q\le t}
+       \int_{B_r}|w(q)|^2+\int_\varepsilon^t\!\int_{B_r}|\nabla w|^2\right).
+ \label{eq:centered}
+\end{align}
+If we replace $w(q)$ by $g$, then by \eqref{eq:background} the first term of $E_r$ is $O(r^{3-2d})$, which tends to zero with $r$ since $3>2d$.
+
+We want to continue the solution with controlled coordinates $PY$. Lemma~\ref{lem:compact} shows that, for a large constant $M$ and small times, the bound on $E_r$ is not the first to fail. We impose both inequalities in its hypothesis at \emph{every} earlier time.
+
+\begin{lemma}\label{lem:compact}
+Suppose that on $[\varepsilon,t]$ one has
+\begin{equation}\label{eq:boot}
+ \sup_{r\ge\sqrt q} E_r(q)\le M^2,\qquad |P Y(q)|_*\le1
+             \quad(\varepsilon\le q\le t).
+\end{equation}
+For fixed sufficiently large $M$ and all sufficiently small $t$
+the first inequality is strict at $t$, uniformly in the parameters.
+Moreover for any sequence satisfying \eqref{eq:boot} with fixed $M$
+and $t_j\downarrow0$, along a subsequence
+\[
+  P Y_j(t_j)\to v,\qquad
+  t_j(PY_j)'(t_j)\to (L-aI)v
+                   \qquad\text{for some } v\in F .
+\]
+\end{lemma}
+
+In Section~\ref{sec:shoot} we use the second statement of Lemma~\ref{lem:compact} to show that, at small times, the coordinates $PY$ can leave the unit ball only strictly outward.
+
+\begin{proof}
+The plan is as follows. If $E_r$ reaches $M^2$ at radii that tend to zero, we rescale at the contact radius. Both $g$ and the quadratic term vanish in the limit, and the limit solves \eqref{eq:linear-limit}. Its energy is at most a constant that does not depend on $M$, by Lemma~\ref{lem:linear} or, if the limiting time interval is a single point, by the bound on $f$. By the local energy identity no energy is lost in the limit. Hence there is no contact once $M$ is large. Radii bounded away from zero are simpler since there $w$ stays close to $g$.
+
+\emph{Bounds before rescaling.}
+By \eqref{eq:boot} we have $\|w(q)\|_{L^2(B_R)}\le M R^d$ for $R\ge\sqrt q$. Since $|V(q,x)|\le C/(\sqrt q+|x|)$, we sum squared norms on $B_{\sqrt q}$ and its doubled annuli and obtain
+\[
+ \|V(q)\otimes w(q)\|_2^2\le C M^2 q^{d-1},
+ \qquad \int_\varepsilon^t\|G\|_2^2\le C(M^2 t^d+t),
+\]
+with constants independent of $M$. From \eqref{eq:wenergy} and Young's inequality we have
+\begin{equation}\label{eq:global}
+ \sup_{\varepsilon\le q\le t}\|w(q)\|_2^2+
+ \int_\varepsilon^t\|\nabla w\|_2^2
+ \le C\big(\|g\|_2^2+\varepsilon^d+M^2t^d+t\big),
+\end{equation}
+and also the sharper bound $\|w(q)\|_2^2\le\|w(\varepsilon)\|_2^2+C(M^2 q^d+q)$ for every such $q$.
+
+\emph{Rescalings.}
+Take $t_j\downarrow0$ with \eqref{eq:boot}, and radii $r_j\ge\sqrt{t_j}$ that tend to zero. We pass to limits
+\[
+ \sigma_j=\varepsilon_j/r_j^2\to\sigma,\quad
+ S_j=t_j/r_j^2\to S,\quad f_j\to f\in F,\qquad 0\le\sigma\le S\le1 .
+\]
+On $I_j=[\sigma_j,S_j]$ we define
+\[
+ z_j=r_j^{1-2a}w_j(r_j^2s,r_j y),\quad
+ V_j=r_j V(r_j^2s,r_j y),\quad D_j=r_j^{2-2a}D(r_j^2s,r_j y).
+\]
+By the spatial $L^2$ bound on $D$, we have $\|D_j\|_{L^2(I_j\times\R^3)}^2\le C r_j^{2-2d}$. The rescaled equation has flux $G_j+B_j$ and pressure $\mathcal R(G_j+B_j)$, where
+\[
+ G_j=z_j\otimes V_j+V_j\otimes z_j+D_j,\qquad
+ B_j=r_j^{2a} z_j\otimes J_{h_j/r_j}z_j .
+\]
+By construction $V_j\to u_*$ locally uniformly for $s>0$, and $|V_j|\le C/(\sqrt{s}+|y|)$. At the initial endpoint we have
+\begin{equation}\label{eq:rescaledstart}
+ z_j(\sigma_j)\longrightarrow z_\sigma
+ \quad\text{strongly in } L^2_{\mathrm{loc}},\qquad
+ z_\sigma=\begin{cases}
+ \sigma^{a-1/2} f(\cdot/\sqrt\sigma)&\sigma>0,\\
+ 0&\sigma=0 .
+ \end{cases}
+\end{equation}
+Here the correction has $L^2$ norm $\sigma_j^{d/2}\|f_j\|_2$. This is also where the background disappears: its contribution on $B_R$ is at most
+\[
+ r_j^{-d}\,\|g\|_{L^2(B_{r_jR+\varepsilon_j})}=O_R\big(r_j^{3/2-d}\big)\longrightarrow0 .
+\]
+By \eqref{eq:boot} and scaling, we also have $\|z_j(s)\|_{L^2(B_R)}\le M R^d$ for $s\in I_j$ and $R\ge\sqrt s$.
+
+\emph{Passage to the linear limit.}
+Since the nonlinear flux $B_j$ carries the factor $r_j^{2a}$, both $B_j$ and its pressure tend to zero in space-time $L^{5/3}$ on fixed balls. For the linear part we extend the fields by zero outside $I_j$ and extend the test pairings as constants. By compactness, along a subsequence $z_j$ converges strongly in space-time $L^2$ on fixed balls to a weakly continuous local $L^2$ field $z$ on $[\sigma,S]$ with trace \eqref{eq:rescaledstart}. Moreover, the pairings with fixed compact smooth tests converge uniformly on $[0,1]$, and we have
+\begin{equation}\label{eq:strongG}
+ G_j\longrightarrow G_\infty=
+ \mathbf{1}_{[\sigma,S]}(u_*\otimes z+z\otimes u_*)
+ \quad\text{strongly in } L^2([0,1]\times\R^3).
+\end{equation}
+We give the details in Appendix~\ref{app:onecenter}.
+
+Suppose $\sigma<S$. By \eqref{eq:strongG} and $B_j\to0$, the limit satisfies \eqref{eq:linear-limit}. By weak lower semicontinuity, applied first at larger radii that we then decrease, it satisfies \eqref{eq:linear-growth}. Hence we can apply Lemma~\ref{lem:linear}. For $s>0$ in the limiting interval we have $|P Z(s)|_*\le1$, since compact tests converge under positive dilations. If $\sigma=S$, the sole value is \eqref{eq:rescaledstart}, and the same projection bound holds when $S>0$.
+
+Now take $r_j=\sqrt{t_j}$. Then $S_j=S=1$ and $z(1)=v\in F$. For any of the tests that define $P$, differentiation in $\log t$ at $t_j$ amounts to pairing that test with
+\[
+ (\tfrac12-a)z_j(1)+\tfrac12 y\cdot\nabla z_j(1)+\Delta z_j(1)
+                   -\diver(G_j(1)+B_j(1)).
+\]
+The pressure drops out. The nonlinear term vanishes in the limit on these tests, by the uniform local spatial $L^2$ bounds and the factor $r_j^{2a}$. We also have $\|D_j(1)\|_2\le C r_j^{1/2-2a}$, and $V_j(1)\to U$ uniformly on compact sets. Thus the limit is the pairing with $(\mathcal L-aI)v=(L-aI)v$, which proves the assertion on derivatives even when $\sigma=1$.
+
+\emph{Control of energy at contact.}
+Let $s_j\in I_j$ tend to $s$, and choose a smooth cutoff $0\le\chi\le1$ supported in $B_2$ and equal to one on $B_1$. As we prove in Appendix~\ref{app:onecenter} from the local energy identity, no energy is lost in the limit:
+\[
+ \tfrac12\int\chi |z_j(s_j)|^2+
+   \int_{\sigma_j}^{s_j}\!\int\chi|\nabla z_j|^2
+ \longrightarrow
+ \tfrac12\int\chi|z(s)|^2+\int_\sigma^s\!\int\chi|\nabla z|^2 .
+\]
+By \eqref{eq:linear-energy}, the bound $|PZ(S)|_*\le1$ for $S>0$, and the initial bound on $f$, this limit is at most a constant $C_0$ independent of $M$ (and equals zero when $S=0$). We apply this twice, first with times $s_j$ that maximize the local mass on $B_1$ and then with $s_j=S_j$. After we pass to subsequences as necessary, we obtain
+\[
+                  \limsup_j E_{r_j}(t_j)\le 3 C_0 .
+\]
+
+It remains to consider radii bounded away from zero. We pass to a subsequence with $r_j\to r\in(0,\infty]$. If $r=\infty$ we use \eqref{eq:global}. Otherwise $\int_{\varepsilon_j}^{t_j}\|G\|_2^2\to0$ and $w_j(\varepsilon_j)\to g$ in $H$. We claim that $w_j(q)\to g$ strongly in $H$, uniformly for $\varepsilon_j\le q\le t_j$. If we pair the equation with compact solenoidal tests, we have uniform weak convergence by \eqref{eq:global} and the $L^\infty_t L^1_x$ bound on the quadratic flux. The strong assertion then follows from the sharper norm bound after \eqref{eq:global}. By \eqref{eq:wenergy} the dissipation tends to zero, so the limiting energy is at most
+\[
+ \sup_{\rho>0}\rho^{-2d}\|g\|_{L^2(B_\rho)}^2<\infty .
+\]
+We choose $M^2$ larger than both limiting bounds, and then no sequence of radii can have $E_{r_j}(t_j)\to M^2$. This proves the lemma.
+\end{proof}
+
+\section{Choosing the initial correction}\label{sec:shoot}
+
+We now choose the initial correction $f\in F$ so that the coordinates $PY$ remain in the unit ball. Since Lemma~\ref{lem:compact} rules out a first failure of the energy bound at small times, a solution can violate \eqref{eq:boot} only if $PY$ leaves the unit ball, and we show that every exit is strictly outward. If every choice of initial coordinates led to an exit, then the map from the initial coordinates to the first exit point would be a continuous retraction of the unit ball onto its boundary, which Brouwer's theorem rules out. Hou, Qin, Song, and Zhang \cite[Lemma~8.3]{HQSZ} choose one parameter in their construction by a shooting argument with the intermediate value theorem; here we have $\dim F$ parameters.
+
+\begin{proposition}\label{prop:shoot}
+Fix $g$ and $b$ as above. There are $M<\infty$ and $T\in(0,1)$
+such that for every $0<\varepsilon<T$ and $0<h\le\sqrt{\varepsilon}$
+one can choose $f\in F$, $|f|_*\le 2$, in the initial data for
+\eqref{eq:approx} so that
+\[
+   \sup_{r\ge\sqrt t} E_r(t)\le M^2,\qquad
+   |P Y(t)|_*\le 1\qquad(\varepsilon\le t\le T).
+\]
+\end{proposition}
+
+\begin{proof}
+We use the closed unit ball $K$ of $(F,|\cdot|_*)$ as parameter space. For $\xi\in K$ we choose
+\[
+   f=\xi-P\big[\varepsilon^{1/2-a}
+                (J_\varepsilon g)(\sqrt{\varepsilon}\,\cdot)\big],
+\]
+and we write $c_\xi(t)=P Y(t)$ for the test coordinates along the resulting trajectory. Since $P$ is the identity on $F$, we have $c_\xi(\varepsilon)=\xi$ exactly. The subtracted term tends to zero, since the tests have fixed compact support and, for every fixed $R>0$,
+\[
+ \varepsilon^{-d/2}
+ \|J_\varepsilon g\|_{L^2(B_{R\sqrt{\varepsilon}})}
+ \le \varepsilon^{-d/2}
+ \|g\|_{L^2(B_{R\sqrt{\varepsilon}+\varepsilon})}
+ = O_R(\varepsilon^{1/2-a}).
+\]
+Thus $|f|_*\le2$ for small $\varepsilon$. For $r\ge\sqrt{\varepsilon}$, the correction adds at most $\varepsilon^{d/2}\|f\|_2$ to the initial $L^2(B_r)$ norm. We also have $\|J_\varepsilon g\|_{L^2(B_r)}\le C_g r^d$, by the centered bound for small $r$ and by finite energy for larger $r$. We fix $M$ large enough for Lemma~\ref{lem:compact} and large enough that the initial energy bound is strict, uniformly in all parameters.
+
+For fixed $\varepsilon,h$, the function $(\xi,t)\mapsto\sup_{r\ge\sqrt t} E_r(t)$ is continuous. Before we take the supremum, continuous dependence in $C_tL^2_x\cap L^2_tH^1_x$ gives joint continuity in $(\xi,t,r)$, including for the running maximum over time in $E_r$. As $r\to\infty$ the tail tends to zero uniformly, since $K$ is compact and we have the factor $r^{-2d}$. Thus any positive maximum is attained at a finite radius.
+
+We claim that there is a small common $T$ with the following property. Whenever the two bounds hold through $t\le T$, the energy bound is strict at $t$, and
+\[
+ |c_\xi(t)|_*=1
+ \quad\Longrightarrow\quad
+ t\,\frac{d}{dt}|c_\xi(t)|_*^2>0 ,
+\]
+where at the starting instant we use the right derivative. The energy assertion is part of Lemma~\ref{lem:compact}. If the second assertion failed at times $t_j\to0$, then by the same lemma we would have, along a subsequence,
+\[
+   c_{\xi_j}(t_j)\longrightarrow v,\qquad
+   t_j c_{\xi_j}'(t_j)\longrightarrow (L-aI)v,\qquad
+   v\in F,\quad |v|_*=1 .
+\]
+This includes the case $\varepsilon_j/t_j\to1$. The limiting derivative of the squared norm in $\log t$ is $2(v,Av)_*=\|v\|_2^2>0$, a contradiction.
+
+We fix such a $T$ and shrink it, if necessary, so that the initial estimates hold. If $F=\{0\}$, a first energy contact is impossible and $f=0$ works. Otherwise suppose that no parameter satisfies both bounds through $T$. Then for every $\xi$ there is a first contact with one of the two bounds \emph{strictly before} $T$, since a contact at $T$ itself does not violate the bounds. By the claim this is a contact with $|c_\xi|_*=1$. We denote its time by $\tau(\xi)$, with $\tau(\xi)=\varepsilon$ for $\xi\in\partial K$.
+
+The first contact time is continuous. Before contact the norm is less than one on every compact initial subinterval, and by continuous dependence we have lower semicontinuity. At an initial contact the lower bound is automatic. At contact the derivative points strictly outward, so there are times arbitrarily close after contact at which the norm is greater than one. By continuous dependence at each such time we have upper semicontinuity, also at $\partial K$. Here we use that the regularized solutions exist beyond contact. It follows that $\xi\mapsto c_\xi(\tau(\xi))$ is a continuous retraction of $K$ onto $\partial K$, contrary to Brouwer's theorem.
+\end{proof}
+
+\section{Suitable solutions and prevalence}\label{sec:finish}
+
+We let $\varepsilon\downarrow0$ in Proposition~\ref{prop:shoot} and obtain a suitable solution for each $b$. Then we show that distinct values of $b$ yield distinct solutions, and we pass from almost every center to a prevalent set in $H$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{Construction of the solutions.}
+For a fixed $b$ we let $\varepsilon\downarrow0$ with $h=\varepsilon$ in Proposition~\ref{prop:shoot}, we denote its time by $T_1$, and we set $u_\varepsilon=V+w$ on $[\varepsilon,T_1]$. Beyond $T_1$, we continue from the matching value in $H$ via the mollified equation with flux $u_\varepsilon\otimes J_hu_\varepsilon$, where the heat integral argument for \eqref{eq:approx} applies again with energy conservation up to dissipation and no other fluxes, so that we obtain global continuation. Combining \eqref{eq:Vbounds} and \eqref{eq:global} gives us uniform $L^\infty_tH$ and $L^2_t\dot H^1$ bounds, and by interpolation we get a uniform $L^{10/3}_{t,x}$ bound as well.
+
+Since the two copies of $\diver D$ cancel, the combined equation has flux
+\[
+ A_\varepsilon=u_\varepsilon\otimes u_\varepsilon+
+              w_\varepsilon\otimes e_\varepsilon,\qquad
+ e_\varepsilon=J_hw_\varepsilon-w_\varepsilon,\qquad
+ w_\varepsilon=
+ \begin{cases}w&t\le T_1,\\ u_\varepsilon&t>T_1 ,\end{cases}
+\]
+with pressure $p_\varepsilon=\mathcal R(A_\varepsilon)$ from the projected equation, and by continuity there is no time atom at the switch $T_1$. With $V_\varepsilon=u_\varepsilon-w_\varepsilon$, we obtain
+\begin{align}
+ (\partial_t-\Delta)\tfrac12 |u_\varepsilon|^2+
+ |\nabla u_\varepsilon|^2+
+ \diver\big((\tfrac12|u_\varepsilon|^2+p_\varepsilon)u_\varepsilon\big)
+ &=-\diver\big(\tfrac12|u_\varepsilon|^2 e_\varepsilon\big)
+ \nonumber\\[-2pt]
+ &\quad+u_\varepsilon\cdot
+ (e_\varepsilon\cdot\nabla)V_\varepsilon ,
+ \label{eq:totalenergy}
+\end{align}
+where the last gradient is spatial. We derive this identity in Appendix~\ref{app:limit}.
+
+\emph{Passage to the limit.}
+Since $e_\varepsilon\to0$ in $L^3$ on finite time intervals away from zero while $\nabla V_\varepsilon$ stays bounded there, both terms on the right of \eqref{eq:totalenergy} vanish in the limit. Along a subsequence, $u_\varepsilon$ converges weakly in $H$ at every positive time and strongly in local space-time $L^3$ to a weakly continuous field $u$ that solves \eqref{eq:NS} on positive times with pressure $p_u=\mathcal R(u\otimes u)$, obeys the local energy inequality, and has energy and dissipation bounded down to time zero (see Appendix~\ref{app:limit}).
+
+\emph{The initial velocity.}
+The initial values of $w$ converge in $H$ to $g$. When we pair \eqref{eq:approx} with any compact smooth solenoidal test up to time $q\le T_1$, the Laplacian and quadratic flux contribute $O(q)$ by \eqref{eq:global}, while the $G$ term contributes $O(q^{1/2}(M^2 q^d+q)^{1/2})$. Hence $u(q)-V(q)$ tends weakly to $g$ as $q\downarrow0$. From the sharper norm bound after \eqref{eq:global} we also have
+\[
+ \|u(q)-V(q)\|_2^2\le\|g\|_2^2+C(M^2 q^d+q) ,
+\]
+which shows that the trace is strong and equals $g+\psi$. Then both the local and global energy inequalities hold from time zero, as we verify in Appendix~\ref{app:limit}.
+
+\emph{Different parameters give different solutions.}
+For any fixed $R\ge1$, the bound \eqref{eq:boot} passes to the limit at each time, and we have
+\[
+ \|u(t)-V(t)\|_{L^2(B_{R\sqrt t})}\le M R^d t^{a+1/4}
+              \qquad(0<t\le T_1),
+\]
+where we pick $R$ with $\|\Phi\|_{L^2(B_R)}>0$. Whenever $b\ne b'$, the two explicit fields differ on $B_{R\sqrt t}$ in $L^2$ norm by
+\[
+ |b-b'|\,t^{\lambda+1/4}\,\|\Phi\|_{L^2(B_R)} .
+\]
+Since $a>\lambda$, any two corresponding solutions differ at all sufficiently small positive times, and we do not need to select the solutions measurably in $b$.
+
+\emph{Prevalence.}
+Prevalence requires one compactly supported probability measure that works for every background $g$, and we take the law of a random translate of $\psi$. For integers $k\ge1$, let $C_k$ be the set of all $v\in H$ for which some $x\in[0,1]^3$ satisfies \eqref{eq:background} with $g=v-\tau_x\psi$ and bound $k$. Along any converging sequence in $C_k$ we extract a convergent subsequence of centers; since translations act continuously on $L^2$, the centered bound passes to the limit at each fixed radius, so $C_k$ is closed. Thus $E=H\setminus\bigcup_k C_k$ is Borel and contains all exceptional velocities. For each $g\in H$, Lebesgue differentiation of $|g|^2$ gives \eqref{eq:background} at almost every center. Therefore the pushforward of uniform probability on $[0,1]^3$ under $x\mapsto\tau_x\psi$ has compact support and gives zero mass to $E-g$ for every $g\in H$.
+\end{proof}
+
+\section{Independent local parameters and Hausdorff dimension}\label{sec:many}
+
+With $m$ centers we have $m$ independent parameters $b_1,\dots,b_m\in[-1,1]$, and we prove that the solution set has Hausdorff dimension at least $m\alpha$ for an exponent $\alpha>0$ independent of $m$. Two solutions whose parameter vectors have distance $\delta$ in the maximum norm are separated in $L^2$ at a time of order $\delta^{1/(a-\lambda)}$; since this exponent does not depend on $m$, neither does $\alpha$. At the end of the proof we pack countably many centers into one small field, so that a translate of a single field works for every $m$.
+
+For a solenoidal finite-energy datum $v$, let $\mathcal S_T(v)$ be the set of restrictions to $(0,T)$ of all global suitable Leray--Hopf solutions from $v$, with the distance of $L^2((0,T)\times\R^3)$.
+
+\begin{corollary}\label{cor:dimension}
+For prevalent $v$, $\mathcal S_T(v)$ has infinite Hausdorff dimension
+for every $0<T<\infty$. A common translation of a single field with
+arbitrarily small support and energy witnesses this result.
+\end{corollary}
+
+\begin{proof}
+\emph{Several centers.}
+Suppose $g$ satisfies the centered bound at each of $m$ distinct centers $x_i$, where we insert localized fields $\psi_i$ supported in disjoint cutoff balls with positive separation (Figure~\ref{fig:mechanism}(b)). We set $V=\sum_i V_i$ with independent parameters $b_i\in[-1,1]$, and to the sum of the defects we add the cross-term
+\[
+ \sum_{i\ne j}V_i\otimes V_j .
+\]
+This is bounded in $L^\infty_t L^2_x$ near time zero: near each center $x_i$ all other fields $V_j$ are bounded, while away from the centers every $V_i$ is bounded and lies in $L^\infty_t L^2_x$.
+
+At each center $x_i$ we impose both bounds of Proposition~\ref{prop:shoot}, and we use the initial correction
+\[
+ \sum_i\varepsilon^{a-1/2} f_i\big((\cdot-x_i)/\sqrt\varepsilon\big).
+\]
+The map from $(f_i)\in F^m$ to the initial test coordinates is affine. The part that comes from $g$ tends to zero by the centered bounds, as in the proof of Proposition~\ref{prop:shoot}. The linear part has identity diagonal blocks, and its off-diagonal blocks tend to zero in norm, since there we pair translates of a fixed basis of $F$ with fixed compact tests at separations that tend to infinity. Thus, for small $\varepsilon$, we can prescribe the initial coordinates in $K^m$, where $K$ is the unit ball in $F$, with $\max_i |f_i|_*\le2$. For the initial energy bound we sum the $m$ global norms of the corrections.
+
+\emph{Compactness with other centers.}
+At an exit, we pass to a subsequence with one fixed offending center $x_i$. When we rescale around $x_i$, every other center moves to infinity and its drift and correction vanish in the limit, so we keep the same linear limit and energy bound at $x_i$ (see Appendix~\ref{app:centers}).
+
+At any projection contact, we apply the same argument at each active center and get a strictly outward derivative for every active coordinate. The first contact map would then retract $K^m$ onto its boundary, which is impossible when $F\ne\{0\}$ since $K^m$ is the unit ball of the maximum norm on $F^m$. When $F=\{0\}$, we need only the energy argument. Since the defect bounds and the convergence of the drifts are uniform over the parameter cube, all estimates hold uniformly in $b=(b_1,\ldots,b_m)$, and by the limit and extension argument of Section~\ref{sec:finish} and Appendix~\ref{app:limit} we obtain a global solution $u_b$ for each $b$ from the single datum $v=g+\sum_i\psi_i$.
+
+\emph{Separation in space-time.}
+We pick $R\ge1$ with $\|\Phi\|_{L^2(B_R)}>0$, set $\Delta_b=\max_i|b_i-b'_i|>0$, and choose an index $i$ that attains the maximum. At all sufficiently small $t$, the two remainders on $B_{R\sqrt t}(x_i)$ have combined $L^2$ norm at most $C t^{a+1/4}$, while the differences of the other profiles contribute $O(t^{3/4})$, since these profiles are bounded there. Hence
+\[
+ \|u_b(t)-u_{b'}(t)\|_2\ge
+ c\Delta_b t^{\lambda+1/4}-C t^{a+1/4}.
+\]
+Next we set $t_*=c_T\Delta_b^{1/(a-\lambda)}$. Since $\Delta_b\le2$, we can pick $c_T>0$ independent of $b,b'$ small enough that $C c_T^{a-\lambda}\le c/2$ and that $t_*$ lies in the common short-time interval and is less than $T$. When we integrate the squared lower bound over $[t_*/2,t_*]\subset(0,T)$, we obtain
+\[
+ \|u_b-u_{b'}\|_{L^2((0,T)\times\R^3)}
+   \ge c'_T\Delta_b^{(a+3/4)/(a-\lambda)},
+\]
+and we see that the inverse map from our constructed solutions onto the parameter cube is H\"older continuous with exponent
+\[
+ \alpha=\frac{a-\lambda}{a+3/4} .
+\]
+If we cover the solutions by sets of small diameter and map the cover to the cube, we conclude that $\mathcal S_T(v)$ has Hausdorff dimension at least $m\alpha$.
+
+\emph{One field for all $m$.}
+For all $m$ at once, we pick countably many cutoff balls with pairwise disjoint closures inside an arbitrarily small ball, centered at $x_i$, and we shrink their radii so that $\sum_i\|\psi_i\|_2$ is as small as we like. We set $\Psi=\sum_i\psi_i$ and translate $\Psi$ by a single vector $x$. For every background $g$ and almost every $x$, the centered bound for $g$ holds at every $x+x_i$ simultaneously. For any $m$, we may absorb the translated tail beyond $m$ into $g$ and keep the centered bound at the first $m$ centers, since that tail vanishes near each of them.
+
+For fixed $m$, we take all data of the form $g_m+\sum_{i=1}^m \psi_i(\cdot-x)$ where $x\in[0,1]^3$ and $g_m$ satisfies the centered bound at $x+x_i$ for $i\le m$. As in the one-center case, we take the union over integer bounds and use compactness of $[0,1]^3$ to get a Borel set. The intersection over $m$ has Haar-null complement, witnessed by the pushforward of uniform measure on $[0,1]^3$ under $x\mapsto\Psi(\cdot-x)$, and on that intersection $\mathcal S_T(v)$ has dimension at least $m\alpha$ for every $m$ and every $T>0$, hence infinite.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+By Theorem~\ref{thm:main}, there is a prevalent set of initial velocities in $H$ from which we have a continuum of suitable solutions on every initial interval. Hence the global and local energy inequalities do not single out one solution.
+
+For smoother data, uniqueness holds locally in time: whenever $u_{\mathrm{in}}\in H\cap H^{1/2}(\R^3)$, by the theory of Fujita and Kato \cite{FK} we have a strong solution on some interval $(0,T)$, and by the uniqueness theorem of Prodi \cite{Prodi} and Serrin \cite{Serrin} every Leray--Hopf solution starting from $u_{\mathrm{in}}$ agrees with it on $(0,T)$. Since a nonzero field that is homogeneous of degree $-1$ belongs locally to $H^s$ only for $s<\frac12$, the singularity of $\psi$ lies just below $H^{1/2}$. We work in $H$ and leave prevalence in smaller spaces aside. We close with three open questions.
+
+\begin{openquestion}[A selection principle]
+For prevalent $u_{\mathrm{in}}\in H$, do Leray's mollified approximations converge as the mollification tends to zero, without passing to a subsequence?
+\end{openquestion}
+Leray built his solutions from such approximations \cite{Leray}, while from Theorem~\ref{thm:main} we know that the limit problem has a continuum of solutions.
+
+\begin{openquestion}[Random data]
+Let $\mu$ be a nondegenerate Gaussian measure on $H$. Is there a unique Leray--Hopf solution for $\mu$-almost every initial velocity, or for $\mu$-almost none?
+\end{openquestion}
+Since a Haar null set may still carry full measure for a given law, prevalence does not settle this question, and the answer may depend on $\mu$. If $\mu$ gives full measure to $H^{1/2}(\R^3)$, for instance, then we have uniqueness almost surely at least for a short time.
+
+\begin{openquestion}[The size of the set of solutions]
+For prevalent $v$, does every ball around a point of $\mathcal S_T(v)$ contain a subset of $\mathcal S_T(v)$ of infinite Hausdorff dimension?
+\end{openquestion}
+Since $\lambda\ge0.23$ and $a<\frac14$, each center adds less than $\frac1{50}$ to our lower bound $m\alpha$. Although we construct one large family of solutions, we do not know how $\mathcal S_T(v)$ behaves near a solution outside that family.
+
+\appendix
+\section{The linearized semigroup}\label{app:semigroup}
+
+We use the notation of Section~\ref{sec:linear}.
+
+\begin{lemma}\label{lem:semigroup}
+The operator $T(1)-T_0(1)$ is compact on $H$, and the spectrum of $T(1)$ outside $|z|\le e^{-1/4}$ consists of isolated eigenvalues of finite algebraic multiplicity. Moreover $F\subset H^1$, and $Lf=\mathcal Lf$ against smooth compactly supported solenoidal tests for $f\in F$.
+\end{lemma}
+
+\begin{proof}
+For $h>0$, we first show that $\mathcal K(h)$ is compact and norm continuous in $h$. When we cut $U$ off on a large ball, we obtain Hilbert--Schmidt operators, since by Plancherel the convolution kernel of $e^{(e^h-1)\Delta}\mathbb P\diver$ lies in $L^2$. They also vary continuously in Hilbert--Schmidt norm, where for the output dilation we use strong continuity on $L^2$. Since $U$ tends to zero at infinity, the norms of the discarded tails tend to zero locally uniformly in $h>0$. It follows that $T(1)-T_0(1)$ is compact: on $1-r\ge\delta$ we approximate $\mathcal K(1-r)$ uniformly by finitely many finite-rank operators on a partition, and the remaining piece of the integral has operator norm $O(\sqrt\delta)$.
+
+The statement on the spectrum follows from analytic Fredholm theory if we factor $z-T(1)$ through $z-T_0(1)$ and use invertibility for large $|z|$.
+
+We have $F\subset H^1$. Indeed, we start at $s=1$ with a basis of $F$. The tensors in \eqref{eq:linear-limit} belong to $L^2([1,2];L^2)$, since $u_*$ is bounded there, and by the heat energy estimate the solutions have values in $H^1$ at almost every common time. If we rescale at one such time, we still have a basis, since $e^{\tau L}$ is invertible. When we differentiate the evolution against smooth compactly supported solenoidal tests, we see that $Lf=\mathcal L f$ on such tests for $f\in F$.
+\end{proof}
+
+\section{Compactness at one center}\label{app:onecenter}
+
+We fill in the details omitted from the proof of Lemma~\ref{lem:compact}, and we keep the notation of that proof.
+
+\emph{The nonlinear flux.}
+For $s\in I_j$ and $R\ge\sqrt s$, we have the centered energy bound $M^2 R^{2d}$ on $[\sigma_j,s]$ in $B_R$ by scaling, and since $h_j/r_j\le1$, we see by Sobolev interpolation that $z_j$ and $J_{h_j/r_j}z_j$ have uniformly bounded space-time $L^{10/3}$ norms on fixed balls. We also have $\|V_j\otimes z_j\|_2^2\le C M^2 s^{d-1}$ in space. In particular $G_j$ and its pressure are bounded in global space-time $L^2$.
+
+Both the nonlinear flux $B_j$ and its pressure tend to zero in local $L^{5/3}$ in space-time. For the pressure on $B_R$ with $R\ge2$, we apply the $L^{5/3}$ Riesz transform bound to the part of $B_j$ in $B_{2R}$, while by the kernel bound $C|y|^{-3}$ and the ball estimates on both factors the exterior part is, in absolute value, at most
+\[
+ C r_j^{2a} M^2 \sum_{k\ge1}(2^k R)^{2d-3}
+\]
+at each time. All these local bounds hold over the entire interval.
+
+\emph{Compactness of the rescaled fields.}
+By the equation, each fixed compact smooth test pairing is bounded in $W^{1,5/3}(I_j)$ uniformly in $j$, including tests of nonzero divergence, and we extend the pairings as constants at both ends. By a countable dense family and the uniform local $L^2$ bounds, we extract a subsequence along which all these pairings converge uniformly on $[0,1]$. This defines a weakly continuous local $L^2$ limit $z$ on $[\sigma,S]$ with trace \eqref{eq:rescaledstart}.
+
+The convergence is also strong. Since the unit ball of $H^1(B_R)$ is compact in $L^2(B_R)$, we can approximate the inclusion from $H^1(B_R)$ into $L^2(B_R)$ with arbitrarily small operator error by projections onto the spans of finitely many smooth compactly supported functions, and the coefficients of $z_j$ in these projections converge uniformly in time. If we extend the fields by zero outside their intervals, then from the uniform local $L^\infty_s L^2_y$ bounds we obtain strong local space-time $L^2$ convergence on the full intervals. In this convention we have \eqref{eq:strongG}, since the squared norms on $[0,\delta]$ are at most $C M^2\delta^d+o(1)$ and those outside $B_R$ are at most $C M^2R^{2d-2}+o(1)$ for $R\ge2$, and we obtain the same strong convergence for the corresponding linear pressures.
+
+\emph{The energy at contact.}
+Let $s_j\in I_j$ tend to $s$, and let $\chi$ be the cutoff from the last part of the proof of Lemma~\ref{lem:compact}. The local energy identity is
+\begin{align*}
+ &\tfrac12\int\chi |z_j(s_j)|^2+
+   \int_{\sigma_j}^{s_j}\!\int\chi|\nabla z_j|^2
+ =\tfrac12\int\chi|z_j(\sigma_j)|^2\\
+ &\quad+\int_{\sigma_j}^{s_j}\!\int
+ \left[\tfrac12|z_j|^2(\Delta\chi+
+ r_j^{2a} J_{h_j/r_j}z_j\cdot\nabla\chi)
+ +G_j:\nabla(\chi z_j)
+ +\mathcal R(G_j+B_j)\,z_j\cdot\nabla\chi\right].
+\end{align*}
+Every term on the right converges to its linear counterpart. For the term with $\nabla z_j$, we combine the strong convergence \eqref{eq:strongG} (also after restriction by the moving time indicators) with weak $L^2$ convergence of the zero-extended spatial gradients on fixed balls, while the nonlinear transport and pressure terms vanish by the $L^{10/3}$ and $L^{5/3}$ bounds above. By the heat representation in the proof of Lemma~\ref{lem:linear} and its $L^2$ flux, the limiting sum equals
+\[
+ \tfrac12\int\chi|z(s)|^2+\int_\sigma^s\!\int\chi|\nabla z|^2 ,
+\]
+and when $s=\sigma$ only the initial term remains.
+
+\section{Compactness with several centers}\label{app:centers}
+
+We give the details of the compactness argument in Section~\ref{sec:many} that involve the other centers.
+
+If we sum the centered estimates for the individual $V_i$, we obtain a global bound on $\|V w\|_2^2$ whose constant depends on $m$. At an exit, we fix the offending center $x_i$ by extraction. For a shrinking radius $r$, every other center lies at rescaled distance $|x_j-x_i|/r\to\infty$, so on fixed spatial balls we have $O(r)$ bounds for the other rescaled drifts uniformly in time. Their rescaled initial corrections tend to zero locally in $L^2$, since the norm is at most $(\sqrt\varepsilon/r)^d$ times the $L^2$ tail of $f_j$ outside radius $|x_j-x_i|/(2\sqrt\varepsilon)$, and by compactness in $F$ that tail is uniformly small.
+
+By the individual centered energy bounds, the rescaled products of the other drifts with the remainder stay bounded globally in space-time $L^2$. On fixed balls they converge strongly to zero in space-time $L^2$ by the $O(r)$ bound, so they pair to zero with the weakly convergent local gradients even after restriction to moving time intervals. Globally they converge weakly to zero in $L^2$, and by the double Riesz transform their pressures do as well, which is enough in the local energy identity since the remainder converges strongly in local space-time $L^2$. For the nonlinear term we use only the centered energy bound at the selected center $x_i$. Thus we recover the same linear limit and energy bound at $x_i$. For radii bounded away from zero nothing changes, since that part of the proof of Lemma~\ref{lem:compact} uses only the global bound and the centered bound for $g$.
+
+\section{Passage to the limit}\label{app:limit}
+
+We give the details omitted from Section~\ref{sec:finish}, and we keep its notation.
+
+\emph{The energy identity.}
+On each side of the switch $T_1$, we obtain \eqref{eq:totalenergy} when we test the regularized equation with the velocity times a scalar test and write the flux as
+\[
+ A_\varepsilon=u_\varepsilon\otimes(J_hw_\varepsilon+V_\varepsilon)
+ -V_\varepsilon\otimes e_\varepsilon .
+\]
+The advecting field $J_hw_\varepsilon+V_\varepsilon$ is solenoidal and bounded for fixed parameters. In the second term the derivative falls on $V_\varepsilon$ since $e_\varepsilon$ is solenoidal. Since all fluxes lie in $L^2$ on finite strips for fixed parameters, we justify the test by time smoothing as in \eqref{eq:wenergy}. Continuity of the energy density in time with values in $L^1$ then joins the two sides across $T_1$.
+
+\emph{The limit $\varepsilon\downarrow0$.}
+On any finite interval away from zero we have
+\[
+ \|e_\varepsilon\|_{L^2_{t,x}}
+ \le C h\|\nabla w_\varepsilon\|_{L^2_{t,x}}\longrightarrow0 ,
+\]
+and by the uniform $L^{10/3}$ bound the convergence holds in $L^3$ as well. Since $\nabla V_\varepsilon$ is bounded there, both errors in \eqref{eq:totalenergy} vanish in distributions. The flux and pressure are uniformly bounded in $L^{5/3}_{t,x}$ down to time zero. By the compactness argument of Appendix~\ref{app:onecenter} on increasing positive strips, a subsequence converges to a weakly continuous limit $u$: weakly in $H$ at every positive time, uniformly on compact time intervals against fixed tests, and strongly in local space-time $L^3$ by interpolation.
+
+By local convergence and boundedness, the flux and the pressure converge weakly in $L^{5/3}$ on strips to $u\otimes u$ and $p_u=\mathcal R(u\otimes u)$. This proves the equations in \eqref{eq:NS}. From \eqref{eq:totalenergy}, weak lower semicontinuity implies the local energy inequality while strong local $L^{5/2}$ convergence of the velocity passes the pressure term to the limit. All energy bounds persist down to zero by exhaustion.
+
+\emph{The energy inequalities from time zero.}
+In Section~\ref{sec:finish} we showed that $u$ attains its initial velocity strongly in $H$. By a time cutoff, the local inequality extends to tests at time zero, where the fluxes are integrable since $u\in L^3\cap L^{5/2}$ on each finite strip by interpolation. When we let spatial cutoffs tend to one, we obtain the global energy inequality in time distributions since $p_u u$ is integrable as well. The integrated inequality therefore holds at Lebesgue times, extends to every later endpoint by weak continuity and lower semicontinuity, and starts from time zero by strong attainment.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+\bibitem{ABC} D. Albritton, E. Bru\'e and M. Colombo,
+Non-uniqueness of Leray solutions of the forced Navier--Stokes equations,
+\emph{Ann. of Math. (2)} \textbf{196} (2022), no.~1, 415--455, \href{https://doi.org/10.4007/annals.2022.196.1.3}{doi:10.4007/annals.2022.196.1.3}
+\bibitem{BCL} T. Buckmaster, M. P. Coiculescu and C. Li,
+Non-uniqueness of Leray--Hopf solutions to the unforced three-dimensional
+Navier--Stokes equations, \href{https://hexagonmath.org/2611.00143v1}{Hexagon 2611.00143v1} (2026).
+\bibitem{BV} T. Buckmaster and V. Vicol,
+Nonuniqueness of weak solutions to the Navier--Stokes equation,
+\emph{Ann. of Math. (2)} \textbf{189} (2019), no.~1, 101--144, \href{https://doi.org/10.4007/annals.2019.189.1.3}{doi:10.4007/annals.2019.189.1.3}
+\bibitem{CIJP} M. Cadiot, A. D. Ionescu, H. Jia and S. Palasek,
+On the non-uniqueness of solutions of the axi-symmetric swirl-free
+Navier--Stokes equations, II,
+\href{https://arxiv.org/abs/2611.27984v1}{arXiv:2611.27984v1} (2026).
+\bibitem{Christensen} J. P. R. Christensen,
+On sets of Haar measure zero in abelian Polish groups,
+\emph{Israel J. Math.} \textbf{13} (1972), 255--260, \href{https://doi.org/10.1007/BF02762799}{doi:10.1007/BF02762799}
+\bibitem{Fefferman} C. L. Fefferman,
+Existence and smoothness of the Navier--Stokes equation,
+Clay Mathematics Institute (2000),
+\url{https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf}
+\bibitem{FK} H. Fujita and T. Kato,
+On the Navier--Stokes initial value problem. I,
+\emph{Arch. Rational Mech. Anal.} \textbf{16} (1964), 269--315, \href{https://doi.org/10.1007/BF00276188}{doi:10.1007/BF00276188}
+\bibitem{GS} J. Guillod and V. \v{S}ver\'ak,
+Numerical investigations of non-uniqueness for the Navier--Stokes initial value problem in borderline spaces,
+\emph{J. Math. Fluid Mech.} \textbf{25} (2023), no.~3, Paper No.~46, \href{https://doi.org/10.1007/s00021-023-00789-5}{doi:10.1007/s00021-023-00789-5}
+\bibitem{HQSZ} T. Y. Hou, X. Qin, P. Song and W. Zhang,
+A viscous cascade construction of nonunique Leray--Hopf solutions
+to the unforced 3D Navier--Stokes equations,
+\href{https://arxiv.org/abs/2611.06117v1}{arXiv:2611.06117v1} (2026).
+\bibitem{HWY} T. Y. Hou, Y. Wang and C. Yang,
+Nonuniqueness of Leray--Hopf solutions to the unforced incompressible
+3D Navier--Stokes equation,
+\href{https://arxiv.org/abs/2509.25116v3}{arXiv:2509.25116v3} (2026).
+\bibitem{HSY} B. R. Hunt, T. Sauer and J. A. Yorke,
+Prevalence: a translation-invariant \textquotedblleft almost every\textquotedblright{}
+on infinite-dimensional spaces,
+\emph{Bull. Amer. Math. Soc.} \textbf{27} (1992), 217--238, \href{https://doi.org/10.1090/S0273-0979-1992-00328-2}{doi:10.1090/S0273-0979-1992-00328-2}
+\bibitem{IJP} A. D. Ionescu, H. Jia and S. Palasek,
+On the non-uniqueness of solutions of the axi-symmetric swirl-free
+Navier--Stokes equations, I,
+\href{https://arxiv.org/abs/2606.07501v1}{arXiv:2606.07501v1} (2026).
+\bibitem{JS14} H. Jia and V. \v{S}ver\'ak,
+Local-in-space estimates near initial time for weak solutions of the Navier--Stokes equations and forward self-similar solutions,
+\emph{Invent. Math.} \textbf{196} (2014), no.~1, 233--265, \href{https://doi.org/10.1007/s00222-013-0468-x}{doi:10.1007/s00222-013-0468-x}
+\bibitem{JS15} H. Jia and V. \v{S}ver\'ak,
+Are the incompressible 3d Navier--Stokes equations locally ill-posed in the natural energy space?,
+\emph{J. Funct. Anal.} \textbf{268} (2015), no.~12, 3734--3766, \href{https://doi.org/10.1016/j.jfa.2015.04.006}{doi:10.1016/j.jfa.2015.04.006}
+\bibitem{Leray} J. Leray,
+Sur le mouvement d'un liquide visqueux emplissant l'espace,
+\emph{Acta Math.} \textbf{63} (1934), no.~1, 193--248, \href{https://doi.org/10.1007/BF02547354}{doi:10.1007/BF02547354}
+\bibitem{Prodi} G. Prodi,
+Un teorema di unicit\`a per le equazioni di Navier--Stokes,
+\emph{Ann. Mat. Pura Appl. (4)} \textbf{48} (1959), 173--182, \href{https://doi.org/10.1007/BF02410664}{doi:10.1007/BF02410664}
+\bibitem{Serrin} J. Serrin,
+The initial value problem for the Navier--Stokes equations,
+in \emph{Nonlinear Problems} (Univ. of Wisconsin Press, Madison, 1963), 69--98.
+\end{thebibliography}
+
+\end{document}

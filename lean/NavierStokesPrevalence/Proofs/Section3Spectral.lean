@@ -1,7 +1,8 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import NavierStokesPrevalence.Defs.TextbookInputs
+public import NavierStokesPrevalence.Defs.AnalyticFacts
+public import NavierStokesPrevalence.Analysis.Profile
 public import NavierStokesPrevalence.Proofs.Section3Lyapunov
 public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 public import Mathlib.Analysis.Calculus.Deriv.Inv
@@ -64,7 +65,7 @@ private lemma integrable_inner_smooth_compact' (u : L2Field) {η : Space3 → Sp
 /-- Construct an explicit `CompactTestProjection F embed` from Helmholtz--Weyl separation
 (`hf.solenoidal_tests_separate`). -/
 private noncomputable def buildCompactTestProjection
-    (hf : GeneralHeatAndFredholmInputs)
+    (hf : HeatAndFredholmFacts)
     (F : Type) [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     (embed : F →ₗᵢ[ℝ] EnergySpace) : CompactTestProjection F embed := by
   classical
@@ -964,7 +965,7 @@ private lemma build_L_eq_scriptL
   exact sub_eq_zero.mp hg1
 
 private lemma build_F_in_H1_slice
-    (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs)
+    (c : CIJPProfileData) (hf : HeatAndFredholmFacts)
     (T : ℝ → EnergySpace →L[ℝ] EnergySpace)
     (F : Type) [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     (embed : F →ₗᵢ[ℝ] EnergySpace)
@@ -1605,7 +1606,7 @@ private lemma build_F_in_H1_slice
   filter_upwards [hzH_ae s (Set.Ioo_subset_Icc_self hs)] with y hy; rw [hy]
 
 private lemma build_F_in_H1
-    (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs)
+    (c : CIJPProfileData) (hf : HeatAndFredholmFacts)
     (T : ℝ → EnergySpace →L[ℝ] EnergySpace)
     (F : Type) [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     (embed : F →ₗᵢ[ℝ] EnergySpace)
@@ -1838,10 +1839,10 @@ private lemma build_F_in_H1
       _ ≤ C_H1 * ‖f‖ ^ 2 := by
           dsimp [C_H1]; nlinarith [sq_nonneg ‖f‖]
 
-/-- Complete proof of `sec3_spectral_split_and_lyapunov` from `GeneralHeatAndFredholmInputs`
+/-- Complete proof of `sec3_spectral_split_and_lyapunov` from `HeatAndFredholmFacts`
 + `Section3Lyapunov`. -/
 theorem sec3_spectral_split_and_lyapunov_proof
-    (c : CIJPProfileData) (hf : GeneralHeatAndFredholmInputs) :
+    (c : CIJPProfileData) (hf : HeatAndFredholmFacts) :
     ∃ (a : ℝ) (_ha1 : c.lam < a) (_ha2 : a < (1 : ℝ) / 4) (sp : SpectralSplitAt c a),
       let d := (1 : ℝ) / 2 + 2 * a
       (0 < d ∧ d < 1 ∧ 0 < 1 - 4 * a ∧ (1 : ℝ) / 2 < (3 : ℝ) / 2 - d) ∧
