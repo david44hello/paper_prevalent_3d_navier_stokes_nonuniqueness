@@ -194,7 +194,7 @@ structure MollifiedNSFacts where
         Filter.Tendsto w0_seq Filter.atTop (nhds w0) → (∀ n, IsRegularizedSolution ker V D (w0_seq n) ε h (w_seq n) (g_seq n) (p_seq n)) →
         IsRegularizedSolution ker V D w0 ε h w g p → (∀ δ : ℝ, 0 < δ → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Set.Icc ε 1, ‖w_seq n t - w t‖ < δ) ∧
         Filter.Tendsto (fun n => ∫ t in Set.Ioo ε 1, ∫ x : Space3, ∑ i : Fin 3, ‖g_seq n t x i - g t x i‖ ^ 2) Filter.atTop (nhds 0))
-  /-- A pressure map on tensors: bounds in `L²` and `L^{5/3}`, a bound far from the source, linearity a.e., continuity for weak convergence in space-time `L²`, and it gives the pressure of weak solutions. -/
+  /-- A pressure map on tensors with components in `L²` or `L^{5/3}`: bounds in both spaces, a bound far from the source, linearity a.e., and continuity for weak convergence in space-time `L²`. For a flux and a pressure in `L²` of a finite time strip it gives the pressure of weak solutions. Nothing is said about other tensors. -/
   rieszPressure : (Space3 → Fin 3 → Fin 3 → ℝ) → (Space3 → ℝ)
   C_CZ2 : ℝ
   C_CZ2_pos : 0 < C_CZ2

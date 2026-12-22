@@ -6,7 +6,7 @@ This folder proves the main results of the paper for actual global suitable Lera
 - **Corollary 7.1** (infinite Hausdorff dimension of the solution set for prevalent initial velocities): proved from the cited profile.
 - **Lemma 3.1, Lemma 4.1, Proposition 5.1** and the steps of Sections 2, 3, 6 and 7: proved from the cited profile, except three statements that do not need it.
 
-The only outside result that is assumed is `CIJPProfileData`, the self-similar profile of Cadiot, Ionescu, Jia and Palasek (2026), stated as in their paper. All proofs use only Lean's three standard axioms. The one file with open proofs is `RegistryChallenge.lean`. It states the fifteen compared theorems for an independent check with `lake comparator`. Start with [WHAT_TO_READ.md](WHAT_TO_READ.md). The scope of each statement is in `CLAIM_MAP.tsv` and [AUDIT_NOTES.md](AUDIT_NOTES.md).
+The only outside result that is assumed is `CIJPProfileData`, the self-similar profile of Cadiot, Ionescu, Jia and Palasek (2026). It asks only for consequences of what their paper states. All proofs use only Lean's three standard axioms. The one file with open proofs is `RegistryChallenge.lean`. It states the fifteen compared theorems for an independent check with `lake comparator`. Start with [WHAT_TO_READ.md](WHAT_TO_READ.md). The scope of each statement is in `CLAIM_MAP.tsv` and [AUDIT_NOTES.md](AUDIT_NOTES.md).
 
 ## How to check it
 

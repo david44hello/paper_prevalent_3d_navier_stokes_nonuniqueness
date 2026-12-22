@@ -43,7 +43,7 @@ sources:
   note: >-
     Proposition 1.2, Lemma 2.10, formulas (2.89) to (2.91) and the end of Section 2.5 give the
     unstable self-similar profile. This is the hypothesis CIJPProfileData, the only one taken
-    from other work. Its fields say what these statements print.
+    from other work. Its fields are consequences of these statements.
 - title: "On the non-uniqueness of solutions of the axi-symmetric swirl-free Navier-Stokes equations, I"
   authors: [Alexandru D. Ionescu, Hao Jia, Stan Palasek]
   id: "arXiv:2606.07501"
@@ -84,8 +84,8 @@ related_formalizations:
   note: >-
     The Lean files published with version 2 of the same paper. They prove the same fifteen
     theorems from the profile and from three more hypotheses: Brouwer's theorem and two
-    structures of analytic facts. The present library proves these facts, states the profile as
-    its source prints it, and keeps the earlier proofs of the fifteen theorems.
+    structures of analytic facts. The present library proves these facts, asks only for
+    consequences of the printed results on the profile, and keeps the earlier proofs of the fifteen theorems.
 prover:
   name: Lean
   version: v4.35.0
@@ -111,10 +111,10 @@ summary:
     Nonuniqueness for almost every finite-energy initial velocity of the unforced 3D Navier-Stokes equations
   abstract: >-
     Machine-checked proofs, from one cited self-similar profile, that a small localized field
-    added at almost any point of any finite-energy initial velocity gives a continuum of global
-    suitable Leray-Hopf solutions of the unforced Navier-Stokes equations in R^3, that the
-    exceptional initial velocities are Haar null, and that the solution set has infinite
-    Hausdorff dimension for prevalent initial velocities.
+    added at almost any point of any divergence-free initial velocity of finite energy gives a
+    continuum of global suitable Leray-Hopf solutions of the unforced Navier-Stokes equations in
+    R^3, that the exceptional initial velocities are Haar null, and that the solution set has
+    infinite Hausdorff dimension for prevalent initial velocities.
 status:
   completeness: complete
   scope: >-
@@ -138,8 +138,8 @@ fidelity:
     speaks about global suitable Leray-Hopf solutions. An initial velocity with a unique
     Leray-Hopf solution has this property too, so the Haar-null set of part c contains all of
     those. SmoothRadialCutoff does not ask for rotational symmetry, and no proof needs it.
-    CIJPProfileData leaves out the axial symmetry that the source also states, so the hypothesis
-    asks for less than the source gives. Several facts are proved in a different way than in the
+    CIJPProfileData leaves out the form (2.89) of the two velocities and their axial symmetry,
+    which the source also states, so the hypothesis asks for less than the source gives. Several facts are proved in a different way than in the
     paper. WHAT_TO_READ.md lists these places. The theorems say nothing about probability one
     for a given distribution of initial velocities, about Baire category or about smooth initial
     velocities.
@@ -196,32 +196,33 @@ alignment:
     module: RegistryChallenge
     status: proved
     note: >-
-      Given the profile of arXiv:2611.27984 (CIJPProfileData). For every splitting as in
-      Section 3 (SpectralSplitAt). sec3_spectral_split_and_lyapunov proves that one exists.
-      For solutions of the regularized equation (8) with any number m of separated centres at
-      which g satisfies (2). (a) If both bootstrap bounds hold on [epsilon, t], the first
-      bound in (11) is strict at t, for large M and small t. (b) If both bounds hold with
-      fixed M on [epsilon_j, t_j] and t_j -> 0, then at a chosen centre a subsequence of the
-      finite-dimensional coordinates converges to some v and the scaled derivatives converge
-      to A v.
+      Given the profile of arXiv:2611.27984 (CIJPProfileData). For every splitting as in Section
+      3 (SpectralSplitAt). sec3_spectral_split_and_lyapunov proves that one exists. For
+      solutions of the regularized equation (8) with 0 < h <= sqrt(epsilon), corrections of
+      expanding norm at most 2, and any number m of separated centres at which g satisfies (2).
+      (a) If both bootstrap bounds hold on [epsilon, t], the first bound in (11) is strict at t,
+      for large M and small t. (b) If both bounds hold with fixed M on [epsilon_j, t_j] and t_j
+      -> 0, then at a chosen centre a subsequence of the finite-dimensional coordinates
+      converges to some v and the scaled derivatives converge to A v.
   - source: "Proposition 5.1"
     lean: NavierStokesPrevalence.proposition_5_1
     module: RegistryChallenge
     status: proved
     note: >-
-      Given the profile of arXiv:2611.27984 (CIJPProfileData). For every splitting as in
-      Section 3 (SpectralSplitAt). sec3_spectral_split_and_lyapunov proves that one exists.
-      For solutions of (8). M and T are chosen before b, epsilon and h. For 0 < epsilon < T
-      and 0 < h <= sqrt(epsilon) there are corrections of expanding norm at most 2, one at
-      each centre, and a solution for which both bootstrap bounds hold on [epsilon, T].
-      Brouwer's theorem is proved in the library.
+      Given the profile of arXiv:2611.27984 (CIJPProfileData). For every splitting as in Section
+      3 (SpectralSplitAt). sec3_spectral_split_and_lyapunov proves that one exists. For
+      solutions of (8) with separated centres at which g satisfies (2). M and T are chosen
+      before b, epsilon and h. For 0 < epsilon < T and 0 < h <= sqrt(epsilon) there are
+      corrections of expanding norm at most 2, one at each centre, and a solution for which both
+      bootstrap bounds hold on [epsilon, T]. Brouwer's theorem is proved in the library.
   - source: "Section 6 (strong initial attainment)"
     lean: NavierStokesPrevalence.sec6_strong_initial_trace
     module: RegistryChallenge
     status: proved
     note: >-
-      In H: weak convergence of u(q) - V(q) to g, the upper bound for its norm and V(q) -> psi
-      imply u(q) -> g + psi in norm as q -> 0.
+      In H, as q -> 0 from above: weak convergence of u(q) - V(q) to g, the sharp bound ||u(q) -
+      V(q)||^2 <= ||g||^2 + C (M^2 q^d + q) with d > 0 and V(q) -> psi imply u(q) -> g + psi in
+      norm.
   - source: "Section 6 (almost-everywhere centered bound)"
     lean: NavierStokesPrevalence.sec6_ae_centered_bound
     module: RegistryChallenge
@@ -233,11 +234,11 @@ alignment:
     module: RegistryChallenge
     status: proved
     note: >-
-      Given the profile of arXiv:2611.27984 (CIJPProfileData). For every splitting as in
-      Section 3 (SpectralSplitAt). sec3_spectral_split_and_lyapunov proves that one exists.
-      For separated centres at which g satisfies (2), global suitable Leray--Hopf solutions
-      from g + sum psi_i for every b in [-1, 1]^m, with the local bound for the remainder that
-      is uniform in b.
+      Given the profile of arXiv:2611.27984 (CIJPProfileData). For every splitting as in Section
+      3 (SpectralSplitAt). sec3_spectral_split_and_lyapunov proves that one exists. For
+      separated centres at which g satisfies (2), global suitable Leray--Hopf solutions from g +
+      sum psi_i for every b in [-1, 1]^m, where psi_i is the localized field moved to the centre
+      x_i, with the local bound for the remainder that is uniform in b, for R >= 1 and small t.
   - source: "Theorem 1.1(a)"
     lean: NavierStokesPrevalence.theorem_1_1a
     module: RegistryChallenge
@@ -277,13 +278,13 @@ alignment:
     module: RegistryChallenge
     status: proved
     note: >-
-      Given the profile of arXiv:2611.27984 (CIJPProfileData). For every splitting as in
-      Section 3 (SpectralSplitAt). sec3_spectral_split_and_lyapunov proves that one exists.
-      For m >= 1 separated centres at which g satisfies (2). The solutions for b and b' have
-      distance at least a constant times |b - b'|^(1/alpha) in L^2((0, T) x R^3), in the
-      maximum norm of b - b' and with a constant that depends on T but not on b and b', with
-      alpha = (a - lambda)/(a + 3/4). So the Hausdorff dimension of the solution set is at
-      least m alpha.
+      Given the profile of arXiv:2611.27984 (CIJPProfileData). For every splitting as in Section
+      3 (SpectralSplitAt). sec3_spectral_split_and_lyapunov proves that one exists. For m >= 1
+      separated centres at which g satisfies (2). The solutions for b and b' have distance at
+      least a constant times |b - b'|^(1/alpha) in L^2((0, T) x R^3), in the maximum norm of b -
+      b' and with a constant that depends on the construction and on T but not on b and b', with
+      alpha = (a - lambda)/(a + 3/4). So the Hausdorff dimension of the solution set is at least
+      m alpha.
   - source: "Corollary 7.1"
     lean: NavierStokesPrevalence.corollary_7_1
     module: RegistryChallenge

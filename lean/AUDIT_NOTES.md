@@ -2,7 +2,7 @@
 
 ## The one outside result
 
-Twelve of the fifteen compared theorems have the argument `c : CIJPProfileData`. It stands for the unstable self-similar solution of Cadiot, Ionescu, Jia and Palasek (arXiv:2611.27984) and contains Proposition 1.2, Lemma 2.10, formulas (2.89) to (2.91), and the remark at the end of their Section 2.5 that the unstable velocity is not zero. Lean does not construct this profile. The other three theorems, `sec2_curl_cross_eq_self`, `sec6_strong_initial_trace` and `sec6_ae_centered_bound`, have no such argument.
+Twelve of the fifteen compared theorems have the argument `c : CIJPProfileData`. It stands for the unstable self-similar solution of Cadiot, Ionescu, Jia and Palasek (arXiv:2611.27984) and asks only for consequences of Proposition 1.2, Lemma 2.10, formulas (2.89) to (2.91), and the remark at the end of their Section 2.5 that the unstable velocity is not zero. The form (2.89) of the two velocities and their axial symmetry are not part of it. WHAT_TO_READ.md lists all fields. Lean does not construct this profile. The other three theorems, `sec2_curl_cross_eq_self`, `sec6_strong_initial_trace` and `sec6_ae_centered_bound`, have no such argument.
 
 No other outside result is assumed. Brouwer's no-retraction theorem, the bound for the Riesz transforms on $L^{5/3}$, the interpolation inequalities and the compactness theorems are proved in `Analysis/`.
 
