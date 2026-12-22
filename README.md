@@ -1,31 +1,32 @@
 # Unforced 3D Navier-Stokes Splits Almost Every Finite-Energy Flow Into Infinitely Many Solutions
 
-**Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v2` (December 20, 2026 — Zenodo draft reserved 2026-12-21, 04:26 UTC; adds Lean 4 formalization, mathematics unchanged from `v1`; first version December 20, 2026)  
-**Preprint:** [Zenodo (`v2`): 10.5281/zenodo.25471314](https://doi.org/10.5281/zenodo.25471314) · [Latest version (Zenodo): 10.5281/zenodo.25461556](https://doi.org/10.5281/zenodo.25461556)  
-**GitHub release tag:** [`v2`](https://github.com/david44hello/paper_prevalent_3d_navier_stokes_nonuniqueness/tree/v2) · **Cryptographic timestamp proofs:** [`timestamps/` on `main`](https://github.com/david44hello/paper_prevalent_3d_navier_stokes_nonuniqueness/tree/main/timestamps)
+**Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
+**Release:** `v3` (December 22, 2026, 05:25 UTC). Exposition, figures, summary table, and Discussion added; technical parts moved to appendices. Theorems and Lean 4 files unchanged from v2. First version: December 20, 2026, 19:45 UTC.
+**Preprint:** [Zenodo (`v3`): 10.5281/zenodo.25513308](https://doi.org/10.5281/zenodo.25513308) · [Latest version (Zenodo): 10.5281/zenodo.25461556](https://doi.org/10.5281/zenodo.25461556) · [Hexagon 2612.05263](https://hexagonmath.org/2612.05263)
+**GitHub release tag:** [`v3`](https://github.com/david44hello/paper_prevalent_3d_navier_stokes_nonuniqueness/tree/v3) · **Cryptographic timestamp proofs:** [`timestamps/` on `main`](https://github.com/david44hello/paper_prevalent_3d_navier_stokes_nonuniqueness/tree/main/timestamps)
 
-[Read the `v2` paper](paper/prevalent_3d_navier_stokes_nonuniqueness_v2.pdf) · [`v2` LaTeX source](paper/prevalent_3d_navier_stokes_nonuniqueness_v2.tex)
+[Read the `v3` paper](paper/prevalent_3d_navier_stokes_nonuniqueness_v3.pdf) · [`v3` LaTeX source](paper/prevalent_3d_navier_stokes_nonuniqueness_v3.tex)
 
 ## Abstract
 
-For every divergence-free initial velocity of finite kinetic energy on three-dimensional Euclidean space, adding one fixed compactly supported field centered at almost any point produces a continuum of global suitable Leray–Hopf solutions of the unforced incompressible Navier–Stokes equations. The field can have arbitrarily small energy and support. The solutions differ on every initial time interval. In particular, the set of initial velocities with a unique Leray–Hopf solution is Haar null in the full energy space. In fact, for prevalent data the solution set has infinite Hausdorff dimension in the space-time $L^2$ metric on every finite initial interval. We use an unstable self-similar profile of Cadiot, Ionescu, Jia and Palasek. A centered energy bound and finite-dimensional shooting allow an arbitrary rough exterior without requiring its evolution to be unique. The added field is singular at its center. These results are verified in Lean.
+We prove that uniqueness of Leray–Hopf solutions of the unforced incompressible Navier–Stokes equations on three-dimensional Euclidean space fails for almost every initial velocity of finite energy. We mean “almost every” in the sense of prevalence, an analogue of the Lebesgue notion in infinite dimensions. Earlier work gave nonuniqueness only for special initial velocities. We fix one compactly supported field, with energy and support as small as we like, and add it to any divergence-free velocity of finite energy. For almost every choice of its center, we have a continuum of global suitable Leray–Hopf solutions, and any two of them differ on every initial time interval. For a prevalent set of initial velocities, the set of solutions has infinite Hausdorff dimension in the space-time $L^2$ metric on every finite initial time interval. We start from the unstable self-similar profile of Cadiot, Ionescu, Jia, and Palasek. The added field is singular at its center, so our theorem is about rough initial velocities.
 
-## Lean 4 Verification Scope
+## Lean 4 Verification
 
-These results are verified in Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) given the stated hypotheses, checked with `lake comparator` using `nanoda 0.4.32` ([`lean/`](https://github.com/david44hello/paper_prevalent_3d_navier_stokes_nonuniqueness/tree/v2/lean), `15` compared statements):
-- **3 of 15** checked statements are proved unconditionally: the Section 2 curl identity, Section 6 strong initial attainment from the weak limit and norm bound, and Section 6 almost-everywhere centered bound.
-- **12 of 15** checked statements (Section 2 localization and defect bound, Section 3 spectral split and Lyapunov norm, Lemma 3.1, Lemma 4.1, Proposition 5.1, Section 6 switched-limit suitable Leray–Hopf construction, four statements for Theorem 1.1 and its consequences [branching at every qualifying center, almost-everywhere branching, Haar nullity, and density], Section 7 multi-center separation and Hausdorff-dimension lower bound, and Corollary 7.1) are proved from explicit cited self-similar profile (Cadiot–Ionescu–Jia–Palasek, 2026) and standard textbook hypotheses (Brouwer's no-retraction theorem, heat/Volterra/Fredholm spectral and weak-to-mild theory, mollified Navier–Stokes well-posedness, Calderón–Zygmund pressure, local energy, Gagliardo–Nirenberg, and Aubin–Lions/Leray–Hopf compactness) passed as theorem inputs rather than custom Lean axioms.
+Lean 4 source: [`lean/`](https://github.com/david44hello/paper_prevalent_3d_navier_stokes_nonuniqueness/tree/v3/lean) (checked with `lake comparator` using `nanoda` 0.4.32). 3 of 15 checked statements are proved unconditionally (the Section 2 curl identity, the Section 6 strong initial attainment from the weak limit and norm bound, and the Section 6 almost-everywhere centered bound), and 12 (the Section 2 localization and defect bound, the Section 3 spectral split and expanding norm, Lemma 3.1, Lemma 4.1, Proposition 5.1, the Section 6 passage to suitable Leray–Hopf solutions, four statements for Theorem 1.1 and its consequences covering every qualifying center, almost every center, Haar nullity, and density, the Section 7 separation and Hausdorff-dimension lower bound, and Corollary 7.1) are proved from explicit hypotheses, namely the self-similar profile of Cadiot, Ionescu, Jia, and Palasek (2026) and standard textbook theorems (Brouwer's no-retraction theorem, heat, Volterra, and Fredholm spectral theory with weak-to-mild uniqueness, well-posedness of the mollified Navier–Stokes equations, Calderón–Zygmund pressure bounds, the local energy identity, Gagliardo–Nirenberg interpolation, Aubin–Lions and Leray–Hopf compactness, extension of the energy inequalities to time zero, density of solenoidal test fields, and the Weyl and Liouville theorems for harmonic functions), passed as theorem inputs (not formalized in Lean, and not custom Lean axioms).
 
-See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), and [`comparator/README.md`](comparator/README.md) for verification instructions and theorem-by-theorem cross-references.
+## How to Check the Lean Files
+
+The instructions are in [`lean/README.md`](lean/README.md) and [`comparator/README.md`](comparator/README.md), and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv) lists the Lean name of each checked statement. The section, theorem, and equation numbers in these files are the same in `v2` and `v3`.
 
 ## Contents
 
-- `paper/prevalent_3d_navier_stokes_nonuniqueness_v2.pdf` — Preprint PDF (`v2`, 11 pages; MD5 `156497c97d6465a0348d2acd7f2e61d1`)
-- `paper/prevalent_3d_navier_stokes_nonuniqueness_v2.tex` — Complete standalone LaTeX source (`v2`; MD5 `393d08b728f4e205984b83965b629a8a`)
-- `lean/` — Lean 4 (`v4.35.0`) formalization (`15` compared statements: `3` unconditional + `12` from explicit theorem inputs)
-- `comparator/` — Sandboxed `lake comparator` challenge (`Challenge.lean`), configuration (`comparator.json`), and guide (`nanoda 0.4.32`)
-- `SHA256SUMS` — SHA-256 checksums for the `v2` release files (excluding `timestamps/`)
+- `paper/prevalent_3d_navier_stokes_nonuniqueness_v3.pdf`: the paper (`v3`, 18 pages; MD5 `98fb4d917a1dcc4ef3851628223f67bd`)
+- `paper/prevalent_3d_navier_stokes_nonuniqueness_v3.tex`: complete LaTeX source in one file (`v3`; MD5 `1c1517397b5c72d36e745687617af8e7`)
+- `lean/`: the Lean 4 (`v4.35.0`) files, unchanged from `v2`
+- `comparator/`: the `lake comparator` challenge (`Challenge.lean`), configuration (`comparator.json`), and guide
+- `CITATION.cff`: citation metadata
+- `SHA256SUMS`: SHA-256 checksums for the `v3` release files (excluding `timestamps/`)
 
 ## License
 
@@ -37,8 +38,8 @@ See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.ts
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, source archive) | RFC 3161 (DigiCert): `2026-12-20 19:45:08 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #980976** (`2026-12-20 20:06:08 UTC`)
-- **`v2`** — [`timestamps/v2/TIMESTAMP_PROOF.md`](timestamps/v2/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v2/SHA256SUMS.txt`](timestamps/v2/SHA256SUMS.txt) (65 files: PDF, source archive, lean/, comparator/) | RFC 3161 (DigiCert): `2026-12-21 04:43:53 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981019** (`2026-12-21 05:07:04 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_prevalent_3d_navier_stokes_nonuniqueness/tree/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_prevalent_3d_navier_stokes_nonuniqueness/tree/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, source archive) | RFC 3161 (DigiCert): `2026-12-20 19:45:08 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #980976** (`2026-12-20 20:06:08 UTC`)
+- **`v2`** — [`timestamps/v2/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_prevalent_3d_navier_stokes_nonuniqueness/tree/main/timestamps/v2/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v2/SHA256SUMS.txt`](https://github.com/david44hello/paper_prevalent_3d_navier_stokes_nonuniqueness/tree/main/timestamps/v2/SHA256SUMS.txt) (65 files: PDF, source archive, lean/, comparator/) | RFC 3161 (DigiCert): `2026-12-21 04:43:53 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981019** (`2026-12-21 05:07:04 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
