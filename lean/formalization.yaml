@@ -1,0 +1,299 @@
+version: v0.4
+project:
+  name: >-
+    Nonuniqueness for almost every finite-energy initial velocity of the unforced 3D Navier-Stokes equations
+  description: >-
+    Fifteen compared theorems on the incompressible Navier-Stokes equations in R^3 without a force,
+    for initial velocities of finite energy. From the unstable self-similar profile of Cadiot,
+    Ionescu, Jia and Palasek they prove the following. (1) For every eta > 0 there is one field psi
+    of norm less than eta, supported in the ball of radius eta, such that for every g in H =
+    L^2_sigma(R^3) and almost every x the initial velocity g + psi(. - x) has a continuum of global
+    suitable Leray-Hopf solutions that are pairwise different on every interval (0, T). The initial
+    velocities with this property are dense in H, those without it are Haar null, and so are those
+    with at most one such solution. (2) For prevalent initial velocities the solution set has
+    infinite Hausdorff dimension in L^2((0, T) x R^3) for every T > 0. The other theorems are the
+    steps of the proof: a curl identity for divergence-free fields of degree -1, the localized field
+    and its defect, the splitting of the linearized semigroup, Lemma 3.1, Lemma 4.1, Proposition
+    5.1, the strong initial trace, a bound centered at almost every point, the passage to suitable
+    solutions and the lower bound for the dimension. The profile is the only outside result that is
+    assumed. The facts on the heat equation, the pressure, compactness, the mollified equations and
+    Brouwer's theorem that the proofs use are proved in the library.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.AP]
+  msc2020: [35Q30, 76D05, 35D30, 35A02]
+sources:
+- title: "Unforced 3D Navier-Stokes Splits Almost Every Finite-Energy Flow Into Infinitely Many Solutions"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25461556"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25461556
+  relationship: formalizes
+  note: >-
+    Preprint, December 20, 2026. Section and equation numbers are those of version 4
+    (doi:10.5281/zenodo.25516692). The formalization covers Theorem 1.1, Corollary 7.1, Lemma
+    3.1, Lemma 4.1, Proposition 5.1 and the steps of Sections 2, 3, 6 and 7.
+- title: "On the non-uniqueness of solutions of the axi-symmetric swirl-free Navier-Stokes equations, II"
+  authors: [Matthieu Cadiot, Alexandru D. Ionescu, Hao Jia, Stan Palasek]
+  id: "arXiv:2611.27984"
+  type: paper
+  location: https://arxiv.org/abs/2611.27984
+  relationship: other
+  note: >-
+    Proposition 1.2, Lemma 2.10, formulas (2.89) to (2.91) and the end of Section 2.5 give the
+    unstable self-similar profile. This is the hypothesis CIJPProfileData, the only one taken
+    from other work. Its fields are consequences of these statements.
+- title: "On the non-uniqueness of solutions of the axi-symmetric swirl-free Navier-Stokes equations, I"
+  authors: [Alexandru D. Ionescu, Hao Jia, Stan Palasek]
+  id: "arXiv:2606.07501"
+  type: paper
+  location: https://arxiv.org/abs/2606.07501
+  relationship: background
+  note: >-
+    The method for the linearized equation in similarity variables.
+- title: "Prevalence: a translation-invariant \"almost every\" on infinite-dimensional spaces"
+  authors: [Brian R. Hunt, Tim Sauer, James A. Yorke]
+  id: "10.1090/S0273-0979-1992-00328-2"
+  type: paper
+  location: https://doi.org/10.1090/S0273-0979-1992-00328-2
+  relationship: background
+  note: >-
+    Bull. Amer. Math. Soc. 27 (1992), 217-238. The definitions of Haar-null and prevalent sets.
+- title: "Sur le mouvement d'un liquide visqueux emplissant l'espace"
+  authors: [Jean Leray]
+  id: "10.1007/BF02547354"
+  type: paper
+  location: https://doi.org/10.1007/BF02547354
+  relationship: background
+  note: >-
+    Acta Math. 63 (1934), 193-248. Mollified equations and weak solutions. The facts that are
+    used are proved in the library.
+- title: "Partial regularity of suitable weak solutions of the Navier-Stokes equations"
+  authors: [Luis Caffarelli, Robert Kohn, Louis Nirenberg]
+  id: "10.1002/cpa.3160350604"
+  type: paper
+  location: https://doi.org/10.1002/cpa.3160350604
+  relationship: background
+  note: >-
+    Comm. Pure Appl. Math. 35 (1982), 771-831. Suitable weak solutions and the local energy
+    inequality. The facts that are used are proved in the library.
+related_formalizations:
+- id: https://github.com/david44hello/paper_prevalent_3d_navier_stokes_nonuniqueness/commit/e78db961f92341e1a1028371d9da199a3d5c8e7d
+  relationship: builds-on
+  note: >-
+    The Lean files published with version 2 of the same paper. They prove the same fifteen
+    theorems from the profile and from three more hypotheses: Brouwer's theorem and two
+    structures of analytic facts. The present library proves these facts, asks only for
+    consequences of the printed results on the profile, and keeps the earlier proofs of the fifteen theorems.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Nonuniqueness for almost every finite-energy initial velocity of the unforced 3D Navier-Stokes equations
+  abstract: >-
+    Machine-checked proofs, from one cited self-similar profile, that a small localized field
+    added at almost any point of any divergence-free initial velocity of finite energy gives a
+    continuum of global suitable Leray-Hopf solutions of the unforced Navier-Stokes equations in
+    R^3, that the exceptional initial velocities are Haar null, and that the solution set has
+    infinite Hausdorff dimension for prevalent initial velocities.
+status:
+  completeness: complete
+  scope: >-
+    The fifteen compared theorems state Theorem 1.1, Corollary 7.1, Lemma 3.1, Lemma 4.1,
+    Proposition 5.1 and the steps of Sections 2, 3, 6 and 7. Twelve of them have the profile
+    CIJPProfileData as a hypothesis, and three have no hypothesis of this kind. Lean does not
+    construct the profile. RegistryChallenge.lean has fifteen open proofs, one for each compared
+    theorem. No other file has open proofs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The paper prints Theorem 1.1 undivided. The letters a to d are labels of this library, and
+    part d, density, is the remark that follows the theorem in the paper. HasUniqueSolution
+    speaks about global suitable Leray-Hopf solutions. An initial velocity with a unique
+    Leray-Hopf solution has this property too, so the Haar-null set of part c contains all of
+    those. SmoothRadialCutoff does not ask for rotational symmetry, and no proof needs it.
+    CIJPProfileData leaves out the form (2.89) of the two velocities and their axial symmetry,
+    which the source also states, so the hypothesis asks for less than the source gives. Several facts are proved in a different way than in the
+    paper. WHAT_TO_READ.md lists these places. The theorems say nothing about probability one
+    for a given distribution of initial velocities, about Baire category or about smooth initial
+    velocities.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: NavierStokesPrevalence
+  statements:
+  - source: "Section 2 (curl identity)"
+    lean: NavierStokesPrevalence.sec2_curl_cross_eq_self
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For every divergence-free field U_0 on R^3 minus the origin that is smooth and
+      homogeneous of degree -1, curl(U_0 x x) = U_0 there.
+  - source: "Section 2 (localized field and defect bound)"
+    lean: NavierStokesPrevalence.sec2_localized_field_and_defect
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Given the profile of arXiv:2611.27984 (CIJPProfileData). For every eta > 0, a field psi
+      in H of norm less than eta, smooth off 0, supported in the open ball of radius eta and
+      equal to U_0 near 0. V_b(t) converges to psi in L^2 as t -> 0, and the defect tensor is
+      bounded in L^2 for 0 < t <= 1 and |b| <= 1. The cutoff need not be rotationally
+      symmetric.
+  - source: "Section 3 (spectral split and expanding norm)"
+    lean: NavierStokesPrevalence.sec3_spectral_split_and_lyapunov
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Given the profile of arXiv:2611.27984 (CIJPProfileData). An exponent a between lambda
+      and 1/4 with a splitting of the linearized semigroup into a finite-dimensional part F
+      that grows faster than exp(a tau) and a complementary part whose norm at integer times n
+      is at most C exp((a - delta_0) n). The expanding norm is equivalent to the L^2 norm on
+      F, 2 (f, A f)_* = |f|^2, and exp(-tau A) does not increase it for tau >= 0. F = {0} is
+      allowed.
+  - source: "Lemma 3.1"
+    lean: NavierStokesPrevalence.lemma_3_1
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Given the profile of arXiv:2611.27984 (CIJPProfileData). For every splitting as in
+      Section 3 (SpectralSplitAt). sec3_spectral_split_and_lyapunov proves that one exists.
+      For weak solutions of equation (4) on (sigma, S), 0 <= sigma < S <= 1, with the local
+      growth bound (6) and the stated weak initial trace. The solution lies in F after
+      rescaling at every positive time, solves the finite-dimensional equation, and satisfies
+      the energy bound (7) with a constant that does not depend on the growth constant.
+  - source: "Lemma 4.1"
+    lean: NavierStokesPrevalence.lemma_4_1
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Given the profile of arXiv:2611.27984 (CIJPProfileData). For every splitting as in Section
+      3 (SpectralSplitAt). sec3_spectral_split_and_lyapunov proves that one exists. For
+      solutions of the regularized equation (8) with 0 < h <= sqrt(epsilon), corrections of
+      expanding norm at most 2, and any number m of separated centres at which g satisfies (2).
+      (a) If both bootstrap bounds hold on [epsilon, t], the first bound in (11) is strict at t,
+      for large M and small t. (b) If both bounds hold with fixed M on [epsilon_j, t_j] and t_j
+      -> 0, then at a chosen centre a subsequence of the finite-dimensional coordinates
+      converges to some v and the scaled derivatives converge to A v.
+  - source: "Proposition 5.1"
+    lean: NavierStokesPrevalence.proposition_5_1
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Given the profile of arXiv:2611.27984 (CIJPProfileData). For every splitting as in Section
+      3 (SpectralSplitAt). sec3_spectral_split_and_lyapunov proves that one exists. For
+      solutions of (8) with separated centres at which g satisfies (2). M and T are chosen
+      before b, epsilon and h. For 0 < epsilon < T and 0 < h <= sqrt(epsilon) there are
+      corrections of expanding norm at most 2, one at each centre, and a solution for which both
+      bootstrap bounds hold on [epsilon, T]. Brouwer's theorem is proved in the library.
+  - source: "Section 6 (strong initial attainment)"
+    lean: NavierStokesPrevalence.sec6_strong_initial_trace
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      In H, as q -> 0 from above: weak convergence of u(q) - V(q) to g, the sharp bound ||u(q) -
+      V(q)||^2 <= ||g||^2 + C (M^2 q^d + q) with d > 0 and V(q) -> psi imply u(q) -> g + psi in
+      norm.
+  - source: "Section 6 (almost-everywhere centered bound)"
+    lean: NavierStokesPrevalence.sec6_ae_centered_bound
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Every g in H satisfies condition (2) at almost every point of R^3.
+  - source: "Section 6 (switched-approximation limit to suitable Leray--Hopf)"
+    lean: NavierStokesPrevalence.sec6_switched_limit_to_suitable_LH
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Given the profile of arXiv:2611.27984 (CIJPProfileData). For every splitting as in Section
+      3 (SpectralSplitAt). sec3_spectral_split_and_lyapunov proves that one exists. For
+      separated centres at which g satisfies (2), global suitable Leray--Hopf solutions from g +
+      sum psi_i for every b in [-1, 1]^m, where psi_i is the localized field moved to the centre
+      x_i, with the local bound for the remainder that is uniform in b, for R >= 1 and small t.
+  - source: "Theorem 1.1(a)"
+    lean: NavierStokesPrevalence.theorem_1_1a
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Given the profile of arXiv:2611.27984 (CIJPProfileData). One psi for all g and x, for
+      each eta > 0. At every point x where g satisfies (2), the initial velocity g + psi(. -
+      x) has a family of global suitable Leray--Hopf solutions indexed by [-1, 1], any two of
+      which differ on every (0, T).
+  - source: "Theorem 1.1(b)"
+    lean: NavierStokesPrevalence.theorem_1_1b
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Given the profile of arXiv:2611.27984 (CIJPProfileData). The same psi, every g in H and
+      almost every x in R^3.
+  - source: "Theorem 1.1(c)"
+    lean: NavierStokesPrevalence.theorem_1_1c
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Given the profile of arXiv:2611.27984 (CIJPProfileData). The initial velocities without
+      such a family are Haar null, with the image of Lebesgue measure on the unit cube under
+      translation of psi as witness. The initial velocities with at most one global suitable
+      Leray--Hopf velocity are Haar null too. If there is at most one Leray--Hopf solution
+      from v, there is at most one suitable one, so this set contains the data with a unique
+      Leray--Hopf solution. That remark is not a statement in Lean.
+  - source: "Theorem 1.1(d)"
+    lean: NavierStokesPrevalence.theorem_1_1d
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Given the profile of arXiv:2611.27984 (CIJPProfileData). Density in H of the initial
+      velocities with such a family.
+  - source: "Section 7 (space-time Holder separation and dimH lower bound)"
+    lean: NavierStokesPrevalence.sec7_holder_and_dimH_lower_bound
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Given the profile of arXiv:2611.27984 (CIJPProfileData). For every splitting as in Section
+      3 (SpectralSplitAt). sec3_spectral_split_and_lyapunov proves that one exists. For m >= 1
+      separated centres at which g satisfies (2). The solutions for b and b' have distance at
+      least a constant times |b - b'|^(1/alpha) in L^2((0, T) x R^3), in the maximum norm of b -
+      b' and with a constant that depends on the construction and on T but not on b and b', with
+      alpha = (a - lambda)/(a + 3/4). So the Hausdorff dimension of the solution set is at least
+      m alpha.
+  - source: "Corollary 7.1"
+    lean: NavierStokesPrevalence.corollary_7_1
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Given the profile of arXiv:2611.27984 (CIJPProfileData). One field Psi of norm less than
+      eta, supported in the ball of radius eta, whose translations are a witness. For
+      prevalent v in H the set of global suitable Leray--Hopf solutions, restricted to (0, T),
+      has infinite Hausdorff dimension in L^2((0, T) x R^3) for every T > 0.
+acknowledgements: >-
+  Uses Mathlib v4.35.0, in particular the Bochner integral, L^p spaces, the Fourier transform,
+  Schwartz functions, Lebesgue differentiation, Hausdorff dimension, smooth bump functions and
+  compact operators.
