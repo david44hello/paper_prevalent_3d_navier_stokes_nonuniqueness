@@ -1,3 +1,18 @@
+<!-- LIVE-LINKS-START -->
+**Checked by three separate proof checkers: Lean 4, nanoda and con-ron. Statements compared with Comparator. Registered on Palomar: [PALOMAR-2026-12-22-000129](https://palomar-registry.org/entry?id=PALOMAR-2026-12-22-000129&version=2).**
+
+All main theorems of the paper are proved, given cited theorems from the literature (listed below; zero custom Lean axioms).
+
+| Check | What it tells the reader | Result |
+|---|---|---|
+| Lean 4 | every step of the proofs is correct | passed |
+| nanoda and con-ron | two other proof checkers, written independently, agree with Lean | passed |
+| Comparator | the theorems that are proved are exactly the ones we state | passed |
+| Palomar | a public registry of Lean proofs, which ran these checks again | registered December 23, 2026 |
+
+Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_prevalent_3d_navier_stokes_nonuniqueness/
+<!-- LIVE-LINKS-END -->
+
 # Lean 4 formalization: Unforced 3D Navier–Stokes Splits Almost Every Finite-Energy Flow Into Infinitely Many Solutions
 
 This folder proves the main results of the paper for actual global suitable Leray–Hopf solutions on $\mathbb{R}^3$.
